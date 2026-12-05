@@ -6,8 +6,9 @@ sem k, a linha é nova e ganha um id próprio (tag)."""
 C, I = 'c', 'i'   # composto (descanso 2-3 min) / isolado (60-90 s)
 F, LLP, NA = 'Falha', 'Parciais no alongamento (estender a série)', 'N/A'
 
-def L(tag, ex, s, reps, m, note, k=None, kind=I, rpe=('~8-9', '~9'), tech=NA, new=False, warm='1'):
-    return dict(tag=tag, ex=ex, s=s, reps=reps, m=m, note=note, k=k, kind=kind, rpe=rpe, tech=tech, new=new, warm=warm)
+def L(tag, ex, s, reps, m, note, k=None, kind=I, rpe=('~8-9', '~9'), tech=NA, new=False, warm='1', alts=None):
+    # alts: troca as alternativas de uma linha da planilha (k), mantendo o exercício principal e o id
+    return dict(tag=tag, ex=ex, s=s, reps=reps, m=m, note=note, k=k, kind=kind, rpe=rpe, tech=tech, new=new, warm=warm, alts=alts)
 
 ROT = L('rot-ext', ['Cable External Rotation', 'Band External Rotation', 'Side-Lying DB External Rotation'], 2, '12-15', 'Manguito rotador',
         'Prevenção para o beach tennis: fortalece o manguito, que freia o braço no saque e no smash. Carga leve, sem falha: o objetivo é resistência, não carga. Fica no fim do treino para não cansar o ombro antes dos supinos.',
@@ -32,7 +33,8 @@ PLAN = {
   (ROT, None),
  ],
  'Pull A': [
-  (L('', None, 3, '8-10', 'Costas (dorsais)', 'COMPOSTO FIXO nas 10 semanas. Largura das costas; o dorsal também desacelera o braço depois do saque. Descida de 2-3 s.', k='pull-a-1', kind=C, warm='2-3'), None),
+  (L('barra-neutra', ['Neutral-Grip Pull-Up', 'Assisted Wide-Grip Pull-Up', 'Wide-Grip Pull-Up'], 2, '6-10', 'Costas (dorsais)', 'Barra livre no começo do dia: dorsal com pegada, core e controle da escápula, úteis para o beach tennis. Pegada neutra porque a de sexta é aberta. Mais de 10 reps: pendure carga. Menos de 6: use a barra assistida.', kind=C, warm='2'), None),
+  (L('', None, 3, '8-10', 'Costas (dorsais)', 'COMPOSTO FIXO nas 10 semanas. Vem depois da barra: a carga fica um pouco menor que antes, mas a ordem é sempre a mesma, então a comparação continua valendo. Descida de 2-3 s.', k='pull-a-1', kind=C, warm='1', alts=['Machine Pulldown', 'Wide-Grip Lat Pulldown']), None),
   (L('', None, 3, '8-10', 'Costas (meio)', 'COMPOSTO FIXO. Peito apoiado: remada pesada sem cansar a lombar.', k='pull-a-2', kind=C), None),
   (L('rosca-incl', ['Incline DB Stretch Curl', 'Bayesian Cable Curl', 'Seated Super-Bayesian High Cable Curl'], 3, '10-12', 'Bíceps', '2ª exposição do bíceps, com o braço atrás do tronco (bíceps alongado). Última série até a falha.', rpe=('~8-9', '10'), tech=F),
    L('', None, 3, '12-15', 'Bíceps', 'Bloco 2: mesmo estímulo com o bíceps alongado, agora no cabo (tensão constante). Braço mais fraco primeiro. Última série até a falha.', k='pull-a-5', rpe=('~8-9', '10'), tech=F)),
@@ -92,7 +94,7 @@ GENERAL_NOTES = """NOTAS DO PROGRAMA (plano de 10 semanas de 05/12/2026)
 
 • Divisão: Seg Push A · Ter Pull A · Qua Legs A · Qui Push B · Sex Pull B · Sáb Legs B · Dom DESCANSO.
 • Objetivo: hipertrofia com foco em braço e panturrilha, core forte e prevenção de lesões para a volta ao beach tennis. Treinos de até 70 min; o sábado (Legs B) vai a ~75 min, porque nesse dia não há aeróbico.
-• Séries diretas por semana: bíceps 11 (3 dias), tríceps 9, panturrilha 14 (4 dias), peito 12, costas 12, quadríceps 13, posteriores 11, deltoide lateral 9, deltoide posterior 5, core 9 (3 dias), glúteo médio 5, manguito rotador 4, punho 6.
+• Séries diretas por semana: bíceps 11 (3 dias), tríceps 9, panturrilha 14 (4 dias), peito 12, costas 14, quadríceps 13, posteriores 11, deltoide lateral 9, deltoide posterior 5, core 9 (3 dias), glúteo médio 5, manguito rotador 4, punho 6.
 • Blocos: semanas 1-5 (bloco 1) e 6-10 (bloco 2). Os COMPOSTOS FIXOS são os mesmos nas 10 semanas, para medir o progresso. Na semana 6 trocam alguns isolados; os que entram começam com 2 séries nessa semana.
 • Semana 1: não há semana de introdução. Só os exercícios novos para você (rotação externa, face pull, rosca punho, Pallof, abdutora, panturrilha sentada) começam com 2 séries leves, a 2-3 reps da falha.
 • Intensidade: toda série de trabalho termina a 0-2 reps da falha. Última série até a falha só em roscas, elevações laterais e panturrilhas. Compostos param com 1-2 reps de reserva. Manguito e punho: carga leve, sem falha.
@@ -106,7 +108,7 @@ GENERAL_NOTES = """NOTAS DO PROGRAMA (plano de 10 semanas de 05/12/2026)
 CHANGES = [
   'Plano novo de 10 semanas (05/12/2026), pedido por você: substitui a prescrição da planilha. Ordem da semana mantida: Seg Push A · Ter Pull A · Qua Legs A · Qui Push B · Sex Pull B · Sáb Legs B · Dom descanso.',
   'Treinos de até 70 min, com 6 ou 7 exercícios e 18 a 23 séries; o sábado (Legs B) vai a ~75 min. Descanso de 2-3 min nos compostos e 60-90 s nos isolados. Sem superséries e sem séries opcionais.',
-  'Foco em braço (bíceps 11 séries, tríceps 9), panturrilha (14 séries em 4 dias) e core (9 séries em 3 dias). Peito e costas com 12 séries, quadríceps com 13 e posteriores com 11.',
+  'Foco em braço (bíceps 11 séries, tríceps 9), panturrilha (14 séries em 4 dias) e core (9 séries em 3 dias). Peito com 12 séries, costas com 14 (barra fixa nos dois dias de puxar), quadríceps com 13 e posteriores com 11.',
   'Prevenção para o beach tennis: rotação externa de ombro (seg e qui), face pull (sex), rosca punho (ter) e punho inversa (qui e sex), Pallof press (ter), abdutora (qua e sáb) e panturrilha sentada (sex).',
   'Saíram: desenvolvimento na máquina, kickback, puxada aberta, pulldown com braço reto, suitcase carry e o abdominal na polia.',
   'Trocas por exercícios tradicionais equivalentes: elevação lateral com halteres, tríceps testa, rosca direta com barra EZ e rosca inclinada com halteres. No bloco 2 (semanas 6-10) parte dos isolados muda.',

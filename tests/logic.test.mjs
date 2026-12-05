@@ -20,7 +20,7 @@ const seqNames = (w, t, states = {}) => L.sequence(wo(w, t), states, pid).map(s 
 test('I1 plano de 10 semanas: contagens', () => {
   const lines = P.weeks.flatMap(w => w.workouts.flatMap(x => x.lines));
   assert.equal(P.weeks.length, 10);
-  assert.equal(lines.length, 410); // 41 linhas por semana
+  assert.equal(lines.length, 420); // 42 linhas por semana
   assert.equal(new Set(lines.map(l => l.id)).size, lines.length);
   assert.equal(lines.reduce((a, l) => a + l.opt, 0), 0);
   assert.equal(lines.filter(l => l.ss).length, 0);
@@ -174,10 +174,10 @@ test('plano: até 7 exercícios, descansos, aquecimento e volume semanal', () =>
   for (const w of [2, 3, 8]) {
     const v = vol(w);
     assert.deepEqual([v['Bíceps'], v['Tríceps'], v['Panturrilha'], v['Abdômen'], v['Peitoral'], v['Quadríceps'], v['Deltoide lateral']], [11, 9, 14, 9, 12, 13, 9]);
-    assert.deepEqual([v['Manguito rotador'], v['Antebraço'], v['Glúteos'], v['Costas (dorsais)'] + v['Costas (meio)']], [4, 6, 5, 12]);
+    assert.deepEqual([v['Manguito rotador'], v['Antebraço'], v['Glúteos'], v['Costas (dorsais)'] + v['Costas (meio)']], [4, 6, 5, 14]);
   }
   for (const w of P.weeks) for (const x of w.workouts) {
-    assert.ok(x.lines.length >= 6 && x.lines.length <= 7);
+    assert.ok(x.lines.length >= 6 && x.lines.length <= 8);
     assert.deepEqual(x.lines.map(l => l.pos), x.lines.map((_, i) => i + 1));
     assert.notEqual(x.lines[0].warm, '0');
     for (const l of x.lines) { assert.ok(['2-3 min', '60-90 s'].includes(l.rest)); assert.ok(l.sets >= 2 && l.sets <= 4); assert.ok(l.notes.length > 20); }
@@ -198,6 +198,14 @@ test('descrições: todo exercício e toda alternativa do plano tem como fazer',
   for (const w of P.weeks) for (const x of w.workouts) for (const l of x.lines) for (const o of l.options) {
     const d = P.desc[o.ex]; assert.ok(d, P.exercises[o.ex]);
     for (const k of ['pt', 'pos', 'mov', 'cuid']) assert.ok(d[k] && d[k].length > (k === 'pt' ? 5 : 20), `${P.exercises[o.ex]} ${k}`);
+  }
+});
+test('Pull A começa com 2 séries de barra neutra; a puxada neutra mantém o id', () => {
+  for (const w of [1, 2, 6, 10]) {
+    const x = wo(w, 'Pull A');
+    assert.deepEqual([name(x.lines[0]), x.lines[0].sets, x.lines[0].rest, x.lines[0].warm], ['Neutral-Grip Pull-Up', 2, '2-3 min', '2']);
+    assert.deepEqual([name(x.lines[1]), x.lines[1].id, x.lines[1].warm], ['Neutral-Grip Lat Pulldown', `w${w}-pull-a-1`, '0']);
+    assert.deepEqual(x.lines[1].options.map(o => P.exercises[o.ex]), ['Neutral-Grip Lat Pulldown', 'Machine Pulldown', 'Wide-Grip Lat Pulldown']);
   }
 });
 test('registros antigos continuam achados pelo id da linha quando o exercício não mudou', () => {
