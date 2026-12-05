@@ -353,7 +353,7 @@ function cloudSheet(msg) {
 async function cloudSave() {
   const r = cloud.parseRepo($('cRepo').value), tokIn = $('cTok').value.trim(), old = meta.cloud || {};
   const token = tokIn || old.token;
-  if (!r) return cloudSheet({ bad: true, text: 'Escreva o repositório no formato dono/nome, por exemplo lcsmac/treino-backup.' });
+  if (!r) return cloudSheet({ bad: true, text: `Não entendi o repositório "${$('cRepo').value}". Escreva no formato dono/nome, por exemplo lcsmac/treino-backup, ou cole o endereço do repositório.` });
   if (!token) return cloudSheet({ bad: true, text: 'Cole o token de acesso.' });
   cloudSheet({ text: 'Testando…' });
   // Antes de enviar, junta o que já estiver no GitHub (aparelho novo ou reinstalado): nunca sobrescreve um backup com menos dados.
