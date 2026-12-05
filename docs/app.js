@@ -1,5 +1,6 @@
 import * as L from './logic.js';
 import * as store from './store.js';
+import * as cloud from './cloud.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -28,6 +29,9 @@ async function init() {
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });
   wake();
   document.addEventListener('visibilitychange', wake);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && cloudTimer) cloudPush(); });
+  addEventListener('online', () => scheduleCloud(2000));
+  scheduleCloud(5000);
   if (window.visualViewport) {
     const f = () => document.documentElement.style.setProperty('--kb', Math.max(0, innerHeight - visualViewport.height - visualViewport.offsetTop) + 'px');
     visualViewport.addEventListener('resize', f); visualViewport.addEventListener('scroll', f);
@@ -37,7 +41,39 @@ async function wake() { try { if (document.visibilityState === 'visible' && navi
 
 function persistState(line) { const k = L.stateKey(P.id, line.id); return store.put('states', k, states[k]); }
 function setMeta(k, v) { meta[k] = v; return store.put('meta', k, v); }
-function saveLog(r) { logs[r.id] = r; return store.put('logs', r.id, r); }
+function saveLog(r) {
+  const was = logs[r.id];
+  logs[r.id] = r;
+  if (r.status === 'done' || (was && was.status === 'done')) scheduleCloud();
+  return store.put('logs', r.id, r);
+}
+
+// ---- Backup automático no GitHub ----
+let cloudTimer = null, cloudBusy = false;
+const cloudCfg = () => { const c = meta.cloud; return c && c.on && c.token && c.owner && c.repo ? c : null; };
+function scheduleCloud(delay = 15000) {
+  if (!cloudCfg()) return;
+  clearTimeout(cloudTimer); cloudTimer = setTimeout(() => cloudPush(), delay);
+}
+async function cloudPush(force = false) {
+  const c = cloudCfg(); if (!c || cloudBusy) return null;
+  clearTimeout(cloudTimer); cloudTimer = null;
+  const text = JSON.stringify(backupData()), fp = cloud.fingerprint(text);
+  if (!force && fp === c.lastFp) return { ok: true, same: true };
+  cloudBusy = true;
+  const r = await cloud.push(c, text);
+  cloudBusy = false;
+  const cur = meta.cloud || c;
+  if (r.ok) {
+    await setMeta('cloud', { ...cur, lastFp: fp, lastAt: now(), lastCount: doneCount(), lastError: null });
+    await setMeta('lastBackup', { at: now(), count: doneCount(), auto: true });
+  } else {
+    await setMeta('cloud', { ...cur, lastError: r.error, errorAt: now(), offline: r.status === 0 });
+    if (r.status === 0) scheduleCloud(60000);
+  }
+  renderBanners();
+  return r;
+}
 
 function toast(text, undoFn) {
   const t = $('toast'); clearTimeout(toastTimer);
@@ -153,14 +189,7 @@ function render() {
     `<div class="bar"><i style="width:${pr.total ? Math.round(pr.done / pr.total * 100) : 0}%"></i></div>` +
     `<select class="exsel" id="selLine" aria-label="Exercícios do dia">${opts(lineItems, line.id)}</select>`;
 
-  let b = '';
-  const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
-  if (!standalone && !meta.hideInstall) b += `<div class="banner info"><span>Para os dados ficarem seguros, adicione à Tela de Início e use sempre pelo ícone. Aberto no Safari, os dados ficam separados.</span><button data-act="hideInstall">Entendi</button></div>`;
-  if (!store.available) b += `<div class="banner"><span>Este navegador não deixou guardar dados. Os registros se perdem ao fechar. Faça backup.</span></div>`;
-  const lb = meta.lastBackup, dc = doneCount();
-  if (dc > 0 && (!lb ? dc >= 12 : dc > lb.count && Date.now() - Date.parse(lb.at) > 7 * 864e5))
-    b += `<div class="banner"><span>${lb ? 'Há registros novos há mais de 7 dias sem backup.' : 'Você ainda não fez backup.'}</span><button data-act="backup">Fazer backup</button></div>`;
-  $('banners').innerHTML = b;
+  renderBanners();
 
   const opt = st.opt, ex = line.options[opt], cur = currentRecord(line, opt, view.set);
   const isDone = cur && cur.status === 'done' && !cur.deleted;
@@ -238,6 +267,19 @@ function render() {
   if (focusValue) { focusValue = false; try { $('val').focus(); } catch { } }
 }
 
+function renderBanners() {
+  let b = '';
+  const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  if (!standalone && !meta.hideInstall) b += `<div class="banner info"><span>Para os dados ficarem seguros, adicione à Tela de Início e use sempre pelo ícone. Aberto no Safari, os dados ficam separados.</span><button data-act="hideInstall">Entendi</button></div>`;
+  if (!store.available) b += `<div class="banner"><span>Este navegador não deixou guardar dados. Os registros se perdem ao fechar. Faça backup.</span></div>`;
+  const cc = cloudCfg();
+  if (cc && cc.lastError && !cc.offline) b += `<div class="banner"><span>O backup automático falhou: ${esc(cc.lastError)}</span><button data-act="cloud">Ver</button></div>`;
+  const lb = meta.lastBackup, dc = doneCount();
+  if (!cc && dc > 0 && (!lb ? dc >= 12 : dc > lb.count && Date.now() - Date.parse(lb.at) > 7 * 864e5))
+    b += `<div class="banner"><span>${lb ? 'Há registros novos há mais de 7 dias sem backup.' : 'Você ainda não fez backup.'}</span><button data-act="backup">Fazer backup</button></div>`;
+  $('banners').innerHTML = b;
+}
+
 function sheet(html) { const d = $('sheet'); d.innerHTML = html + `<button class="close" data-act="closeSheet">Fechar</button>`; if (!d.open) d.showModal(); }
 
 function menuSheet() {
@@ -246,6 +288,7 @@ function menuSheet() {
     `<button class="item" data-act="general">Orientações gerais do programa</button>` +
     (P.changes && P.changes.length ? `<button class="item" data-act="changes">Sobre o plano atual<small>O que mudou em relação à planilha</small></button>` : '') +
     `<button class="item" data-act="gyms">Academias<small>${gyms().map(g => esc(g.name)).join(' · ')}</small></button>` +
+    `<button class="item" data-act="cloud">Backup automático (GitHub)<small>${cloudStatus()}</small></button>` +
     `<button class="item" data-act="backup">Fazer backup<small>${lb ? `Último: ${new Date(lb.at).toLocaleString('pt-BR')} (${lb.count} séries)` : 'Nenhum backup feito ainda'}</small></button>` +
     `<button class="item" data-act="restore">Restaurar backup<small>Junta com os registros atuais; vale o mais recente.</small></button>` +
     `<button class="item" data-act="csv">Exportar CSV<small>${doneCount()} séries concluídas</small></button>` +
@@ -277,16 +320,66 @@ async function deliver(name, mime, text) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000); return true;
 }
-async function backup() {
-  const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
-  const data = { format: 'lcs-workout-backup', version: 1, createdAt: now(), programs: [{ id: P.id, name: P.name, sourceFile: P.sourceFile, sha256: P.sha256 }],
+function backupData() {
+  return { format: 'lcs-workout-backup', version: 1, createdAt: now(), programs: [{ id: P.id, name: P.name, sourceFile: P.sourceFile, sha256: P.sha256 }],
     logs: Object.values(logs), states: Object.entries(states).map(([key, v]) => ({ key, ...v })), position: meta.position || null, gyms: gyms(), gym: curGym() };
+}
+async function backup() {
+  const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-'), data = backupData();
   if (await deliver(`treino-backup-${stamp}.json`, 'application/json', JSON.stringify(data))) { await setMeta('lastBackup', { at: now(), count: doneCount() }); toast('Backup gerado.'); render(); }
 }
-async function restoreFile(file) {
-  let obj; try { obj = JSON.parse(await file.text()); } catch { obj = null; }
+function cloudStatus() {
+  const c = cloudCfg();
+  if (!c) return 'Desligado. Toque para configurar.';
+  if (c.lastError && !c.offline) return 'Com erro: toque para ver.';
+  return c.lastAt ? `Ativo · último envio ${new Date(c.lastAt).toLocaleString('pt-BR')} (${c.lastCount} séries)` : 'Ativo · nenhum envio ainda';
+}
+function cloudSheet(msg) {
+  const c = meta.cloud || {}, on = !!cloudCfg();
+  const typedRepo = $('cRepo') ? $('cRepo').value : null, typedTok = $('cTok') ? $('cTok').value : '';
+  sheet(`<h2>Backup automático</h2>` +
+    `<p>Depois de cada série registrada, o app envia o backup para um repositório privado seu no GitHub (com internet). O token fica guardado só neste aparelho e não vai no arquivo de backup.</p>` +
+    (msg ? `<div class="msg${msg.bad ? ' bad' : ''}">${esc(msg.text)}</div>` : '') +
+    (on ? `<p><b>${esc(c.owner)}/${esc(c.repo)}</b> · ${esc(cloudStatus())}</p>` +
+      (c.lastError && !msg ? `<div class="msg${c.offline ? '' : ' bad'}">${esc(c.lastError)}</div>` : '') +
+      `<button class="item" data-act="cloudNow">Enviar agora</button>` +
+      `<button class="item" data-act="cloudRestore">Restaurar do GitHub<small>Junta com os registros deste aparelho; vale o mais recente.</small></button>` +
+      `<h3>Trocar repositório ou token</h3>` : '') +
+    `<label class="lbl" for="cRepo">Repositório (dono/nome)</label><input id="cRepo" class="txt" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="lcsmac/treino-backup" value="${esc(typedRepo != null ? typedRepo : (c.owner ? c.owner + '/' + c.repo : ''))}">` +
+    `<label class="lbl" for="cTok">Token de acesso</label><input id="cTok" class="txt" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${c.token ? 'Token salvo (cole outro para trocar)' : 'github_pat_…'}" value="${esc(msg && msg.bad ? typedTok : '')}">` +
+    `<button class="item" data-act="cloudSave">Salvar e testar</button>` +
+    (on ? `<button class="item" data-act="cloudOff">Desligar backup automático<small>Apaga o token deste aparelho. Os backups no GitHub continuam lá.</small></button>` : ''));
+}
+async function cloudSave() {
+  const r = cloud.parseRepo($('cRepo').value), tokIn = $('cTok').value.trim(), old = meta.cloud || {};
+  const token = tokIn || old.token;
+  if (!r) return cloudSheet({ bad: true, text: 'Escreva o repositório no formato dono/nome, por exemplo lcsmac/treino-backup.' });
+  if (!token) return cloudSheet({ bad: true, text: 'Cole o token de acesso.' });
+  cloudSheet({ text: 'Testando…' });
+  // Antes de enviar, junta o que já estiver no GitHub (aparelho novo ou reinstalado): nunca sobrescreve um backup com menos dados.
+  const got = await cloud.pull({ ...r, token });
+  if (!got.ok) return cloudSheet({ bad: true, text: got.error });
+  let merged = null;
+  if (got.text) { merged = await mergeBackup(got.text); if (merged.error) return cloudSheet({ bad: true, text: 'O arquivo no GitHub não é um backup deste app: ' + merged.error }); }
+  await setMeta('cloud', { ...r, token, on: true, lastFp: null, lastError: null, lastAt: old.owner === r.owner && old.repo === r.repo ? old.lastAt : null, lastCount: old.lastCount });
+  const res = await cloudPush(true);
+  const joined = merged ? ` O backup que já estava lá foi juntado a este aparelho (${merged.added} registros novos).` : '';
+  cloudSheet(res && res.ok ? { text: 'Pronto: backup enviado. A partir de agora o envio é automático.' + joined } : { bad: true, text: (res && res.error) || 'Não foi possível enviar.' });
+  goResume(); render();
+}
+async function cloudRestore() {
+  const c = cloudCfg(); if (!c) return;
+  cloudSheet({ text: 'Baixando…' });
+  const r = await cloud.pull(c);
+  if (!r.ok) return cloudSheet({ bad: true, text: r.error });
+  if (!r.text) return cloudSheet({ bad: true, text: 'Ainda não há backup nesse repositório.' });
+  await restoreText(r.text);
+}
+async function restoreFile(file) { return restoreText(await file.text()); }
+async function mergeBackup(text) {
+  let obj; try { obj = JSON.parse(text); } catch { obj = null; }
   const err = L.validateBackup(obj);
-  if (err) { sheet(`<h2>Restaurar backup</h2><div class="msg bad">${esc(err)} Nada foi alterado.</div>`); return; }
+  if (err) return { error: err };
   const m = L.mergeLogs(logs, obj.logs);
   logs = m.logs; await store.putMany('logs', Object.entries(logs));
   const sts = (obj.states || []).filter(s => !states[s.key]);
@@ -297,10 +390,18 @@ async function restoreFile(file) {
     if (add.length) await setMeta('gyms', [...mine, ...add]);
   }
   if (!meta.position && obj.position) await setMeta('position', obj.position);
-  sheet(`<h2>Backup restaurado</h2><div class="msg">${m.added} registros novos, ${m.updated} atualizados, ${m.ignored} já estavam iguais ou mais recentes.</div>`);
+  return m;
+}
+function goResume() {
   const t = L.resumeTarget(P, logs, states, meta.position);
   if (t.step) { view.week = t.week; view.type = t.type; view.lineId = t.step.lineId; view.set = t.step.set; }
-  render();
+}
+async function restoreText(text) {
+  const m = await mergeBackup(text);
+  if (m.error) { sheet(`<h2>Restaurar backup</h2><div class="msg bad">${esc(m.error)} Nada foi alterado.</div>`); return; }
+  scheduleCloud();
+  sheet(`<h2>Backup restaurado</h2><div class="msg">${m.added} registros novos, ${m.updated} atualizados, ${m.ignored} já estavam iguais ou mais recentes.</div>`);
+  goResume(); render();
 }
 
 document.addEventListener('click', e => {
@@ -332,6 +433,11 @@ document.addEventListener('click', e => {
     case 'closeSheet': $('sheet').close(); break;
     case 'hideInstall': setMeta('hideInstall', true); render(); break;
     case 'backup': backup(); break;
+    case 'cloud': $('sheet').innerHTML = ''; cloudSheet(); break;
+    case 'cloudSave': cloudSave(); break;
+    case 'cloudNow': cloudSheet({ text: 'Enviando…' }); cloudPush(true).then(r => { cloudSheet(r && r.ok ? { text: 'Backup enviado.' } : { bad: true, text: (r && r.error) || 'Não foi possível enviar.' }); render(); }); break;
+    case 'cloudRestore': cloudRestore(); break;
+    case 'cloudOff': { const c = meta.cloud || {}; setMeta('cloud', { owner: c.owner, repo: c.repo, on: false }).then(() => { cloudSheet({ text: 'Backup automático desligado.' }); render(); }); break; }
     case 'restore': $('file').value = ''; $('file').click(); break;
     case 'csv': deliver(`treino-registros-${new Date().toISOString().slice(0, 10)}.csv`, 'text/csv', L.toCsv(logs, gyms())); break;
     case 'current': { const t = L.resumeTarget(P, logs, states, meta.position); if (t.step) go(t.week, t.type, t.step.lineId, t.step.set); break; }

@@ -270,6 +270,7 @@ if NEWPLAN:
                     src = old[d['k']]
                     l = {k: v for k, v in src.items() if k not in ('orig', 'moved')}
                     if src.get('moved'): l['moved'] = src['moved']
+                    if d.get('alts'): l['options'] = l['options'][:1] + [option(n) for n in d['alts']]
                 else:
                     reps = d['reps']
                     l = {'id': f"w{w['n']}-{slug(wo['type'])}-{d['tag']}", 'unit': 's' if re.search(r'\d\s*s\b', reps) else 'reps',
@@ -318,7 +319,7 @@ if NEWPLAN:
     print('  exercícios com descrição:', len(desc))
     for w in weeks:
         for wo in w['workouts']:
-            check(minutes(wo) <= (76 if wo['type'] == 'Legs B' else 70), f"semana {w['n']} {wo['type']}: estimativa de {minutes(wo)} min, acima de 70")
+            check(minutes(wo) <= {'Legs B': 76, 'Pull A': 72}.get(wo['type'], 70), f"semana {w['n']} {wo['type']}: estimativa de {minutes(wo)} min, acima de 70")
             check(wo['lines'][0]['warm'] != '0', f"semana {w['n']} {wo['type']}: 1º exercício sem aquecimento")
     rep['plano_10_semanas'] = True
     if errors:

@@ -11,5 +11,5 @@ O endereço não pode mudar depois: os registros ficam presos a ele. Faça backu
 
 ## Desenvolvimento
 - `python3 tools/convert.py tools/Programa_PPL_Hibrido_7.xlsx docs/program.json` converte a planilha e confere as contagens (falha se algo não bater).
-- `node --test tests/logic.test.mjs` roda os testes das regras.
+- `npm test` roda os testes das regras e do backup automático.
 - Para ver no computador: `python3 -m http.server 8000 --directory docs`.
