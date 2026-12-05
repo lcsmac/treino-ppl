@@ -155,6 +155,28 @@ export function lastInGym(logs, exId, set, gym, excludeId) {
   return sess.find(r => r.set === set) || sess.reduce((a, r) => (r.set > a.set ? r : a));
 }
 
+/** Dia local (AAAA-MM-DD) de um horário ISO; registros do mesmo dia não entram na comparação. */
+export function localDay(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+/** "Última vez" para comparar entre semanas, na academia `gym`, ignorando registros do dia `today`:
+ *  1) o mesmo treino da semana anterior do programa: a série de mesmo número (senão, a última série dessa sessão);
+ *  2) se não houver, a sessão mais recente de um dia anterior, com a mesma regra de série. */
+export function weekComparison(program, logs, week, type, exId, set, gym, excludeId, today) {
+  const T = r => r.doneAt || r.updatedAt || '';
+  const rs = Object.values(logs).filter(r => isDone(r) && r.exId === exId && r.id !== excludeId && gymOf(r) === gym && localDay(T(r)) !== today);
+  if (!rs.length) return null;
+  const pick = sess => sess.find(r => r.set === set) || sess.reduce((a, r) => (r.set > a.set ? r : a));
+  const prevWeek = rs.filter(r => r.programId === program.id && r.week === week - 1 && r.workout === type);
+  if (prevWeek.length) return { kind: 'prev', rec: pick(prevWeek) };
+  const latest = rs.reduce((a, r) => (T(r) > T(a) ? r : a));
+  const sess = rs.filter(r => r.programId === latest.programId && r.week === latest.week && r.workout === latest.workout && localDay(T(r)) === localDay(T(latest)));
+  return { kind: 'earlier', rec: pick(sess) };
+}
+
 /** Carga sugerida: série anterior do mesmo exercício neste treino; senão, a da comparação. */
 export function suggestedLoad(program, logs, week, type, line, opt, set, gym) {
   for (let s = set - 1; s >= 1; s--) {

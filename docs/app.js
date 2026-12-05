@@ -175,10 +175,11 @@ function render() {
   const sug = !cur || cur.deleted ? L.suggestedLoad(P, logs, view.week, view.type, line, opt, view.set, curGym()) : null;
   const loadVal = cur && !cur.deleted ? L.fmtNum(cur.load) : '';
   const valVal = cur && !cur.deleted ? L.fmtNum(cur.value) : '';
-  const lg = L.lastInGym(logs, ex.ex, view.set, curGym(), L.logId(P.id, line.id, opt, view.set));
-  const cmpHtml = `<div class="cmp${lg ? '' : ' none'}"><strong>Última vez · série ${view.set}</strong>` + (lg
-    ? `<button class="t" data-act="copy" data-load="${lg.load ?? ''}">Sem. ${lg.week} · série ${lg.set}${lg.set !== view.set ? ` (sem a série ${view.set})` : ''}: <b>${esc(L.fmtResult(lg))}</b></button>`
-    : `<span class="sub">Sem registro deste exercício nesta academia.</span>`) + `</div>`;
+  const wc = L.weekComparison(P, logs, view.week, view.type, ex.ex, view.set, curGym(), L.logId(P.id, line.id, opt, view.set), L.localDay(now()));
+  const lg = wc && wc.rec;
+  const cmpHtml = `<div class="cmp${lg ? '' : ' none'}"><strong>${wc && wc.kind === 'prev' ? 'Semana anterior' : 'Última vez'} · série ${view.set}</strong>` + (lg
+    ? `<button class="t" data-act="copy" data-load="${lg.load ?? ''}">Sem. ${lg.week}${lg.workout !== view.type ? ` · ${esc(lg.workout)}` : ''} · série ${lg.set}${lg.set !== view.set ? ` (sem a série ${view.set})` : ''}: <b>${esc(L.fmtResult(lg))}</b></button>`
+    : `<span class="sub">Sem registro anterior deste exercício nesta academia.</span>`) + `</div>`;
 
   let optNote = '';
   if (line.opt) {
@@ -252,7 +253,7 @@ function menuSheet() {
     `<p>Programa: ${esc(P.sourceFile)} · ${esc(P.id)}</p>`);
 }
 function gymsSheet() {
-  sheet(`<h2>Academias</h2><p>Cada série registrada guarda a academia escolhida no topo. A comparação mostra a última vez na academia selecionada.</p>` +
+  sheet(`<h2>Academias</h2><p>Cada série registrada guarda a academia escolhida no topo. A comparação mostra a mesma série do mesmo treino na semana anterior, na academia selecionada; se não houver, a última vez em um dia anterior.</p>` +
     gyms().map(g => `<div class="gymrow"><input data-gym="${esc(g.id)}" value="${esc(g.name)}" maxlength="30" aria-label="Nome da academia"><button data-act="gymSave" data-id="${esc(g.id)}">Salvar</button></div>`).join('') +
     `<h3>Nova academia</h3><div class="gymrow"><input id="newGym" maxlength="30" placeholder="Nome" aria-label="Nova academia"><button data-act="gymAdd">Adicionar</button></div>` +
     `<p>Registros feitos antes desta função ficam na primeira academia da lista.</p>`);
