@@ -1,0 +1,566 @@
+{
+ "Low Incline Barbell Bench Press": {
+  "pt": "Supino inclinado baixo com barra",
+  "pos": "Banco a 15-30° (1 ou 2 furos acima do reto). Deite com os olhos embaixo da barra, pés firmes no chão, escápulas juntas e para baixo, peito alto. Pegada um pouco mais larga que os ombros.",
+  "mov": "Desça a barra em 2-3 s até tocar a parte alta do peito, com os cotovelos a ~45-60° do tronco. Pausa curta e empurre para cima e levemente para trás, até estender os braços.",
+  "cuid": "Não quique a barra no peito, não tire o quadril do banco e não deixe os ombros rolarem para a frente no alto. Punhos retos, em cima dos cotovelos."
+ },
+ "Low Incline Smith Machine Press": {
+  "pt": "Supino inclinado baixo no Smith",
+  "pos": "Banco a 15-30° centralizado no Smith, de modo que a barra desça na parte alta do peito. Escápulas juntas e para baixo, pés firmes.",
+  "mov": "Destrave, desça em 2-3 s até tocar o peito alto, pausa curta e empurre até estender os braços.",
+  "cuid": "Ajuste o banco antes de carregar: se a barra descer no pescoço ou na barriga, mova o banco. Não solte as escápulas no alto."
+ },
+ "45° Incline Machine Press": {
+  "pt": "Supino inclinado na máquina (45°)",
+  "pos": "Regule o assento para as manoplas ficarem na altura da parte alta do peito. Costas e cabeça apoiadas, escápulas juntas.",
+  "mov": "Empurre até quase estender os cotovelos e volte em 2-3 s até sentir o peito alongar.",
+  "cuid": "Não tire as costas do encosto nem encolha os ombros. Cotovelos abaixo da linha dos ombros."
+ },
+ "Low Incline DB Press": {
+  "pt": "Supino inclinado baixo com halteres",
+  "pos": "Banco a 15-30°. Sente com os halteres nas coxas e deite levando-os ao peito com ajuda dos joelhos. Escápulas juntas e para baixo, pés firmes.",
+  "mov": "Empurre os halteres para cima até quase se tocarem, sem bater. Desça em 2-3 s até as mãos ficarem ao lado do peito, com os cotovelos a ~45-60° do tronco.",
+  "cuid": "Não desça além do ponto em que o ombro incomoda. Punhos em cima dos cotovelos o tempo todo. Ao terminar, traga os halteres para as coxas e sente."
+ },
+ "Pec Deck": {
+  "pt": "Peck deck (voador)",
+  "pos": "Assento na altura em que as mãos ficam na linha do peito, com os cotovelos um pouco abaixo dos ombros. Costas apoiadas, peito alto, cotovelos levemente dobrados.",
+  "mov": "Feche os braços em arco até as mãos se encontrarem na frente do peito, segure 1 s e volte em 2-3 s até sentir o peito alongar.",
+  "cuid": "Não deixe os ombros irem para a frente ao fechar. Não abra além do confortável para o ombro. O ângulo do cotovelo não muda."
+ },
+ "Seated Cable Flye": {
+  "pt": "Crucifixo no cabo sentado (crossover sentado)",
+  "pos": "Banco com encosto entre as duas polias, reguladas na altura do peito. Pegue uma alça em cada mão, costas apoiadas, cotovelos levemente dobrados.",
+  "mov": "Feche os braços em arco até as mãos se encontrarem na frente do peito, segure 1 s e volte em 2-3 s até sentir o peito alongar.",
+  "cuid": "Não transforme em supino: o cotovelo não dobra nem estende durante o movimento. Ombros para trás e para baixo."
+ },
+ "DB Flye": {
+  "pt": "Crucifixo com halteres",
+  "pos": "Deitado no banco reto (ou a 15-30° no dia do inclinado), halteres acima do peito, palmas viradas uma para a outra, cotovelos levemente dobrados.",
+  "mov": "Abra os braços em arco, em 2-3 s, até os halteres chegarem perto da linha do peito. Feche pelo mesmo arco até quase se tocarem.",
+  "cuid": "Não desça além do confortável: embaixo o ombro está vulnerável. Carga moderada. Mantenha o mesmo ângulo do cotovelo."
+ },
+ "Incline DB Flye": {
+  "pt": "Crucifixo inclinado com halteres",
+  "pos": "Banco a ~30°. Halteres acima da parte alta do peito, palmas viradas uma para a outra, cotovelos levemente dobrados, escápulas juntas.",
+  "mov": "Abra os braços em arco, em 2-3 s, até sentir o peito superior alongar. Feche pelo mesmo arco até quase se tocarem.",
+  "cuid": "Não busque alongamento extremo com carga. Não dobre mais os cotovelos para subir (viraria supino)."
+ },
+ "DB Lateral Raise": {
+  "pt": "Elevação lateral com halteres",
+  "pos": "Em pé, tronco levemente inclinado para a frente, halteres ao lado das coxas, cotovelos levemente dobrados.",
+  "mov": "Eleve os braços para os lados, um pouco à frente do corpo, até a altura dos ombros. Pense em afastar as mãos, não em subir. Desça em 2-3 s.",
+  "cuid": "Não encolha os ombros e não use impulso do tronco. Não suba acima da linha dos ombros. Se precisar balançar, a carga está alta."
+ },
+ "Machine Lateral Raise": {
+  "pt": "Elevação lateral na máquina",
+  "pos": "Assento na altura em que o eixo da máquina fica alinhado com o ombro. Peito ou costas no apoio, antebraços ou cotovelos nas almofadas.",
+  "mov": "Empurre as almofadas para os lados com os cotovelos até a altura dos ombros. Desça em 2-3 s sem deixar o peso encostar.",
+  "cuid": "Não encolha os ombros. Empurre com o cotovelo, não com a mão."
+ },
+ "High-Cable Lateral Raise": {
+  "pt": "Elevação lateral com polia alta",
+  "pos": "Polia regulada na altura do quadril ou um pouco acima. Fique de lado para a máquina e pegue a alça com a mão de fora, com o cabo passando na frente do corpo.",
+  "mov": "Eleve o braço para o lado até a altura do ombro e desça em 2-3 s, deixando a mão cruzar um pouco à frente do corpo para alongar o deltoide.",
+  "cuid": "Suba só até ~90° e deixe o cotovelo guiar. Não encolha o ombro nem gire o tronco."
+ },
+ "Egyptian Cable Lateral Raise": {
+  "pt": "Elevação lateral egípcia no cabo",
+  "pos": "Polia baixa. Fique de lado, segure na máquina com a mão de dentro e incline o corpo para longe dela. Alça na mão de fora, cabo passando na frente das pernas.",
+  "mov": "Eleve o braço para o lado até a altura do ombro e desça em 2-3 s até a mão passar à frente da coxa.",
+  "cuid": "Corpo parado e inclinado o tempo todo. Não encolha o ombro. Braço mais fraco primeiro."
+ },
+ "Single-Arm Cable Lateral Raise": {
+  "pt": "Elevação lateral unilateral no cabo",
+  "pos": "Polia baixa. De lado para a máquina, alça na mão de fora, cabo passando na frente (ou atrás) do corpo. A outra mão segura a máquina.",
+  "mov": "Eleve o braço para o lado até a altura do ombro, com o cotovelo levemente dobrado. Desça em 2-3 s.",
+  "cuid": "Não suba acima de ~90° e não gire o tronco para ajudar. Braço mais fraco primeiro."
+ },
+ "Meadows Incline DB Lateral Raise": {
+  "pt": "Elevação lateral deitado de lado no banco inclinado",
+  "pos": "Banco a ~30-45°. Deite de lado com o ombro de baixo apoiado e o halter na mão de cima, braço pendurado à frente do corpo.",
+  "mov": "Eleve o braço para cima e para o lado até ficar na linha do ombro. Desça em 2-3 s até o halter passar à frente do banco.",
+  "cuid": "Carga bem menor que em pé. Não gire o tronco para trás e não encolha o ombro."
+ },
+ "1-Arm 45° Cable Rear Delt Flye": {
+  "pt": "Crucifixo inverso unilateral no cabo a 45°",
+  "pos": "Polia na altura do peito, sem alça ou com alça. De frente para a máquina e levemente de lado, pegue o cabo com a mão oposta, braço cruzado à frente do corpo.",
+  "mov": "Puxe o braço para trás e para fora, a ~45° abaixo da linha do ombro, até a mão passar da linha do corpo. Volte em 2-3 s.",
+  "cuid": "Cotovelo quase estendido e fixo. Não gire o tronco e não encolha o trapézio."
+ },
+ "Cable Reverse Flye": {
+  "pt": "Crucifixo inverso no cabo (cabos cruzados)",
+  "pos": "Duas polias na altura dos ombros. Pegue o cabo da direita com a mão esquerda e o da esquerda com a direita, sem alças. Um passo para trás, braços estendidos à frente.",
+  "mov": "Abra os braços para os lados e para trás, em arco amplo, até a linha dos ombros. Volte em 2-3 s.",
+  "cuid": "Cotovelos quase estendidos. Não junte as escápulas com força nem encolha os ombros: quem trabalha é a parte de trás do ombro."
+ },
+ "Reverse Pec Deck": {
+  "pt": "Peck deck inverso",
+  "pos": "Sente de frente para o encosto do peck deck, peito apoiado. Manoplas na altura dos ombros, braços estendidos à frente.",
+  "mov": "Abra os braços para os lados e para trás até a linha dos ombros. Volte em 2-3 s.",
+  "cuid": "Não encolha os ombros nem jogue o tronco para trás. Movimento só no ombro."
+ },
+ "Rope Face Pull": {
+  "pt": "Face pull com corda",
+  "pos": "Polia na altura do rosto ou um pouco acima, com a corda. Pegue as pontas com os polegares virados para você, um passo para trás, braços estendidos.",
+  "mov": "Puxe a corda em direção ao rosto abrindo os cotovelos para os lados, na altura dos ombros. No fim, gire os punhos para trás, como numa pose de duplo bíceps. Segure 1 s e volte devagar.",
+  "cuid": "Carga leve: se o tronco inclinar para trás, está pesado. Cotovelos altos e ombros longe das orelhas."
+ },
+ "Cable External Rotation": {
+  "pt": "Rotação externa de ombro no cabo",
+  "pos": "Polia na altura do cotovelo. Fique de lado para a máquina e pegue a alça com a mão de fora. Cotovelo dobrado a 90° e colado ao corpo (uma toalha dobrada entre o cotovelo e o tronco ajuda).",
+  "mov": "Gire o antebraço para fora, como abrir uma porta, sem descolar o cotovelo. Vá até onde o ombro permitir e volte em 2-3 s.",
+  "cuid": "Carga bem leve. O cotovelo não sai do lugar e o tronco não gira. Punho reto."
+ },
+ "Band External Rotation": {
+  "pt": "Rotação externa de ombro com elástico",
+  "pos": "Elástico preso na altura do cotovelo. De lado para o ponto de fixação, segure com a mão de fora, cotovelo a 90° e colado ao corpo.",
+  "mov": "Gire o antebraço para fora sem descolar o cotovelo. Volte em 2-3 s.",
+  "cuid": "Elástico leve. O cotovelo não sai do lugar e o tronco não gira."
+ },
+ "Side-Lying DB External Rotation": {
+  "pt": "Rotação externa deitado de lado com halter",
+  "pos": "Deite de lado no banco ou no chão. Halter leve na mão de cima, cotovelo a 90° apoiado na lateral do tronco, antebraço na frente da barriga.",
+  "mov": "Gire o antebraço para cima até onde o ombro permitir, sem descolar o cotovelo. Desça em 2-3 s.",
+  "cuid": "Halter de 1 a 4 kg. Não role o tronco para trás para ajudar."
+ },
+ "Cable External Rotation at 90°": {
+  "pt": "Rotação externa de ombro a 90° no cabo",
+  "pos": "Polia na altura do cotovelo ou um pouco abaixo. De frente para a máquina, braço aberto para o lado na altura do ombro, cotovelo a 90°, antebraço apontando para a frente.",
+  "mov": "Mantendo o cotovelo parado na altura do ombro, gire o antebraço para cima e para trás até ficar na vertical, como a preparação de um saque. Volte em 2-3 s.",
+  "cuid": "Carga muito leve. O cotovelo não cai nem vai para trás. Se doer na frente do ombro, use a versão com o cotovelo junto ao corpo."
+ },
+ "Band External Rotation at 90°": {
+  "pt": "Rotação externa de ombro a 90° com elástico",
+  "pos": "Elástico preso na altura do peito. De frente para ele, braço aberto para o lado na altura do ombro, cotovelo a 90°, antebraço apontando para a frente.",
+  "mov": "Gire o antebraço para cima e para trás até ficar na vertical, com o cotovelo parado. Volte em 2-3 s.",
+  "cuid": "Elástico leve. O cotovelo não cai. Pare se doer na frente do ombro."
+ },
+ "Overhead Cable Triceps Extension (Bar)": {
+  "pt": "Tríceps acima da cabeça no cabo com barra",
+  "pos": "Polia baixa (ou na altura da cintura) com barra reta ou EZ. De costas para a máquina, leve a barra para trás da cabeça, cotovelos apontando para a frente e para cima. Um pé à frente, tronco levemente inclinado.",
+  "mov": "Estenda os cotovelos até os braços ficarem retos. Volte em 2-3 s até as mãos chegarem atrás da cabeça, com pausa de ~1 s no alongamento.",
+  "cuid": "Só o antebraço se move: os cotovelos não abrem nem balançam. Não arqueie a lombar."
+ },
+ "Overhead Cable Triceps Extension (Rope)": {
+  "pt": "Tríceps acima da cabeça no cabo com corda",
+  "pos": "Polia baixa (ou na altura da cintura) com a corda. De costas para a máquina, mãos atrás da cabeça, cotovelos apontando para a frente e para cima. Um pé à frente.",
+  "mov": "Estenda os cotovelos e, no fim, afaste as pontas da corda. Volte em 2-3 s até as mãos chegarem atrás da cabeça, com pausa no alongamento.",
+  "cuid": "Só o antebraço se move. Não arqueie a lombar e não deixe os cotovelos abrirem."
+ },
+ "Katana Triceps Extension": {
+  "pt": "Tríceps Katana (extensão unilateral no cabo)",
+  "pos": "Polia baixa, sem alça ou com alça. De costas e levemente de lado para a máquina, a mão sobe por trás da cabeça com o cotovelo apontando para cima e para fora, a ~45°.",
+  "mov": "Estenda o cotovelo na diagonal, para cima e para fora, como sacar uma espada das costas. Volte em 2-3 s até a mão chegar atrás da nuca.",
+  "cuid": "Cotovelo travado no lugar. Tronco parado."
+ },
+ "EZ-Bar Skull Crusher": {
+  "pt": "Tríceps testa com barra EZ",
+  "pos": "Deitado no banco reto, barra EZ acima do peito com pegada fechada. Incline os braços um pouco para trás, em direção à cabeça.",
+  "mov": "Dobre só os cotovelos e desça a barra em 2-3 s até atrás da cabeça (passando da testa). Estenda de volta sem trazer os braços para a vertical.",
+  "cuid": "Cotovelos apontando para o teto e sem abrir. Os braços ficam inclinados para trás o tempo todo. Se o cotovelo doer, troque pelos halteres."
+ },
+ "DB Skull Crusher": {
+  "pt": "Tríceps testa com halteres",
+  "pos": "Deitado no banco reto, um halter em cada mão, palmas viradas uma para a outra, braços levemente inclinados para trás.",
+  "mov": "Dobre os cotovelos e desça os halteres em 2-3 s até ao lado das orelhas. Estenda de volta.",
+  "cuid": "Cotovelos fixos e apontando para o teto. A pegada neutra costuma ser mais gentil com o cotovelo."
+ },
+ "Triceps Pressdown (Bar)": {
+  "pt": "Tríceps na polia com barra",
+  "pos": "Polia alta com barra reta ou em V. De frente, tronco levemente inclinado, cotovelos colados ao lado do corpo.",
+  "mov": "Empurre a barra para baixo até estender os cotovelos, aperte 1 s e volte em 2-3 s até os antebraços passarem um pouco da horizontal.",
+  "cuid": "Os cotovelos não saem do lado do corpo. Não use o peso do tronco para empurrar."
+ },
+ "Triceps Pressdown (Rope)": {
+  "pt": "Tríceps na polia com corda",
+  "pos": "Polia alta com a corda. De frente, tronco levemente inclinado, cotovelos colados ao lado do corpo.",
+  "mov": "Empurre para baixo e, no fim, afaste as pontas da corda ao lado das coxas. Volte em 2-3 s.",
+  "cuid": "Cotovelos fixos. Não incline o tronco sobre a corda."
+ },
+ "Single-Arm Triceps Pressdown": {
+  "pt": "Tríceps na polia unilateral",
+  "pos": "Polia alta com alça (pegada por cima ou por baixo). Cotovelo colado ao lado do corpo, tronco firme.",
+  "mov": "Estenda o cotovelo até o braço ficar reto, aperte 1 s e volte em 2-3 s.",
+  "cuid": "Não gire o tronco nem deixe o ombro ir para a frente. Braço mais fraco primeiro."
+ },
+ "DB Triceps Kickback": {
+  "pt": "Tríceps coice com halter",
+  "pos": "Apoie uma mão e um joelho no banco, tronco paralelo ao chão. Braço de trabalho colado ao tronco, cotovelo a 90°.",
+  "mov": "Estenda o cotovelo até o braço ficar reto e paralelo ao chão, aperte 1 s e volte devagar.",
+  "cuid": "O braço não balança: só o antebraço se move. Carga leve."
+ },
+ "Machine Preacher Curl": {
+  "pt": "Rosca Scott na máquina",
+  "pos": "Regule o assento para as axilas encostarem no topo do apoio e os braços ficarem inteiros na almofada. Cotovelos alinhados com o eixo da máquina.",
+  "mov": "Dobre os cotovelos até em cima, aperte 1 s e desça em 2-3 s até quase estender os braços.",
+  "cuid": "Não tire os cotovelos da almofada nem levante o quadril. Embaixo, não trave o cotovelo com tranco."
+ },
+ "EZ-Bar Preacher Curl": {
+  "pt": "Rosca Scott com barra EZ",
+  "pos": "Sente no banco Scott com as axilas no topo da almofada e os braços inteiros apoiados. Pegada na parte inclinada da barra EZ, palmas para cima.",
+  "mov": "Suba a barra até os antebraços ficarem quase na vertical e desça em 2-3 s até quase estender os braços.",
+  "cuid": "A parte de baixo é a que mais conta: desça controlando, sem quicar. Não tire os cotovelos do apoio."
+ },
+ "DB Preacher Curl": {
+  "pt": "Rosca Scott unilateral com halter",
+  "pos": "Um braço por vez no banco Scott (ou no encosto de um banco inclinado), axila no topo da almofada, palma para cima.",
+  "mov": "Suba o halter até o antebraço ficar quase na vertical e desça em 2-3 s até quase estender o braço.",
+  "cuid": "Não gire o ombro para ajudar. Braço mais fraco primeiro, mesmas repetições nos dois."
+ },
+ "Incline DB Stretch Curl": {
+  "pt": "Rosca inclinada com halteres",
+  "pos": "Banco a ~45-60°. Sente com as costas e a cabeça apoiadas e deixe os braços pendurados para trás do tronco, palmas para a frente.",
+  "mov": "Dobre os cotovelos subindo os halteres sem trazer os cotovelos para a frente. Desça em 2-3 s até estender os braços.",
+  "cuid": "Os cotovelos ficam apontando para o chão, atrás do tronco. Não tire as costas do banco. Carga menor que na rosca em pé."
+ },
+ "Bayesian Cable Curl": {
+  "pt": "Rosca Bayesian no cabo",
+  "pos": "Polia baixa com alça. De costas para a máquina, dê um passo à frente e deixe o braço ir para trás do tronco, palma para a frente. Pés em passada.",
+  "mov": "Dobre o cotovelo trazendo a mão até o ombro, sem o cotovelo vir para a frente. Volte em 2-3 s até estender o braço atrás do corpo.",
+  "cuid": "Tronco parado e cotovelo atrás da linha do corpo o tempo todo. Braço mais fraco primeiro."
+ },
+ "Seated Super-Bayesian High Cable Curl": {
+  "pt": "Rosca Bayesian sentado no cabo",
+  "pos": "Banco inclinado a ~60° de costas para a máquina, polia baixa atrás de você. Sente apoiado e pegue a alça com o braço pendurado para trás do tronco.",
+  "mov": "Dobre o cotovelo trazendo a mão até o ombro e volte em 2-3 s até estender totalmente o braço.",
+  "cuid": "Extensão completa embaixo, sem balançar. O cotovelo fica atrás do tronco."
+ },
+ "EZ-Bar Curl": {
+  "pt": "Rosca direta com barra EZ",
+  "pos": "Em pé, pés na largura do quadril, barra EZ com as palmas para cima na parte inclinada, cotovelos ao lado do tronco.",
+  "mov": "Dobre os cotovelos subindo a barra até a altura dos ombros e desça em 2-3 s até estender os braços.",
+  "cuid": "Não balance o tronco nem jogue os cotovelos para a frente. Se precisar de impulso, baixe a carga."
+ },
+ "EZ-Bar Cable Curl": {
+  "pt": "Rosca direta no cabo com barra EZ",
+  "pos": "Polia baixa com barra EZ. Em pé, um passo para trás, cotovelos ao lado do tronco, palmas para cima.",
+  "mov": "Dobre os cotovelos até a barra chegar perto dos ombros, aperte 1 s e desça em 2-3 s até estender os braços.",
+  "cuid": "Cotovelos fixos ao lado do corpo. Tronco parado."
+ },
+ "Straight-Bar Cable Curl": {
+  "pt": "Rosca direta no cabo com barra reta",
+  "pos": "Polia baixa com barra reta. Em pé, um passo para trás, cotovelos ao lado do tronco, palmas totalmente para cima.",
+  "mov": "Dobre os cotovelos até a barra chegar perto dos ombros, aperte 1 s e desça em 2-3 s.",
+  "cuid": "Se o punho incomodar com a barra reta, use a EZ. Cotovelos fixos."
+ },
+ "DB Curl": {
+  "pt": "Rosca direta com halteres",
+  "pos": "Em pé ou sentado, halteres ao lado do corpo, palmas para a frente (ou girando para cima durante a subida).",
+  "mov": "Dobre os cotovelos subindo os halteres até os ombros e desça em 2-3 s até estender os braços.",
+  "cuid": "Não balance o tronco. Cotovelos ao lado do corpo."
+ },
+ "DB Hammer Curl": {
+  "pt": "Rosca martelo com halteres",
+  "pos": "Em pé, halteres ao lado do corpo, palmas viradas uma para a outra (como segurar um martelo).",
+  "mov": "Dobre os cotovelos subindo os halteres até os ombros sem girar o punho. Desça em 2-3 s.",
+  "cuid": "Cotovelos ao lado do corpo e sem impulso. Pode ser alternado ou os dois juntos."
+ },
+ "Cable Rope Hammer Curl": {
+  "pt": "Rosca martelo na corda",
+  "pos": "Polia baixa com a corda. Em pé, um passo para trás, polegares para cima, cotovelos ao lado do tronco.",
+  "mov": "Dobre os cotovelos até as mãos chegarem perto dos ombros e desça em 2-3 s até estender.",
+  "cuid": "Cotovelos fixos. Punhos retos, sem dobrar."
+ },
+ "Reverse-Grip EZ-Bar Curl": {
+  "pt": "Rosca inversa com barra EZ",
+  "pos": "Em pé, barra EZ com as palmas para baixo, na largura dos ombros, cotovelos ao lado do tronco.",
+  "mov": "Dobre os cotovelos subindo a barra até os ombros e desça em 2-3 s.",
+  "cuid": "Carga bem menor que na rosca direta. Punhos retos, sem deixar a mão cair."
+ },
+ "Neutral-Grip Lat Pulldown": {
+  "pt": "Puxada alta com pegada neutra",
+  "pos": "Puxador de pegada neutra (palmas viradas uma para a outra). Coxas travadas sob as almofadas, tronco levemente inclinado para trás, peito alto.",
+  "mov": "Puxe levando os cotovelos em direção ao quadril até o pegador chegar na parte alta do peito. Volte em 2-3 s até estender os braços e sentir o dorsal alongar.",
+  "cuid": "Comece o movimento abaixando os ombros, sem encolher. Não jogue o tronco para trás para puxar."
+ },
+ "Machine Pulldown": {
+  "pt": "Puxada alta na máquina (articulada)",
+  "pos": "Regule o assento e as almofadas das coxas. Pegue as manoplas com os braços estendidos acima da cabeça, peito alto.",
+  "mov": "Puxe os cotovelos para baixo e para trás até as mãos chegarem na altura do peito. Volte em 2-3 s até estender os braços.",
+  "cuid": "Não tire o quadril do assento. Ombros para baixo, sem encolher."
+ },
+ "Neutral-Grip Pull-Up": {
+  "pt": "Barra fixa com pegada neutra",
+  "pos": "Segure nas barras paralelas (palmas viradas uma para a outra). Pendure com os braços estendidos, pernas levemente à frente, abdômen firme.",
+  "mov": "Puxe o corpo até o queixo passar das mãos, levando os cotovelos em direção ao quadril. Desça em 2-3 s até estender os braços.",
+  "cuid": "Sem balanço nem chute. Comece abaixando os ombros. Se passar de 10 reps, prenda carga na cintura."
+ },
+ "Wide-Grip Pull-Up": {
+  "pt": "Barra fixa com pegada aberta",
+  "pos": "Pegada por cima, um pouco mais larga que os ombros. Pendure com os braços estendidos, abdômen firme, pernas levemente à frente.",
+  "mov": "Puxe o peito em direção à barra levando os cotovelos para baixo e para os lados, até o queixo passar da barra. Desça em 2-3 s até estender os braços.",
+  "cuid": "Sem balanço. Não abra a pegada ao extremo. Mais de 10 reps: adicione carga; menos de 6: use a máquina ou a barra assistida."
+ },
+ "Wide-Grip Machine Pulldown": {
+  "pt": "Puxada aberta na máquina",
+  "pos": "Assento e almofadas das coxas ajustados. Pegada por cima, um pouco mais larga que os ombros, braços estendidos, peito alto.",
+  "mov": "Puxe os cotovelos para baixo e para os lados até as mãos chegarem na altura do queixo ou do peito. Volte em 2-3 s até estender os braços.",
+  "cuid": "Ombros para baixo antes de puxar. Não jogue o tronco para trás."
+ },
+ "Assisted Wide-Grip Pull-Up": {
+  "pt": "Barra fixa assistida com pegada aberta",
+  "pos": "Na máquina de barra assistida (gravitron), escolha o peso de ajuda e ajoelhe ou pise na plataforma. Pegada por cima, um pouco mais larga que os ombros.",
+  "mov": "Puxe até o queixo passar da barra e desça em 2-3 s até estender os braços.",
+  "cuid": "Mais peso na máquina = mais ajuda. Reduza a ajuda aos poucos. Sem encolher os ombros."
+ },
+ "Chest-Supported Machine Row": {
+  "pt": "Remada na máquina com apoio no peito",
+  "pos": "Assento na altura em que o apoio fica no meio do peito e as manoplas na linha da parte baixa do peito. Braços estendidos, peito colado no apoio.",
+  "mov": "Puxe os cotovelos para trás, a ~45° do tronco, até as mãos chegarem ao lado do corpo. Aperte 1 s e volte em 2-3 s deixando as escápulas abrirem.",
+  "cuid": "Não descole o peito do apoio nem encolha os ombros."
+ },
+ "Chest-Supported T-Bar Row": {
+  "pt": "Remada cavalinho com apoio no peito",
+  "pos": "Deite de bruços no apoio inclinado da máquina, peito apoiado, pés firmes. Pegue as manoplas com os braços estendidos.",
+  "mov": "Puxe os cotovelos para trás até as mãos chegarem ao lado do tronco. Aperte 1 s e volte em 2-3 s.",
+  "cuid": "Não levante o peito do apoio para ajudar. Pescoço neutro."
+ },
+ "Helms Row": {
+  "pt": "Remada Helms (halteres com o peito apoiado)",
+  "pos": "Em pé atrás de um banco inclinado, incline o tronco e apoie o peito no topo do encosto, joelhos levemente dobrados. Um halter em cada mão, braços pendurados.",
+  "mov": "Puxe os cotovelos para trás e para cima, a ~45° do tronco, até os halteres chegarem ao lado das costelas. Desça em 2-3 s.",
+  "cuid": "O peito não sai do banco. Não encolha os ombros."
+ },
+ "Incline Chest-Supported DB Row": {
+  "pt": "Remada com halteres no banco inclinado",
+  "pos": "Banco a ~30-45°. Deite de bruços com o peito no encosto e os pés firmes no chão. Um halter em cada mão, braços pendurados.",
+  "mov": "Puxe os cotovelos para trás, a ~45° do tronco, até os halteres chegarem ao lado das costelas. Aperte 1 s e desça em 2-3 s deixando as escápulas abrirem.",
+  "cuid": "O peito não sai do banco. Não encolha os ombros nem levante a cabeça."
+ },
+ "Neutral-Grip Seated Cable Row": {
+  "pt": "Remada baixa sentado com pegada neutra",
+  "pos": "Triângulo ou pegador neutro na polia baixa. Sente com os pés na plataforma, joelhos levemente dobrados, tronco ereto, braços estendidos.",
+  "mov": "Puxe o pegador até o abdômen levando os cotovelos para trás. Aperte 1 s e volte em 2-3 s deixando as escápulas abrirem.",
+  "cuid": "Não balance o tronco para a frente e para trás. Lombar firme, sem arredondar."
+ },
+ "DB Wrist Curl": {
+  "pt": "Rosca punho com halteres",
+  "pos": "Sentado, antebraços apoiados nas coxas ou num banco, palmas para cima, punhos passando da borda.",
+  "mov": "Deixe o halter descer abrindo um pouco os dedos, depois feche a mão e dobre o punho para cima. Desça em 2 s.",
+  "cuid": "Os antebraços não saem do apoio. Amplitude completa e sem tranco."
+ },
+ "Barbell Wrist Curl": {
+  "pt": "Rosca punho com barra",
+  "pos": "Sentado, antebraços apoiados nas coxas ou num banco, barra com as palmas para cima, punhos passando da borda.",
+  "mov": "Deixe a barra rolar até a ponta dos dedos, feche a mão e dobre os punhos para cima. Desça em 2 s.",
+  "cuid": "Os antebraços não saem do apoio. Sem tranco embaixo."
+ },
+ "Cable Wrist Curl": {
+  "pt": "Rosca punho no cabo",
+  "pos": "Polia baixa com barra reta. Sentado de frente, antebraços apoiados nas coxas ou num banco, palmas para cima.",
+  "mov": "Dobre os punhos para cima, aperte 1 s e desça em 2 s até o punho estender.",
+  "cuid": "Só o punho se move. O cabo mantém a tensão o tempo todo: não deixe o peso encostar."
+ },
+ "Barbell Reverse Wrist Curl": {
+  "pt": "Rosca punho inversa com barra",
+  "pos": "Sentado, antebraços apoiados nas coxas ou num banco, barra com as palmas para baixo, punhos passando da borda.",
+  "mov": "Estenda os punhos levando as costas das mãos para cima, aperte 1 s e desça em 2-3 s.",
+  "cuid": "Carga bem menor que na rosca punho normal. A descida lenta é a parte que mais protege o cotovelo."
+ },
+ "DB Reverse Wrist Curl": {
+  "pt": "Rosca punho inversa com halteres",
+  "pos": "Sentado, antebraços apoiados nas coxas ou num banco, halteres com as palmas para baixo, punhos passando da borda.",
+  "mov": "Estenda os punhos levando as costas das mãos para cima, aperte 1 s e desça em 2-3 s.",
+  "cuid": "Carga leve. Os antebraços não saem do apoio. Desça devagar."
+ },
+ "Cable Reverse Wrist Curl": {
+  "pt": "Rosca punho inversa no cabo",
+  "pos": "Polia baixa com barra reta. Sentado de frente, antebraços apoiados nas coxas ou num banco, palmas para baixo.",
+  "mov": "Estenda os punhos para cima, aperte 1 s e desça em 2-3 s.",
+  "cuid": "Carga leve. Só o punho se move."
+ },
+ "Seated Reverse Wrist Curl": {
+  "pt": "Rosca punho inversa sentado (antebraço apoiado)",
+  "pos": "Sentado, antebraços inteiros apoiados nas coxas ou num banco à frente, palmas para baixo, barra ou halteres, punhos passando da borda.",
+  "mov": "Estenda os punhos levando as costas das mãos para cima, aperte 1 s e desça em 2-3 s.",
+  "cuid": "Carga leve. Os antebraços não saem do apoio."
+ },
+ "Smith Machine Squat": {
+  "pt": "Agachamento no Smith",
+  "pos": "Barra apoiada no trapézio (não no pescoço). Pés na largura dos ombros e um pouco à frente da barra, pontas levemente abertas. Abdômen firme.",
+  "mov": "Destrave, desça em 2-3 s o mais fundo que conseguir com a coluna firme e os calcanhares no chão. Suba empurrando o chão.",
+  "cuid": "Joelhos na direção das pontas dos pés, sem cair para dentro. Não arredonde a lombar no fundo. Regule as travas de segurança."
+ },
+ "Hack Squat": {
+  "pt": "Agachamento hack",
+  "pos": "Costas e quadril colados no encosto, ombros sob as almofadas. Pés na largura dos ombros, no meio da plataforma.",
+  "mov": "Destrave, desça em 2-3 s até onde conseguir com o quadril colado no encosto. Suba sem travar os joelhos com tranco.",
+  "cuid": "Calcanhares na plataforma. Joelhos na direção dos pés."
+ },
+ "High-Bar Back Squat": {
+  "pt": "Agachamento livre com barra alta",
+  "pos": "Barra no trapézio, mãos próximas dos ombros. Pés na largura dos ombros, pontas levemente abertas. Respire fundo e firme o abdômen.",
+  "mov": "Desça em 2-3 s sentando entre os calcanhares, com o tronco o mais ereto possível, até abaixo da linha do joelho. Suba empurrando o chão.",
+  "cuid": "Joelhos na direção dos pés, calcanhares no chão, lombar firme. Use a gaiola com as travas na altura certa."
+ },
+ "Leg Press": {
+  "pt": "Leg press",
+  "pos": "Costas e quadril colados no encosto. Pés na largura dos ombros, na parte mais baixa da plataforma, pontas levemente abertas.",
+  "mov": "Destrave, desça em 2-3 s até os joelhos chegarem perto do peito sem o quadril descolar. Empurre sem travar os joelhos no alto.",
+  "cuid": "Se o quadril enrolar e sair do encosto, você desceu demais. Não empurre os joelhos com as mãos."
+ },
+ "Belt Squat": {
+  "pt": "Agachamento com cinto (belt squat)",
+  "pos": "Prenda o cinto no quadril e fique sobre a plataforma, pés na largura dos ombros. Segure o apoio à frente só para equilíbrio.",
+  "mov": "Desça em 2-3 s até abaixo da linha do joelho com o tronco ereto e suba empurrando o chão.",
+  "cuid": "Não se puxe pelo apoio. Calcanhares no chão."
+ },
+ "Leg Extension": {
+  "pt": "Cadeira extensora",
+  "pos": "Encosto reclinado para trás (se regular). Joelhos alinhados com o eixo da máquina, almofada logo acima do tornozelo. Segure nas alças.",
+  "mov": "Estenda os joelhos até em cima, aperte 1 s e desça em 2-3 s até dobrar bem os joelhos.",
+  "cuid": "Não tire o quadril do assento. Sem chute: suba controlando."
+ },
+ "Reverse Nordic": {
+  "pt": "Nórdico inverso",
+  "pos": "Ajoelhado num colchonete, joelhos na largura do quadril, peito do pé no chão, corpo reto do joelho ao ombro.",
+  "mov": "Incline o corpo para trás como uma tábua, em 3 s, até onde conseguir voltar. Volte contraindo a frente das coxas.",
+  "cuid": "Não dobre o quadril (não sente nos calcanhares). Comece com amplitude curta. Pare se o joelho doer."
+ },
+ "Sissy Squat": {
+  "pt": "Agachamento sissy",
+  "pos": "Em pé, segurando num apoio firme com uma mão, pés na largura do quadril.",
+  "mov": "Suba nas pontas dos pés e leve os joelhos para a frente enquanto o tronco inclina para trás, corpo reto do joelho ao ombro. Desça até onde conseguir e volte.",
+  "cuid": "Amplitude curta no começo. Pare se o joelho doer."
+ },
+ "Seated Leg Curl": {
+  "pt": "Cadeira flexora (sentada)",
+  "pos": "Joelhos alinhados com o eixo da máquina, almofada de baixo logo acima do calcanhar e a de cima travando as coxas. Incline o tronco um pouco para a frente, o que alonga mais os posteriores.",
+  "mov": "Dobre os joelhos levando os calcanhares para baixo do assento, aperte 1 s e volte em 2-3 s até quase estender as pernas.",
+  "cuid": "Não tire o quadril do assento. Parciais no alongamento: ao falhar, continue com meias repetições na parte em que as pernas estão quase estendidas."
+ },
+ "Lying Leg Curl": {
+  "pt": "Mesa flexora (deitada)",
+  "pos": "Deite de bruços com os joelhos logo fora da borda do banco e alinhados com o eixo. Almofada logo acima do calcanhar. Segure nas alças.",
+  "mov": "Dobre os joelhos levando os calcanhares em direção aos glúteos, aperte 1 s e desça em 2-3 s até quase estender.",
+  "cuid": "Quadril colado no banco: não empine. Sem tranco embaixo."
+ },
+ "Nordic Ham Curl": {
+  "pt": "Flexão nórdica",
+  "pos": "Ajoelhado num colchonete com os tornozelos presos (aparelho, barra ou parceiro). Corpo reto do joelho ao ombro, mãos prontas à frente do peito.",
+  "mov": "Incline o corpo para a frente o mais devagar que conseguir, freando com os posteriores. Apoie as mãos no chão, empurre de leve e volte.",
+  "cuid": "Não dobre o quadril. É muito intenso: comece com poucas repetições."
+ },
+ "Barbell RDL": {
+  "pt": "Levantamento terra romeno com barra",
+  "pos": "Em pé com a barra nas mãos (tire do suporte), pés na largura do quadril, joelhos levemente dobrados, pegada por cima com straps. Peito aberto, lombar neutra.",
+  "mov": "Empurre o quadril para trás e desça a barra rente às coxas, em 2-3 s, até o meio da canela ou até onde a lombar ficar reta. Suba levando o quadril para a frente, sem estender demais no alto.",
+  "cuid": "A barra não se afasta das pernas. Os joelhos quase não dobram mais durante a descida. Se a lombar arredondar, você passou do ponto."
+ },
+ "DB RDL": {
+  "pt": "Levantamento terra romeno com halteres",
+  "pos": "Em pé, um halter em cada mão à frente das coxas, pés na largura do quadril, joelhos levemente dobrados, lombar neutra.",
+  "mov": "Empurre o quadril para trás e desça os halteres rente às pernas, em 2-3 s, até o meio da canela. Suba levando o quadril para a frente.",
+  "cuid": "Halteres perto das pernas. Lombar reta o tempo todo."
+ },
+ "Weighted 45° Hyperextension": {
+  "pt": "Extensão de quadril a 45° com carga",
+  "pos": "Banco de hiperextensão a 45°, apoio logo abaixo da dobra do quadril, calcanhares travados. Segure uma anilha ou halter junto ao peito.",
+  "mov": "Desça o tronco dobrando no quadril, em 2-3 s, com a coluna reta. Suba até o corpo ficar em linha, apertando glúteos e posteriores.",
+  "cuid": "Não suba além da linha do corpo. O movimento é no quadril, não na lombar."
+ },
+ "Machine Hip Abduction": {
+  "pt": "Cadeira abdutora",
+  "pos": "Sente com as costas apoiadas e as almofadas por fora dos joelhos. Para pegar mais o glúteo médio, incline o tronco um pouco para a frente segurando nas alças.",
+  "mov": "Abra as pernas o máximo que conseguir, segure 1 s e volte em 2-3 s sem deixar o peso encostar.",
+  "cuid": "Sem tranco para abrir. Quadril no assento."
+ },
+ "Cable Hip Abduction": {
+  "pt": "Abdução de quadril no cabo",
+  "pos": "Polia baixa com tornozeleira na perna de fora. De lado para a máquina, segure nela com a mão de dentro, corpo ereto.",
+  "mov": "Afaste a perna para o lado, com o pé apontando para a frente, até ~30-45°. Volte em 2-3 s.",
+  "cuid": "Não incline o tronco para o lado oposto nem gire o pé para fora. Perna mais fraca primeiro."
+ },
+ "Lateral Band Walk": {
+  "pt": "Caminhada lateral com elástico",
+  "pos": "Mini band acima dos joelhos ou nos tornozelos. Pés na largura do quadril, joelhos e quadril levemente dobrados.",
+  "mov": "Dê passos para o lado mantendo o elástico esticado, sem juntar os pés. Conte os passos de cada lado como repetições.",
+  "cuid": "Joelhos não caem para dentro. Tronco parado, sem gingar."
+ },
+ "Standing Calf Raise": {
+  "pt": "Panturrilha em pé",
+  "pos": "Máquina de panturrilha em pé (ou Smith com um degrau). Ponta dos pés no degrau, calcanhares para fora, joelhos estendidos, ombros sob as almofadas.",
+  "mov": "Desça os calcanhares o máximo que conseguir, segure 1-2 s embaixo, suba até a ponta dos pés e aperte 1 s.",
+  "cuid": "Não quique embaixo e não dobre os joelhos para ajudar. A pausa embaixo é o que mais conta."
+ },
+ "Leg Press Calf Press": {
+  "pt": "Panturrilha no leg press",
+  "pos": "Sente no leg press com as pernas estendidas (joelhos destravados), só a ponta dos pés na borda de baixo da plataforma. Mantenha as travas de segurança acionadas, se a máquina permitir.",
+  "mov": "Deixe a plataforma descer levando a ponta dos pés em sua direção, segure 1-2 s, e empurre com a ponta dos pés até o fim.",
+  "cuid": "Cuidado para o pé não escorregar da plataforma. Joelhos quase estendidos o tempo todo. Parciais no alongamento: ao falhar, continue com meias repetições na parte de baixo."
+ },
+ "Donkey Calf Raise": {
+  "pt": "Panturrilha burrinho",
+  "pos": "Máquina burrinho, ou tronco inclinado a 90° com as mãos num apoio e a carga no quadril. Ponta dos pés no degrau, joelhos estendidos.",
+  "mov": "Desça os calcanhares o máximo que conseguir, segure 1-2 s e suba até a ponta dos pés.",
+  "cuid": "Joelhos estendidos e sem quique."
+ },
+ "Seated Calf Raise": {
+  "pt": "Panturrilha sentada",
+  "pos": "Sente na máquina com a ponta dos pés no degrau e as almofadas logo acima dos joelhos, que ficam a 90°.",
+  "mov": "Destrave, desça os calcanhares o máximo que conseguir, segure 1-2 s embaixo, suba até a ponta dos pés e aperte 1 s.",
+  "cuid": "Não quique embaixo. Não empurre com as mãos nos joelhos."
+ },
+ "Seated DB Calf Raise": {
+  "pt": "Panturrilha sentada com halteres",
+  "pos": "Sentado num banco, ponta dos pés num degrau ou anilha, um halter em pé sobre cada joelho (segure para não cair).",
+  "mov": "Desça os calcanhares o máximo que conseguir, segure 1-2 s e suba até a ponta dos pés.",
+  "cuid": "Use um degrau alto o bastante para o calcanhar descer. Sem quique."
+ },
+ "Pallof Press": {
+  "pt": "Pallof press (anti-rotação no cabo)",
+  "pos": "Polia na altura do peito com alça. Fique de lado para a máquina, a um passo de distância, pés na largura dos ombros, joelhos levemente dobrados. Segure a alça com as duas mãos junto ao peito.",
+  "mov": "Estenda os braços à frente do peito, segure 2 s resistindo ao cabo que tenta girar você, e traga de volta. Faça todas as repetições e troque de lado.",
+  "cuid": "O tronco e o quadril não giram nem inclinam. Se girar, a carga está alta ou você está longe demais."
+ },
+ "Half-Kneeling Pallof Press": {
+  "pt": "Pallof press semi-ajoelhado",
+  "pos": "Polia na altura do peito de quem está ajoelhado. De lado para a máquina, joelho de dentro no chão e pé de fora à frente. Alça com as duas mãos junto ao peito.",
+  "mov": "Estenda os braços à frente, segure 2 s sem deixar o tronco girar, e traga de volta. Troque de lado.",
+  "cuid": "Glúteo da perna de trás contraído, tronco alto. Quadril e ombros virados para a frente."
+ },
+ "Cable Anti-Rotation Hold": {
+  "pt": "Sustentação anti-rotação no cabo",
+  "pos": "Mesma posição do Pallof press: de lado para a polia na altura do peito, alça com as duas mãos.",
+  "mov": "Estenda os braços à frente do peito e sustente pelo tempo indicado (10-12 respirações lentas por lado no lugar das repetições), sem deixar o tronco girar.",
+  "cuid": "Respire normalmente. Tronco e quadril parados."
+ },
+ "Roman Chair Leg Raise": {
+  "pt": "Elevação de pernas na cadeira romana (paralelas)",
+  "pos": "Antebraços apoiados nas almofadas, costas no encosto, ombros para baixo, pernas penduradas.",
+  "mov": "Suba os joelhos (ou as pernas estendidas, mais difícil) enrolando a pelve para cima no fim, até os joelhos passarem da linha do quadril. Desça em 2-3 s.",
+  "cuid": "Sem balanço. Só levantar as coxas trabalha o flexor do quadril: o abdômen trabalha quando a pelve enrola."
+ },
+ "Hanging Leg Raise": {
+  "pt": "Elevação de pernas na barra",
+  "pos": "Pendurado na barra fixa, pegada por cima, ombros ativos (longe das orelhas), corpo parado.",
+  "mov": "Suba os joelhos (ou as pernas estendidas) enrolando a pelve para cima, até passarem da linha do quadril. Desça em 2-3 s sem balançar.",
+  "cuid": "Sem impulso. Se a pegada falhar antes do abdômen, use straps ou a cadeira romana."
+ },
+ "Modified Candlestick": {
+  "pt": "Vela modificada (elevação de quadril deitado)",
+  "pos": "Deitado de costas num banco ou no chão, segure com as mãos um apoio firme atrás da cabeça. Pernas para cima, joelhos levemente dobrados.",
+  "mov": "Enrole a pelve tirando o quadril do chão e empurre os pés para o teto. Desça em 3 s, vértebra por vértebra.",
+  "cuid": "Sem impulso das pernas. Não apoie o peso no pescoço."
+ },
+ "Ab Wheel Rollout": {
+  "pt": "Roda abdominal",
+  "pos": "Ajoelhado num colchonete, mãos na roda embaixo dos ombros. Enrole levemente a pelve (cóccix para dentro) e contraia abdômen e glúteos.",
+  "mov": "Role a roda para a frente em 2-3 s, levando o quadril junto, até onde conseguir manter a lombar sem arquear. Volte puxando com o abdômen.",
+  "cuid": "Pare antes de a lombar ceder: esse é o seu alcance de hoje. Não volte sentando o quadril para trás primeiro."
+ },
+ "Swiss Ball Rollout": {
+  "pt": "Rollout na bola suíça",
+  "pos": "Ajoelhado, antebraços apoiados na bola, corpo reto do joelho ao ombro, pelve levemente enrolada.",
+  "mov": "Role a bola para a frente estendendo os braços, em 2-3 s, até onde a lombar ficar firme. Volte puxando com o abdômen.",
+  "cuid": "Mais fácil que a roda. Não deixe a lombar arquear."
+ },
+ "Long-Lever Plank": {
+  "pt": "Prancha com alavanca longa",
+  "pos": "Prancha nos antebraços, mas com os cotovelos à frente dos ombros (na linha dos olhos ou mais). Pelve enrolada, glúteos e abdômen contraídos.",
+  "mov": "Sustente pelo tempo indicado (conte 1 repetição a cada ~3 s), puxando os cotovelos em direção aos pés sem movê-los.",
+  "cuid": "Quando a lombar afundar, a série acabou."
+ }
+}

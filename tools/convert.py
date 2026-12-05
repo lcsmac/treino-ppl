@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Converte a aba PPL da planilha em docs/program.json e imprime o relatório de conferência.
-Uso: python3 tools/convert.py planilha.xlsx docs/program.json [--no-adjust] [--no-60min]"""
+Uso: python3 tools/convert.py planilha.xlsx docs/program.json [--no-adjust] [--no-plan]"""
 import sys, re, json, hashlib, unicodedata, collections, datetime
 import openpyxl
 
@@ -226,117 +226,105 @@ if ADJUST:
         print('\nFALHOU:'); [print('  -', e) for e in errors]; sys.exit(1)
 
 # ---------------------------------------------------------------------------
-# AJUSTE DE 60 MINUTOS (28/11/2026), pedido pelo Lucas: menos volume sem perder hipertrofia.
-#  - 5 exercícios por treino, 2-3 séries cada, 14-15 séries por treino (semana 1 continua com 2 séries).
-#  - Descanso: 2-3 min nos compostos e 60-90 s nos isolados. Aquecimento só no 1º exercício de cada grupo.
-#  - Sem superséries (nada alterna sozinho) e sem séries opcionais.
-#  - O id de cada linha não muda: registros já feitos continuam ligados às mesmas linhas.
-#    Registros de linhas cortadas (ou de séries além das novas) ficam guardados, no backup e no CSV.
+# PLANO DE 10 SEMANAS (05/12/2026), pedido pelo Lucas: tools/plano.py substitui a prescrição da planilha.
+# A planilha continua sendo a fonte dos vídeos, das alternativas e dos ids das linhas que não mudaram.
+# Linhas com o mesmo exercício principal e as mesmas alternativas mantêm o id: os registros continuam ligados.
 # ---------------------------------------------------------------------------
-CUT60 = ADJUST and '--no-60min' not in sys.argv
-# chave = id da linha sem o prefixo da semana (estável nas 10 semanas); valor = séries nas semanas 2-10
-PLAN60 = {
-    'Push A': {'push-a-1': 3, 'push-a-3': 3, 'push-a-4': 3, 'push-a-5': 3, 'legs-a-7': 3},
-    'Pull A': {'pull-a-1': 3, 'pull-a-2': 3, 'pull-a-4': 2, 'pull-a-5': 3, 'pull-a-6': 3},
-    'Legs A': {'legs-a-1': 3, 'legs-a-2': 3, 'legs-a-3': 3, 'legs-a-6': 3, 'legs-a-8': 3},
-    'Push B': {'push-b-1': 3, 'push-b-2': 3, 'push-b-3': 3, 'push-b-4': 3, 'push-b-6': 2},
-    'Pull B': {'pull-b-1': 3, 'pull-b-2': 3, 'pull-b-3': 3, 'pull-b-6': 3, 'push-b-5': 3},
-    'Legs B': {'legs-b-1': 3, 'legs-b-2': 3, 'legs-b-3': 3, 'legs-b-5': 3, 'legs-b-7': 3},
-}
-COMPOUND60 = {'push-a-1', 'pull-a-1', 'pull-a-2', 'legs-a-1', 'pull-b-1', 'pull-b-2', 'push-b-1', 'legs-b-1', 'legs-b-2'}
-REST_COMP, REST_ISO = '2-3 min', '60-90 s'
-WARM_GROUP = {'Costas (dorsais)': 'costas', 'Costas (meio)': 'costas', 'Deltoide posterior': 'costas'}
-NOTE_FIXES_60 = [
-    ('Panturrilha em supersérie com o tríceps (músculos independentes). ', ''),
-    ('4 séries', '3 séries'),
-]
-key60 = lambda l: l['id'].split('-', 1)[1]
-
-def minutes60(wo):
-    """Estimativa: 5 min de aquecimento geral, ~1,5 min por série de aquecimento, ~45 s por série de trabalho
-    + o meio da faixa de descanso, 1 min de troca entre exercícios."""
-    t = 5 + (len(wo['lines']) - 1)
-    for l in wo['lines']:
-        w = l['warm']; t += 1.5 * (max(int(x) for x in w.split('-')) if w != '0' else 0)
-        t += l['sets'] * (0.75 + (2.5 if l['rest'] == REST_COMP else 1.25))
-    return round(t)
-
-if CUT60:
-    removed = collections.Counter()
+NEWPLAN = ADJUST and '--no-plan' not in sys.argv
+if NEWPLAN:
+    import os, urllib.parse
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import plano
+    DESC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'descricoes.json'), encoding='utf-8'))
+    key_of = lambda l: l['id'].split('-', 1)[1]
+    urls = {}
     for w in weeks:
         for wo in w['workouts']:
-            plan = PLAN60[wo['type']]
-            check(set(plan) <= {key60(l) for l in wo['lines']}, f"semana {w['n']} {wo['type']}: linha do plano de 60 min não encontrada")
             for l in wo['lines']:
-                if key60(l) not in plan: removed[(wo['type'], exercises[l['options'][0]['ex']])] += 1
-            wo['lines'] = [l for l in wo['lines'] if key60(l) in plan]
-            seen = set()
-            for i, l in enumerate(wo['lines']):
-                k = key60(l)
-                orig = l.get('orig') or {'notes': l['notes'], 'rest': l['rest']}
-                orig.update({'sets': l['sets'], 'opt': l['opt'], 'warm': l['warm'], 'rpe1': l['rpe1']})
-                l['orig'] = orig
-                l['pos'] = i + 1
-                l['sets'] = min(l['sets'], 2) if w['n'] == 1 else plan[k]
-                l['opt'] = 0
-                l['ss'] = None
-                l['rest'] = REST_COMP if k in COMPOUND60 else REST_ISO
-                g = WARM_GROUP.get(l['muscle'], l['muscle'])
-                if g in seen: l['warm'] = '0'
+                for o in l['options']: urls.setdefault(o['ex'], (o['url'], o['link']))
+    by_name = {v: k for k, v in exercises.items()}
+    def option(name):
+        eid = by_name.get(name)
+        if eid is None:
+            eid = slug(name); exercises[eid] = name; by_name[name] = eid
+        if eid not in urls:
+            urls[eid] = ('https://www.youtube.com/results?search_query=' + urllib.parse.quote_plus(name + ' exercise form'), 'search')
+        return {'ex': eid, 'url': urls[eid][0], 'link': urls[eid][1]}
+    WARM_GROUP = {'Costas (dorsais)': 'costas', 'Costas (meio)': 'costas', 'Deltoide posterior': 'costas'}
+    REST = {'c': '2-3 min', 'i': '60-90 s'}
+    def minutes(wo):
+        t = 5 + (len(wo['lines']) - 1)
+        for l in wo['lines']:
+            w_ = l['warm']; t += 1.5 * (max(int(x) for x in w_.split('-')) if w_ != '0' else 0)
+            t += l['sets'] * (0.75 + (2.5 if l['rest'] == REST['c'] else 1.25))
+        return round(t)
+    first_ex = {}
+    for w in weeks:
+        old = {key_of(l): l for wo in w['workouts'] for l in wo['lines']}
+        b2 = w['n'] >= 6
+        for wo in w['workouts']:
+            lines, seen = [], set()
+            for slot, (d1, d2) in enumerate(plano.PLAN[wo['type']]):
+                d = d2 if (b2 and d2) else d1
+                if d['k']:
+                    src = old[d['k']]
+                    l = {k: v for k, v in src.items() if k not in ('orig', 'moved')}
+                    if src.get('moved'): l['moved'] = src['moved']
+                else:
+                    reps = d['reps']
+                    l = {'id': f"w{w['n']}-{slug(wo['type'])}-{d['tag']}", 'unit': 's' if re.search(r'\d\s*s\b', reps) else 'reps',
+                         'perSide': '/lado' in reps, 'options': [option(n) for n in d['ex']]}
+                l.update({'pos': len(lines) + 1, 'sets': d['s'], 'opt': 0, 'reps': d['reps'], 'rpe1': d['rpe'][0], 'rpeL': d['rpe'][1],
+                          'rest': REST[d['kind']], 'tech': d['tech'], 'notes': d['note'], 'muscle': d['m'], 'ss': None})
+                l['perSide'] = '/lado' in d['reps']
+                g = WARM_GROUP.get(d['m'], d['m'])
+                l['warm'] = '0' if g in seen else d['warm']
                 seen.add(g)
-                if k == 'legs-b-1' and w['n'] > 1: l['rpe1'] = '~8'  # RDL: todas as séries a ~2 reps da falha, como diz a nota
-                n = SS_RE.sub('', l['notes'])
-                for a, b in NOTE_FIXES_60: n = n.replace(a, b)
-                l['notes'] = n
-    g = general
-    n = g['notes']
-    rep60 = [
-        ('panturrilha (4x: Seg, Qua, Sex, Sáb)', 'panturrilha (3x: Qua, Sex, Sáb)'),
-        ('core (4 dias; carries no Legs A)', 'core (2 dias: Sex e Sáb)'),
-        ('• Superséries: exercícios marcados "SUPERSÉRIE com..." são feitos em pares (1 série de cada, alternando; 2 min depois do par). São músculos independentes; igualam o volume em menos tempo. Só nos isolados.',
-         '• Duração: cada treino tem 5 exercícios e 14-15 séries, para caber em ~50-60 min com aquecimento. O que mais pesa para a hipertrofia é a proximidade da falha, não o número de séries.\n'
-         '• Descanso: 2-3 min nos compostos e 60-90 s nos isolados.\n'
-         '• Superséries: não há. Cada exercício é feito sozinho, com o descanso indicado.'),
-        ('• Séries opcionais (células amarelas "opcional", semanas 4-5 e 9-10): só no exercício cuja carga ou repetições subiram nas 2 semanas anteriores E com boa recuperação. Progredir com as séries base também é um bom resultado: progresso não exige mais volume. Bíceps e panturrilha não têm série opcional (já em 14).',
-         '• Séries opcionais: retiradas no ajuste de 60 min. Progrida pela carga e pelas repetições; progresso não exige mais volume.'),
-        ('• Intensidade: séries iniciais com ~1-2 reps de reserva.', '• Intensidade: toda série de trabalho termina a 0-2 reps da falha (séries longe da falha foram as primeiras a sair). Séries iniciais com ~1-2 reps de reserva.'),
-        ('; (3) superséries: se o desempenho de um dos dois cair, aumente o descanso do par.', '.'),
-    ]
-    for a, b in rep60:
-        check(a in n, 'nota geral (60 min) não encontrada: ' + a[:50]); n = n.replace(a, b)
-    g['notes'] = n
-    for it in g['sections'][1]['items']:
-        if it['label'] == 'Série opcional': it['text'] = 'Retirada no ajuste de 60 min.'
-    for b in blocks:
-        b['text'] = re.sub(r'\s*Semanas \d-\d+: série opcional se houve progresso\.', '', b['text']).strip()
-    changes += [
-        'Treinos de ~60 min (28/11/2026): 5 exercícios por treino, 2-3 séries cada, 14-15 séries por treino (eram 18-31). A semana 1 continua com 2 séries por exercício.',
-        'Saíram: Machine Shoulder Press, Roman Chair Leg Raise, Cable Triceps Kickback e Standing Calf Raise do Push A; Wide-Grip Lat Pulldown e DB Wrist Curl do Pull A; Pallof Press, Machine Hip Abduction e Suitcase Carry do Legs A; Super-Stretch Reverse Pec Deck, DB Hammer Curl e Barbell Wrist Curl do Pull B; Barbell Reverse Wrist Curl do Push B; Leg Extension e Machine Hip Abduction do Legs B (e os equivalentes do bloco 2).',
-        'Séries por semana (diretas): peito 12, costas 14, bíceps 9, deltoide lateral 9, tríceps 8, quadríceps 9, posteriores 9, panturrilha 9, abdômen 6, deltoide posterior 3. Ombro anterior, tríceps, bíceps e glúteos ainda recebem trabalho indireto dos compostos; antebraço só pela pegada.',
-        'Descanso: 2-3 min nos compostos (antes 3-5 min no supino e no agachamento, 3-4 min no RDL) e 60-90 s nos isolados (antes 1,5-3 min). Aquecimento específico só no 1º exercício de cada grupo.',
-        'Sem superséries e sem séries opcionais. Barbell RDL: todas as séries a ~2 reps da falha (RPE ~8), como a nota já pedia.',
-        'Registros de exercícios ou séries que saíram continuam guardados no aparelho, no backup e no CSV, mas não aparecem mais na tela do treino.',
-    ]
+                ex0 = l['options'][0]['ex']
+                # exercício novo para o Lucas (semana 1) ou isolado que entra no bloco 2 (semana 6): começa com 2 séries
+                intro = (w['n'] == 1 and d['new']) or (w['n'] == 6 and first_ex.get((wo['type'], slot)) not in (None, ex0))
+                if w['n'] == 1: first_ex[(wo['type'], slot)] = ex0
+                if intro:
+                    l['sets'] = min(l['sets'], 2); l['intro'] = True
+                    if w['n'] == 1: l['rpe1'], l['rpeL'], l['tech'] = '~7', '~8', 'N/A'
+                lines.append(l)
+            ids = [l['id'] for l in lines]
+            check(len(ids) == len(set(ids)), f"semana {w['n']} {wo['type']}: id repetido")
+            names = [o['ex'] for l in lines for o in l['options']]
+            check(len(names) == len(set(names)), f"semana {w['n']} {wo['type']}: exercício repetido no mesmo treino")
+            wo['lines'] = lines
+    all_ids = [l['id'] for w in weeks for wo in w['workouts'] for l in wo['lines']]
+    check(len(all_ids) == len(set(all_ids)), 'id de linha repetido no programa')
+    used = sorted({o['ex'] for w in weeks for wo in w['workouts'] for l in wo['lines'] for o in l['options']})
+    desc = {}
+    for eid in used:
+        d = DESC.get(exercises[eid])
+        check(bool(d) and all(d.get(k) for k in ('pt', 'pos', 'mov', 'cuid')), f'sem descrição completa: {exercises[eid]}')
+        if d: desc[eid] = d
+    check(not (set(DESC) - set(exercises.values())), f'descrição de exercício desconhecido: {sorted(set(DESC) - set(exercises.values()))}')
+    general['notes_original'] = general.get('notes_original', general['notes'])
+    general['notes'] = plano.GENERAL_NOTES
+    general['sections'][1]['items'] = [it for it in general['sections'][1]['items'] if it['label'] != 'Série opcional']
+    blocks[0]['text'] = 'Séries completas desde a semana 1. Só os exercícios novos para você começam com 2 séries leves na semana 1.'
+    blocks[1]['text'] = 'Mesmos compostos (comparáveis com o bloco 1); parte dos isolados muda. Na semana 6, os isolados que entram começam com 2 séries.'
+    changes = plano.CHANGES
     vol = collections.Counter(); tot = {}
     for wo in weeks[1]['workouts']:
-        tot[wo['type']] = (len(wo['lines']), sum(l['sets'] for l in wo['lines']), minutes60(wo))
+        tot[wo['type']] = (len(wo['lines']), sum(l['sets'] for l in wo['lines']), minutes(wo))
         for l in wo['lines']: vol[l['muscle']] += l['sets']
-    print('\nAJUSTE DE 60 MIN (semana 2)')
+    print('\nPLANO DE 10 SEMANAS (semana 2)')
     print('  treinos (exercícios, séries, min estimados):', tot)
     print('  séries por músculo:', dict(vol))
-    print('  linhas removidas por semana:', sum(removed.values()) // len(weeks))
-    for w in weeks[1:]:
+    print('  exercícios com descrição:', len(desc))
+    for w in weeks:
         for wo in w['workouts']:
-            nl, ns = len(wo['lines']), sum(l['sets'] for l in wo['lines'])
-            check(nl == 5 and 14 <= ns <= 16, f"semana {w['n']} {wo['type']}: {nl} exercícios e {ns} séries")
-            check(all(2 <= l['sets'] <= 3 and l['opt'] == 0 and l['ss'] is None for l in wo['lines']), f"semana {w['n']} {wo['type']}: séries fora de 2-3")
-            check(minutes60(wo) <= 60, f"semana {w['n']} {wo['type']}: estimativa acima de 60 min")
-            check(not any('SUPERSÉRIE' in l['notes'] or 'supersérie' in l['notes'] for l in wo['lines']), f"semana {w['n']} {wo['type']}: nota ainda cita supersérie")
-    rep['ajuste_60min'] = True
+            check(minutes(wo) <= 70, f"semana {w['n']} {wo['type']}: estimativa de {minutes(wo)} min, acima de 70")
+            check(wo['lines'][0]['warm'] != '0', f"semana {w['n']} {wo['type']}: 1º exercício sem aquecimento")
+    rep['plano_10_semanas'] = True
     if errors:
         print('\nFALHOU:'); [print('  -', e) for e in errors]; sys.exit(1)
 
 prog = {'id': 'ppl-hibrido-' + sha[:8], 'name': general['title'], 'sourceFile': 'Programa_PPL_Hibrido (7).xlsx',
-        'sha256': sha, 'adjusted': ADJUST, 'changes': changes, 'general': general, 'blocks': blocks, 'exercises': exercises, 'weeks': weeks, 'report': rep}
+        'sha256': sha, 'adjusted': ADJUST, 'changes': changes, 'general': general, 'blocks': blocks, 'exercises': exercises, 'desc': desc if NEWPLAN else {}, 'weeks': weeks, 'report': rep}
 json.dump(prog, open(out, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('\nOK ->', out, prog['id'])
