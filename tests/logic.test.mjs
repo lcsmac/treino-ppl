@@ -173,7 +173,7 @@ test('plano: até 7 exercícios, descansos, aquecimento e volume semanal', () =>
   const vol = w => { const v = {}; for (const x of P.weeks[w - 1].workouts) for (const l of x.lines) v[l.muscle] = (v[l.muscle] || 0) + l.sets; return v; };
   for (const w of [2, 3, 8]) {
     const v = vol(w);
-    assert.deepEqual([v['Bíceps'], v['Tríceps'], v['Panturrilha'], v['Abdômen'], v['Peitoral'], v['Quadríceps'], v['Deltoide lateral']], [11, 9, 14, 9, 12, 12, 9]);
+    assert.deepEqual([v['Bíceps'], v['Tríceps'], v['Panturrilha'], v['Abdômen'], v['Peitoral'], v['Quadríceps'], v['Deltoide lateral']], [11, 9, 14, 9, 12, 13, 9]);
     assert.deepEqual([v['Manguito rotador'], v['Antebraço'], v['Glúteos'], v['Costas (dorsais)'] + v['Costas (meio)']], [4, 6, 5, 12]);
   }
   for (const w of P.weeks) for (const x of w.workouts) {
@@ -192,6 +192,7 @@ test('plano: bloco 2 troca isolados e eles entram com 2 séries na semana 6', ()
   assert.deepEqual([e6.sets, e6.intro, e7.sets], [2, true, 3]);
   for (const t of L.WORKOUT_ORDER) assert.equal(name(wo(6, t).lines[0]), name(wo(5, t).lines[0])); // compostos fixos
   assert.equal(byName(6, 'Legs B', 'Leg Press Calf Press').sets, 4);
+  assert.deepEqual([byName(2, 'Legs B', 'Leg Press').sets, byName(2, 'Legs B', 'Lying Leg Curl').sets], [4, 4]);
 });
 test('descrições: todo exercício e toda alternativa do plano tem como fazer', () => {
   for (const w of P.weeks) for (const x of w.workouts) for (const l of x.lines) for (const o of l.options) {

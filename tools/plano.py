@@ -79,8 +79,8 @@ PLAN = {
  ],
  'Legs B': [
   (L('', None, 3, '8-10', 'Posterior de coxa', 'COMPOSTO FIXO e PRIMEIRO do dia. Todas as séries com 2 reps de reserva: é o exercício mais pesado para a lombar. Use straps.', k='legs-b-1', kind=C, rpe=('~8', '~8'), warm='2-3'), None),
-  (L('', None, 3, '10-12', 'Quadríceps', 'COMPOSTO FIXO. Quadríceps e glúteo sem carga na lombar depois do RDL. Pés mais baixos na plataforma, desça fundo.', k='legs-b-2', kind=C, rpe=('~8', '~9'), warm='2'), None),
-  (L('', None, 3, '10-12', 'Posterior de coxa', 'Segundo estímulo dos posteriores na semana; com o quadril estendido, complementa a flexora sentada e o RDL.', k='legs-b-3', warm='0'), None),
+  (L('', None, 4, '10-12', 'Quadríceps', '4 séries. COMPOSTO FIXO. Quadríceps e glúteo sem carga na lombar depois do RDL. Pés mais baixos na plataforma, desça fundo.', k='legs-b-2', kind=C, rpe=('~8', '~9'), warm='2'), None),
+  (L('', None, 4, '10-12', 'Posterior de coxa', '4 séries. Segundo estímulo dos posteriores na semana; com o quadril estendido, complementa a flexora sentada e o RDL.', k='legs-b-3', warm='0'), None),
   (L('', None, 3, '12-15', 'Quadríceps', 'Completa o quadríceps (reto femoral) depois do leg press.', k='legs-b-4', warm='0'), None),
   (L('', None, 2, '12-15', 'Glúteos', '2ª sessão do glúteo médio na semana: estabilidade de quadril e joelho para o beach tennis.', k='legs-b-6', warm='0'), None),
   (L('', None, 4, '10-15', 'Panturrilha', '4ª exposição da panturrilha, com 4 séries, na mesma máquina do leg press. Joelho estendido. Última série com parciais no alongamento.', k='legs-b-7', rpe=('~8-9', '10'), tech=LLP), None),
@@ -91,8 +91,8 @@ PLAN = {
 GENERAL_NOTES = """NOTAS DO PROGRAMA (plano de 10 semanas de 05/12/2026)
 
 • Divisão: Seg Push A · Ter Pull A · Qua Legs A · Qui Push B · Sex Pull B · Sáb Legs B · Dom DESCANSO.
-• Objetivo: hipertrofia com foco em braço e panturrilha, core forte e prevenção de lesões para a volta ao beach tennis. Treinos de até 70 min.
-• Séries diretas por semana: bíceps 11 (3 dias), tríceps 9, panturrilha 14 (4 dias), peito 12, costas 12, quadríceps 12, posteriores 10, deltoide lateral 9, deltoide posterior 5, core 9 (3 dias), glúteo médio 5, manguito rotador 4, punho 6.
+• Objetivo: hipertrofia com foco em braço e panturrilha, core forte e prevenção de lesões para a volta ao beach tennis. Treinos de até 70 min; o sábado (Legs B) vai a ~75 min, porque nesse dia não há aeróbico.
+• Séries diretas por semana: bíceps 11 (3 dias), tríceps 9, panturrilha 14 (4 dias), peito 12, costas 12, quadríceps 13, posteriores 11, deltoide lateral 9, deltoide posterior 5, core 9 (3 dias), glúteo médio 5, manguito rotador 4, punho 6.
 • Blocos: semanas 1-5 (bloco 1) e 6-10 (bloco 2). Os COMPOSTOS FIXOS são os mesmos nas 10 semanas, para medir o progresso. Na semana 6 trocam alguns isolados; os que entram começam com 2 séries nessa semana.
 • Semana 1: não há semana de introdução. Só os exercícios novos para você (rotação externa, face pull, rosca punho, Pallof, abdutora, panturrilha sentada) começam com 2 séries leves, a 2-3 reps da falha.
 • Intensidade: toda série de trabalho termina a 0-2 reps da falha. Última série até a falha só em roscas, elevações laterais e panturrilhas. Compostos param com 1-2 reps de reserva. Manguito e punho: carga leve, sem falha.
@@ -105,8 +105,8 @@ GENERAL_NOTES = """NOTAS DO PROGRAMA (plano de 10 semanas de 05/12/2026)
 
 CHANGES = [
   'Plano novo de 10 semanas (05/12/2026), pedido por você: substitui a prescrição da planilha. Ordem da semana mantida: Seg Push A · Ter Pull A · Qua Legs A · Qui Push B · Sex Pull B · Sáb Legs B · Dom descanso.',
-  'Treinos de até 70 min, com 6 ou 7 exercícios e 19 a 21 séries. Descanso de 2-3 min nos compostos e 60-90 s nos isolados. Sem superséries e sem séries opcionais.',
-  'Foco em braço (bíceps 11 séries, tríceps 9), panturrilha (14 séries em 4 dias) e core (9 séries em 3 dias). Peito, costas e quadríceps com 12 séries; posteriores com 10.',
+  'Treinos de até 70 min, com 6 ou 7 exercícios e 18 a 23 séries; o sábado (Legs B) vai a ~75 min. Descanso de 2-3 min nos compostos e 60-90 s nos isolados. Sem superséries e sem séries opcionais.',
+  'Foco em braço (bíceps 11 séries, tríceps 9), panturrilha (14 séries em 4 dias) e core (9 séries em 3 dias). Peito e costas com 12 séries, quadríceps com 13 e posteriores com 11.',
   'Prevenção para o beach tennis: rotação externa de ombro (seg e qui), face pull (sex), rosca punho (ter) e punho inversa (qui e sex), Pallof press (ter), abdutora (qua e sáb) e panturrilha sentada (sex).',
   'Saíram: desenvolvimento na máquina, kickback, puxada aberta, pulldown com braço reto, suitcase carry e o abdominal na polia.',
   'Trocas por exercícios tradicionais equivalentes: elevação lateral com halteres, tríceps testa, rosca direta com barra EZ e rosca inclinada com halteres. No bloco 2 (semanas 6-10) parte dos isolados muda.',

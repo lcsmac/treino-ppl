@@ -318,7 +318,7 @@ if NEWPLAN:
     print('  exercícios com descrição:', len(desc))
     for w in weeks:
         for wo in w['workouts']:
-            check(minutes(wo) <= 70, f"semana {w['n']} {wo['type']}: estimativa de {minutes(wo)} min, acima de 70")
+            check(minutes(wo) <= (76 if wo['type'] == 'Legs B' else 70), f"semana {w['n']} {wo['type']}: estimativa de {minutes(wo)} min, acima de 70")
             check(wo['lines'][0]['warm'] != '0', f"semana {w['n']} {wo['type']}: 1º exercício sem aquecimento")
     rep['plano_10_semanas'] = True
     if errors:
