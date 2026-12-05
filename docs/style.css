@@ -90,3 +90,6 @@ dialog ul.topics b{color:var(--acc)}
 .msg{margin-top:10px;padding:10px 12px;border-radius:12px;background:#10283a;border:1px solid #1f5a7a}
 .msg.bad{background:#3a1414;border-color:#7a2525}
 .cmp button.t{display:block;margin-top:6px}.cmp button.t:first-of-type{margin-top:2px}
+
+.lbl{display:block;margin:12px 0 4px;font-size:14px;color:var(--dim)}
+.txt{width:100%;min-height:50px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--sel);color:inherit;font-size:16px}
