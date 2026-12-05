@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Converte a aba PPL da planilha em docs/program.json e imprime o relatório de conferência.
-Uso: python3 tools/convert.py planilha.xlsx docs/program.json"""
+Uso: python3 tools/convert.py planilha.xlsx docs/program.json [--no-adjust] [--no-plan]"""
 import sys, re, json, hashlib, unicodedata, collections, datetime
 import openpyxl
 
@@ -225,7 +225,106 @@ if ADJUST:
     if errors:
         print('\nFALHOU:'); [print('  -', e) for e in errors]; sys.exit(1)
 
+# ---------------------------------------------------------------------------
+# PLANO DE 10 SEMANAS (05/12/2026), pedido pelo Lucas: tools/plano.py substitui a prescrição da planilha.
+# A planilha continua sendo a fonte dos vídeos, das alternativas e dos ids das linhas que não mudaram.
+# Linhas com o mesmo exercício principal e as mesmas alternativas mantêm o id: os registros continuam ligados.
+# ---------------------------------------------------------------------------
+NEWPLAN = ADJUST and '--no-plan' not in sys.argv
+if NEWPLAN:
+    import os, urllib.parse
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import plano
+    DESC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'descricoes.json'), encoding='utf-8'))
+    key_of = lambda l: l['id'].split('-', 1)[1]
+    urls = {}
+    for w in weeks:
+        for wo in w['workouts']:
+            for l in wo['lines']:
+                for o in l['options']: urls.setdefault(o['ex'], (o['url'], o['link']))
+    by_name = {v: k for k, v in exercises.items()}
+    def option(name):
+        eid = by_name.get(name)
+        if eid is None:
+            eid = slug(name); exercises[eid] = name; by_name[name] = eid
+        if eid not in urls:
+            urls[eid] = ('https://www.youtube.com/results?search_query=' + urllib.parse.quote_plus(name + ' exercise form'), 'search')
+        return {'ex': eid, 'url': urls[eid][0], 'link': urls[eid][1]}
+    WARM_GROUP = {'Costas (dorsais)': 'costas', 'Costas (meio)': 'costas', 'Deltoide posterior': 'costas'}
+    REST = {'c': '2-3 min', 'i': '60-90 s'}
+    def minutes(wo):
+        t = 5 + (len(wo['lines']) - 1)
+        for l in wo['lines']:
+            w_ = l['warm']; t += 1.5 * (max(int(x) for x in w_.split('-')) if w_ != '0' else 0)
+            t += l['sets'] * (0.75 + (2.5 if l['rest'] == REST['c'] else 1.25))
+        return round(t)
+    first_ex = {}
+    for w in weeks:
+        old = {key_of(l): l for wo in w['workouts'] for l in wo['lines']}
+        b2 = w['n'] >= 6
+        for wo in w['workouts']:
+            lines, seen = [], set()
+            for slot, (d1, d2) in enumerate(plano.PLAN[wo['type']]):
+                d = d2 if (b2 and d2) else d1
+                if d['k']:
+                    src = old[d['k']]
+                    l = {k: v for k, v in src.items() if k not in ('orig', 'moved')}
+                    if src.get('moved'): l['moved'] = src['moved']
+                else:
+                    reps = d['reps']
+                    l = {'id': f"w{w['n']}-{slug(wo['type'])}-{d['tag']}", 'unit': 's' if re.search(r'\d\s*s\b', reps) else 'reps',
+                         'perSide': '/lado' in reps, 'options': [option(n) for n in d['ex']]}
+                l.update({'pos': len(lines) + 1, 'sets': d['s'], 'opt': 0, 'reps': d['reps'], 'rpe1': d['rpe'][0], 'rpeL': d['rpe'][1],
+                          'rest': REST[d['kind']], 'tech': d['tech'], 'notes': d['note'], 'muscle': d['m'], 'ss': None})
+                l['perSide'] = '/lado' in d['reps']
+                g = WARM_GROUP.get(d['m'], d['m'])
+                l['warm'] = '0' if g in seen else d['warm']
+                seen.add(g)
+                ex0 = l['options'][0]['ex']
+                # exercício novo para o Lucas (semana 1) ou isolado que entra no bloco 2 (semana 6): começa com 2 séries
+                intro = (w['n'] == 1 and d['new']) or (w['n'] == 6 and first_ex.get((wo['type'], slot)) not in (None, ex0))
+                if w['n'] == 1: first_ex[(wo['type'], slot)] = ex0
+                if intro:
+                    l['sets'] = min(l['sets'], 2); l['intro'] = True
+                    if w['n'] == 1: l['rpe1'], l['rpeL'], l['tech'] = '~7', '~8', 'N/A'
+                lines.append(l)
+            ids = [l['id'] for l in lines]
+            check(len(ids) == len(set(ids)), f"semana {w['n']} {wo['type']}: id repetido")
+            names = [o['ex'] for l in lines for o in l['options']]
+            check(len(names) == len(set(names)), f"semana {w['n']} {wo['type']}: exercício repetido no mesmo treino")
+            wo['lines'] = lines
+    all_ids = [l['id'] for w in weeks for wo in w['workouts'] for l in wo['lines']]
+    check(len(all_ids) == len(set(all_ids)), 'id de linha repetido no programa')
+    used = sorted({o['ex'] for w in weeks for wo in w['workouts'] for l in wo['lines'] for o in l['options']})
+    desc = {}
+    for eid in used:
+        d = DESC.get(exercises[eid])
+        check(bool(d) and all(d.get(k) for k in ('pt', 'pos', 'mov', 'cuid')), f'sem descrição completa: {exercises[eid]}')
+        if d: desc[eid] = d
+    check(not (set(DESC) - set(exercises.values())), f'descrição de exercício desconhecido: {sorted(set(DESC) - set(exercises.values()))}')
+    general['notes_original'] = general.get('notes_original', general['notes'])
+    general['notes'] = plano.GENERAL_NOTES
+    general['sections'][1]['items'] = [it for it in general['sections'][1]['items'] if it['label'] != 'Série opcional']
+    blocks[0]['text'] = 'Séries completas desde a semana 1. Só os exercícios novos para você começam com 2 séries leves na semana 1.'
+    blocks[1]['text'] = 'Mesmos compostos (comparáveis com o bloco 1); parte dos isolados muda. Na semana 6, os isolados que entram começam com 2 séries.'
+    changes = plano.CHANGES
+    vol = collections.Counter(); tot = {}
+    for wo in weeks[1]['workouts']:
+        tot[wo['type']] = (len(wo['lines']), sum(l['sets'] for l in wo['lines']), minutes(wo))
+        for l in wo['lines']: vol[l['muscle']] += l['sets']
+    print('\nPLANO DE 10 SEMANAS (semana 2)')
+    print('  treinos (exercícios, séries, min estimados):', tot)
+    print('  séries por músculo:', dict(vol))
+    print('  exercícios com descrição:', len(desc))
+    for w in weeks:
+        for wo in w['workouts']:
+            check(minutes(wo) <= (76 if wo['type'] == 'Legs B' else 70), f"semana {w['n']} {wo['type']}: estimativa de {minutes(wo)} min, acima de 70")
+            check(wo['lines'][0]['warm'] != '0', f"semana {w['n']} {wo['type']}: 1º exercício sem aquecimento")
+    rep['plano_10_semanas'] = True
+    if errors:
+        print('\nFALHOU:'); [print('  -', e) for e in errors]; sys.exit(1)
+
 prog = {'id': 'ppl-hibrido-' + sha[:8], 'name': general['title'], 'sourceFile': 'Programa_PPL_Hibrido (7).xlsx',
-        'sha256': sha, 'adjusted': ADJUST, 'changes': changes, 'general': general, 'blocks': blocks, 'exercises': exercises, 'weeks': weeks, 'report': rep}
+        'sha256': sha, 'adjusted': ADJUST, 'changes': changes, 'general': general, 'blocks': blocks, 'exercises': exercises, 'desc': desc if NEWPLAN else {}, 'weeks': weeks, 'report': rep}
 json.dump(prog, open(out, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('\nOK ->', out, prog['id'])

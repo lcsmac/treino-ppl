@@ -17,32 +17,35 @@ function rec(logs, w, t, line, opt, set, load, value, status = 'done') {
 }
 const seqNames = (w, t, states = {}) => L.sequence(wo(w, t), states, pid).map(s => `${name(L.getLine(wo(w, t), s.lineId))}#${s.set}`);
 
-test('I1 contagens da importação', () => {
+test('I1 plano de 10 semanas: contagens', () => {
   const lines = P.weeks.flatMap(w => w.workouts.flatMap(x => x.lines));
-  assert.equal(lines.length, 460);
-  assert.equal(lines.reduce((a, l) => a + l.options.length, 0), 1380);
-  assert.equal(Object.keys(P.exercises).length, 104);
-  assert.equal(lines.reduce((a, l) => a + l.opt, 0), 24);
-  for (const w of P.weeks) assert.equal(new Set(w.workouts.flatMap(x => x.lines.filter(l => l.ss).map(l => x.type + l.ss))).size, 4);
+  assert.equal(P.weeks.length, 10);
+  assert.equal(lines.length, 410); // 41 linhas por semana
+  assert.equal(new Set(lines.map(l => l.id)).size, lines.length);
+  assert.equal(lines.reduce((a, l) => a + l.opt, 0), 0);
+  assert.equal(lines.filter(l => l.ss).length, 0);
+  for (const l of lines) assert.equal(l.options.length, 3);
 });
-test('I2 semana 1: 2 séries, RPE ~7/~8, sem técnica', () => {
-  for (const x of P.weeks[0].workouts) for (const l of x.lines) assert.deepEqual([l.sets, l.rpe1, l.rpeL, l.tech], [2, '~7', '~8', 'N/A']);
+test('I2 semana 1 sem introdução geral: só os exercícios novos começam com 2 séries leves', () => {
+  const intro = P.weeks[0].workouts.flatMap(x => x.lines.filter(l => l.intro).map(l => name(l)));
+  assert.deepEqual(intro.sort(), ['Barbell Reverse Wrist Curl', 'Cable External Rotation', 'Cable External Rotation at 90°', 'DB Reverse Wrist Curl', 'DB Wrist Curl', 'Machine Hip Abduction', 'Pallof Press', 'Rope Face Pull', 'Seated Calf Raise']);
+  for (const x of P.weeks[0].workouts) for (const l of x.lines) if (l.intro) assert.deepEqual([l.sets, l.rpe1, l.rpeL, l.tech], [2, '~7', '~8', 'N/A']);
+  assert.equal(byName(1, 'Push A', 'Low Incline Barbell Bench Press').sets, 3);
+  assert.equal(byName(2, 'Legs A', 'Machine Hip Abduction').sets, 3);
 });
 test('I3 Barbell RDL semanas 2-10', () => {
-  for (let w = 2; w <= 10; w++) { const l = byName(w, 'Legs B', 'Barbell RDL'); assert.deepEqual([l.sets, l.rpe1, l.rpeL], [3, '~7', '~8']); }
+  for (let w = 2; w <= 10; w++) { const l = byName(w, 'Legs B', 'Barbell RDL'); assert.deepEqual([l.sets, l.rpe1, l.rpeL], [3, '~8', '~8']); } // ajuste de 60 min: todas a ~2 reps da falha
 });
-test('I4 Standing Calf Raise, agora no Push A, semana 2', () => {
-  const l = byName(2, 'Push A', 'Standing Calf Raise'); assert.deepEqual([l.sets, l.tech, l.rpeL], [3, 'Falha', '10']);
+test('I4 panturrilha: 14 séries em 4 dias, sentada na sexta', () => {
+  const l = byName(2, 'Pull B', 'Seated Calf Raise'); assert.deepEqual([l.sets, l.tech, l.rpeL], [3, 'Falha', '10']);
+  const tot = P.weeks[1].workouts.flatMap(x => x.lines).filter(l => l.muscle === 'Panturrilha').reduce((a, l) => a + l.sets, 0);
+  assert.equal(tot, 14);
 });
-test('I5 nota diz 4 séries, linha manda 2', () => {
-  const l = byName(1, 'Pull A', 'Seated Super-Bayesian High Cable Curl');
-  assert.equal(l.sets, 2); assert.match(l.notes, /4 séries/);
-});
-test('I6 Suitcase Carry por tempo e por lado', () => {
-  const l = byName(3, 'Legs A', 'Suitcase Carry'); assert.deepEqual([l.unit, l.perSide, l.reps], ['s', true, '30-40 s/lado']);
+test('I6 Pallof por lado', () => {
+  const l = byName(3, 'Pull A', 'Pallof Press'); assert.deepEqual([l.unit, l.perSide, l.reps], ['reps', true, '10-12/lado']);
 });
 test('I7 link de busca marcado como busca', () => {
-  const l = byName(1, 'Pull A', 'Straight-Arm Cable Pulldown'); assert.equal(l.options[0].link, 'search');
+  assert.equal(byName(1, 'Push A', 'Cable External Rotation').options[0].link, 'search');
   assert.equal(byName(1, 'Pull A', 'Neutral-Grip Lat Pulldown').options[0].link, 'video');
 });
 test('R8 RPE da última série vem da planilha', () => {
@@ -85,14 +88,17 @@ test('C1/C2 semana anterior e série sem par', () => {
   assert.deepEqual([c.kind, c.week], ['none', 1]);
 });
 test('C3 principal na semana 5, alternativa na semana 6', () => {
-  const logs = {}, l5 = byName(5, 'Pull A', 'Wide-Grip Lat Pulldown');
-  rec(logs, 5, 'Pull A', l5, 0, 1, 60, 12);
-  const l6 = byName(6, 'Pull A', 'Wide-Grip Machine Pulldown');
-  assert.equal(name(l6, 1), 'Wide-Grip Lat Pulldown');
-  const c = L.comparison(P, logs, 6, 'Pull A', l6.options[1].ex, 1);
-  assert.deepEqual([c.kind, c.rec.load], ['prev', 60]);
-  // C4: o principal da semana 6 nunca foi feito: não herda o resultado da mesma posição
-  assert.equal(L.comparison(P, logs, 6, 'Pull A', l6.options[0].ex, 1).kind, 'none');
+  const logs = {}, l5 = byName(5, 'Pull A', 'Incline DB Stretch Curl');
+  rec(logs, 5, 'Pull A', l5, 1, 1, 60, 12); // alternativa 1 da semana 5 = Bayesian
+  const l6 = byName(6, 'Pull A', 'Bayesian Cable Curl');
+  assert.equal(name(l5, 1), 'Bayesian Cable Curl');
+  assert.equal(L.comparison(P, logs, 6, 'Pull A', l6.options[0].ex, 1).rec.load, 60);
+  rec(logs, 5, 'Pull A', l5, 0, 2, 14, 12);
+  assert.equal(name(l6, 2), 'Incline DB Stretch Curl');
+  const c = L.comparison(P, logs, 6, 'Pull A', l6.options[2].ex, 2);
+  assert.deepEqual([c.kind, c.rec.load], ['prev', 14]);
+  // C4: exercício nunca feito não herda o resultado da mesma posição
+  assert.equal(L.comparison(P, logs, 6, 'Pull A', l6.options[1].ex, 1).kind, 'none');
 });
 test('C5 mesmo exercício em outro treino não entra', () => {
   const logs = {}, a = byName(2, 'Push A', 'Standing Calf Raise'), b = byName(3, 'Legs A', 'Standing Calf Raise');
@@ -110,30 +116,16 @@ test('comparação recua para a última vez feita', () => {
   const c = L.comparison(P, logs, 4, 'Push A', l4.options[0].ex, 1);
   assert.deepEqual([c.kind, c.week], ['earlier', 2]);
 });
-test('S1 supersérie não alterna: séries seguidas (Pull B, Hammer e Cable Crunch, semana 2)', () => {
-  const q = seqNames(2, 'Pull B').filter(x => /Hammer|Crunch/.test(x));
-  assert.deepEqual(q, ['DB Hammer Curl#1', 'DB Hammer Curl#2', 'DB Hammer Curl#3', 'Cable Crunch#1', 'Cable Crunch#2', 'Cable Crunch#3']);
+test('S1 sem superséries: cada exercício com todas as séries seguidas', () => {
+  assert.deepEqual(seqNames(2, 'Pull B').slice(-5), ['Seated Calf Raise#1', 'Seated Calf Raise#2', 'Seated Calf Raise#3', 'DB Reverse Wrist Curl#1', 'DB Reverse Wrist Curl#2']);
+  for (const w of P.weeks) for (const x of w.workouts) for (const l of x.lines) { assert.equal(l.ss, null); assert.doesNotMatch(l.rest + l.notes, /supersérie/i); }
 });
-test('S2 par desigual 3 e 2 (Legs A, Leg Extension e Pallof Press)', () => {
-  const s = seqNames(2, 'Legs A').filter(x => /Leg Extension|Pallof/.test(x)).map(x => x.replace('Leg Extension', 'A').replace('Pallof Press', 'B'));
-  assert.deepEqual(s, ['A#1', 'A#2', 'A#3', 'B#1', 'B#2']);
+test('S5/S8 sem séries opcionais depois do ajuste de 60 min', () => {
+  for (const w of P.weeks) for (const x of w.workouts) for (const l of x.lines) assert.equal(l.opt, 0);
 });
-test('S3 opcional da Leg Extension ligada: 4 contra 2', () => {
-  const le = byName(4, 'Legs A', 'Leg Extension');
-  const states = { [L.stateKey(pid, le.id)]: { opt: 0, optionalOn: true } };
-  const s = seqNames(4, 'Legs A', states).filter(x => /Leg Extension|Pallof/.test(x)).map(x => x.replace('Leg Extension', 'A').replace('Pallof Press', 'B'));
-  assert.deepEqual(s, ['A#1', 'A#2', 'A#3', 'A#4', 'B#1', 'B#2']);
-  assert.equal(L.isOptionalSet(le, 4), true);
-  assert.equal(L.rpeFor(le, states[L.stateKey(pid, le.id)], 4), '~9');
-  assert.equal(L.rpeFor(le, states[L.stateKey(pid, le.id)], 3), '~8-9');
-});
-test('S5/S8 opcional só onde a planilha marca', () => {
-  for (const w of P.weeks) for (const x of w.workouts) for (const l of x.lines) {
-    if (l.opt) { assert.ok([4, 5, 9, 10].includes(w.n)); assert.ok(!['Bíceps', 'Panturrilha'].includes(l.muscle)); }
-  }
-});
-test('S7 a opcional sempre aparece, mas só entra no progresso depois de registrada', () => {
-  const logs = {}, l = byName(4, 'Pull A', 'Wide-Grip Lat Pulldown'), w = wo(4, 'Pull A');
+test('S7 a opcional sempre aparece, mas só entra no progresso depois de registrada (linha de teste)', () => {
+  const w = structuredClone(wo(4, 'Pull A')), l = w.lines.find(x => name(x) === 'DB Wrist Curl'); l.opt = 1;
+  const logs = {};
   assert.deepEqual(L.lineProgress(l, logs, {}, pid), { done: 0, total: 2 });
   assert.equal(L.totalSets(l, { opt: 0, optionalOn: false }), 3);
   assert.ok(L.sequence(w, {}, pid).some(s => s.lineId === l.id && s.set === 3));
@@ -177,29 +169,44 @@ test('números aceitam vírgula e ponto', () => {
   assert.equal(L.parseNum('52,5'), 52.5); assert.equal(L.parseNum('52.5'), 52.5); assert.equal(L.parseNum(''), null); assert.equal(L.parseNum('abc'), null);
 });
 
-test('ajuste: bíceps e panturrilha redistribuídos, 14 séries cada, notas corrigidas', () => {
-  const vol = (w, m) => Object.fromEntries(P.weeks[w - 1].workouts.map(x => [x.type, x.lines.filter(l => l.muscle === m).reduce((a, l) => a + l.sets, 0)]).filter(([, v]) => v));
+test('plano: até 7 exercícios, descansos, aquecimento e volume semanal', () => {
+  const vol = w => { const v = {}; for (const x of P.weeks[w - 1].workouts) for (const l of x.lines) v[l.muscle] = (v[l.muscle] || 0) + l.sets; return v; };
   for (const w of [2, 3, 8]) {
-    assert.deepEqual(vol(w, 'Bíceps'), { 'Push A': 4, 'Pull A': 4, 'Pull B': 6 });
-    assert.deepEqual(vol(w, 'Panturrilha'), { 'Push A': 3, 'Legs A': 4, 'Pull B': 3, 'Legs B': 4 });
+    const v = vol(w);
+    assert.deepEqual([v['Bíceps'], v['Tríceps'], v['Panturrilha'], v['Abdômen'], v['Peitoral'], v['Quadríceps'], v['Deltoide lateral']], [11, 9, 14, 9, 12, 13, 9]);
+    assert.deepEqual([v['Manguito rotador'], v['Antebraço'], v['Glúteos'], v['Costas (dorsais)'] + v['Costas (meio)']], [4, 6, 5, 12]);
   }
-  for (const w of P.weeks) {
-    const last = x => x.lines.at(-1).muscle; assert.equal(last(w.workouts.find(x => x.type === 'Push A')), 'Antebraço');
-    for (const x of w.workouts) for (const l of x.lines) {
-      assert.doesNotMatch(l.notes, /domingo|puxada de sexta|neutra de segunda|técnica de segunda/);
-      if (l.rest.startsWith('Supersérie')) assert.ok(l.ss, 'linha com descanso de supersérie precisa de par');
-      else assert.equal(l.ss, null);
-    }
+  for (const w of P.weeks) for (const x of w.workouts) {
+    assert.ok(x.lines.length >= 6 && x.lines.length <= 7);
+    assert.deepEqual(x.lines.map(l => l.pos), x.lines.map((_, i) => i + 1));
+    assert.notEqual(x.lines[0].warm, '0');
+    for (const l of x.lines) { assert.ok(['2-3 min', '60-90 s'].includes(l.rest)); assert.ok(l.sets >= 2 && l.sets <= 4); assert.ok(l.notes.length > 20); }
   }
-  assert.match(P.general.notes, /Seg Push A · Ter Pull A/); assert.ok(P.changes.length >= 5);
-  const moved = P.weeks[1].workouts.flatMap(x => x.lines.filter(l => l.moved).map(l => [x.type, l.moved, l.orig.rest]));
-  assert.deepEqual(moved, [['Push A', 'Legs A', 'Supersérie: 2 min após o par'], ['Push A', 'Pull A', 'Supersérie: 2 min após o par'], ['Pull B', 'Push B', 'Supersérie: 2 min após o par']]);
+  assert.equal(byName(2, 'Push A', 'Pec Deck').warm, '0');
+  assert.equal(byName(2, 'Legs B', 'Barbell RDL').rpe1, '~8');
+  assert.match(P.general.notes, /Seg Push A · Ter Pull A/); assert.match(P.general.notes, /Sem superséries/);
 });
-test('ajuste: registros antigos continuam achados pelo id da linha', () => {
-  const calfOld = P.weeks[1].workouts.find(x => x.type === 'Push A').lines.find(l => l.moved === 'Pull A');
-  assert.match(calfOld.id, /^w2-pull-a-/);
-  const logs = {}; rec(logs, 2, 'Pull A', calfOld, 0, 1, 70, 12);
-  assert.equal(L.positionDone(logs, pid, calfOld, 1), true);
+test('plano: bloco 2 troca isolados e eles entram com 2 séries na semana 6', () => {
+  assert.equal(byName(5, 'Push A', 'DB Lateral Raise').sets, 3);
+  const e6 = byName(6, 'Push A', 'Egyptian Cable Lateral Raise'), e7 = byName(7, 'Push A', 'Egyptian Cable Lateral Raise');
+  assert.deepEqual([e6.sets, e6.intro, e7.sets], [2, true, 3]);
+  for (const t of L.WORKOUT_ORDER) assert.equal(name(wo(6, t).lines[0]), name(wo(5, t).lines[0])); // compostos fixos
+  assert.equal(byName(6, 'Legs B', 'Leg Press Calf Press').sets, 4);
+  assert.deepEqual([byName(2, 'Legs B', 'Leg Press').sets, byName(2, 'Legs B', 'Lying Leg Curl').sets], [4, 4]);
+});
+test('descrições: todo exercício e toda alternativa do plano tem como fazer', () => {
+  for (const w of P.weeks) for (const x of w.workouts) for (const l of x.lines) for (const o of l.options) {
+    const d = P.desc[o.ex]; assert.ok(d, P.exercises[o.ex]);
+    for (const k of ['pt', 'pos', 'mov', 'cuid']) assert.ok(d[k] && d[k].length > (k === 'pt' ? 5 : 20), `${P.exercises[o.ex]} ${k}`);
+  }
+});
+test('registros antigos continuam achados pelo id da linha quando o exercício não mudou', () => {
+  const preacher = byName(2, 'Push A', 'Machine Preacher Curl');
+  assert.equal(preacher.id, 'w2-legs-a-7');
+  const logs = {}; rec(logs, 2, 'Legs A', preacher, 0, 1, 30, 12);
+  assert.equal(L.positionDone(logs, pid, preacher, 1), true);
+  assert.equal(byName(2, 'Push A', 'Pec Deck').id, 'w2-push-a-3');
+  assert.equal(byName(2, 'Push A', 'DB Lateral Raise').id, 'w2-push-a-lateral'); // exercício novo na vaga: id novo
 });
 
 test('G1 academias: última na academia, registros antigos vão para a padrão', () => {
@@ -236,7 +243,7 @@ test('G3 última na academia: série correspondente da sessão mais recente; sen
 });
 
 test('PC: exercícios de peso corporal conhecidos e leitura do texto PC', () => {
-  const ids = new Set(P.weeks.flatMap(w => w.workouts.flatMap(x => x.lines.flatMap(l => l.options.map(o => o.ex)))));
+  const ids = new Set(Object.keys(P.exercises));
   for (const e of L.BODYWEIGHT) assert.ok(ids.has(e), e);
   assert.ok(L.isBodyweight('hanging-leg-raise')); assert.ok(!L.isBodyweight('leg-press'));
   assert.ok(L.isPC('PC') && L.isPC(' pc ') && !L.isPC('10') && !L.isPC(''));

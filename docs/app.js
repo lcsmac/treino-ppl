@@ -127,7 +127,7 @@ function warmupHtml(line) {
     `<p>${esc(g.find(i => i.label === 'Descanso do aquecimento')?.text || '')}</p>`;
 }
 
-let openWarm = false, openNotes = false, lastLine = null;
+let openWarm = false, openNotes = false, openHow = false, lastLine = null;
 
 function techMark(line, st, set) {
   if (!line.tech || line.tech === 'N/A' || !L.isLastSet(line, st, set)) return '';
@@ -137,7 +137,7 @@ function techMark(line, st, set) {
 function render() {
   const w = wo(), line = lineOf(), st = stOf(line), n = L.totalSets(line, st);
   if (view.set > n) view.set = n;
-  if (lastLine !== line.id) { openWarm = false; openNotes = false; lastLine = line.id; }
+  if (lastLine !== line.id) { openWarm = false; openNotes = false; openHow = false; lastLine = line.id; }
   const pr = L.progress(w, logs, states, P.id);
   const opts = (arr, sel) => arr.map(([v, t]) => `<option value="${esc(v)}"${String(v) === String(sel) ? ' selected' : ''}>${esc(t)}</option>`).join('');
   const typeLabel = Object.fromEntries(L.WORKOUT_ORDER.map(t => [t, `${t} (${L.WORKOUT_DAYS[t]})`]));
@@ -197,12 +197,14 @@ function render() {
   if (hasTech) notes += `<h3>Técnica da última série</h3><div class="${last ? 'hl' : ''}"><p><b>${esc(line.tech)}</b></p><p>${esc(techItem?.text || '')}</p></div>`;
   notes += optNote;
   if (partner) notes += `<h3>Supersérie</h3><p>Com <b>${esc(exName(partner, L.lineState(states, P.id, partner).opt))}</b>. Descanso: ${esc(line.rest)}.</p>`;
-  notes += `<h3>Orientações${opt ? ` (escritas para ${esc(exName(line, 0))})` : ''}</h3><p>${esc(line.notes)}</p>`;
+  notes += `<h3>Por que está no treino${opt ? ` (escrito para ${esc(exName(line, 0))})` : ''}</h3><p>${esc(line.notes)}</p>`;
   notes += `<h3>Vídeo</h3><a href="${esc(ex.url)}" target="_blank" rel="noopener">${ex.link === 'search' ? 'Buscar no YouTube' : 'Ver vídeo'}: ${esc(exName(line, opt))}</a>`;
   notes += `<button class="linkbtn" data-act="general">Orientações gerais do programa</button>`;
   const warm = `<h3>Aquecimento</h3>${warmupHtml(line)}`.replace('<h3>Aquecimento</h3>', '');
 
-  const altTag = opt ? `<div class="tag alt">Alternativa selecionada. A prescrição e as orientações são da linha original (${esc(exName(line, 0))}).</div>` : '';
+  const dsc = (P.desc || {})[ex.ex];
+  const how = dsc ? `<h3>Posição</h3><p>${esc(dsc.pos)}</p><h3>Movimento</h3><p>${esc(dsc.mov)}</p><h3>Cuidados</h3><p>${esc(dsc.cuid)}</p>` : '';
+  const altTag = opt ? `<div class="tag alt">Alternativa selecionada. A prescrição e as orientações abaixo são da linha original (${esc(exName(line, 0))}).</div>` : '';
   const otherTag = other ? `<div class="tag">Esta série já foi registrada em outra opção desta linha.</div>` : '';
   const unit = line.unit === 's' ? 'Segundos' : 'Repetições';
 
@@ -228,6 +230,7 @@ function render() {
     (away && rt.step ? `<button class="back" data-act="current">Voltar para a série atual</button>` : '') + `</div>` +
     `<button class="fold${openWarm ? ' open' : ''}" data-act="toggle" data-k="warm" aria-expanded="${openWarm}"><span>Aquecimento</span><i>▸</i></button>` +
     (openWarm ? `<div class="panel">${warm}</div>` : '') +
+    (how ? `<button class="fold${openHow ? ' open' : ''}" data-act="toggle" data-k="how" aria-expanded="${openHow}"><span>Como fazer<span class="s dim">${esc(dsc.pt)}</span></span><i>▸</i></button>` + (openHow ? `<div class="panel">${how}</div>` : '') : '') +
     `<button class="fold${openNotes ? ' open' : ''}" data-act="toggle" data-k="notes" aria-expanded="${openNotes}"><span>Observações e vídeo${hasTech && last ? '<span class="s">Técnica da última série</span>' : ''}</span><i>▸</i></button>` +
     (openNotes ? `<div class="panel">${altTag}${notes}</div>` : '');
   $('bar').innerHTML = '';
@@ -241,7 +244,7 @@ function menuSheet() {
   const lb = meta.lastBackup;
   sheet(`<h2>Menu</h2>` +
     `<button class="item" data-act="general">Orientações gerais do programa</button>` +
-    (P.changes && P.changes.length ? `<button class="item" data-act="changes">Alterações em relação à planilha<small>${P.changes.length} ajustes pedidos por você</small></button>` : '') +
+    (P.changes && P.changes.length ? `<button class="item" data-act="changes">Sobre o plano atual<small>O que mudou em relação à planilha</small></button>` : '') +
     `<button class="item" data-act="gyms">Academias<small>${gyms().map(g => esc(g.name)).join(' · ')}</small></button>` +
     `<button class="item" data-act="backup">Fazer backup<small>${lb ? `Último: ${new Date(lb.at).toLocaleString('pt-BR')} (${lb.count} séries)` : 'Nenhum backup feito ainda'}</small></button>` +
     `<button class="item" data-act="restore">Restaurar backup<small>Junta com os registros atuais; vale o mais recente.</small></button>` +
@@ -311,8 +314,8 @@ document.addEventListener('click', e => {
     case 'unmark': unmark(); break;
     case 'undo': { const u = undo; $('toast').classList.remove('show'); undo = null; u && u(); break; }
     case 'menu': menuSheet(); break;
-    case 'toggle': if (el.dataset.k === 'warm') openWarm = !openWarm; else openNotes = !openNotes; render(); break;
-    case 'changes': sheet(`<h2>Alterações em relação à planilha</h2><ul class="topics">${P.changes.map(c => `<li>${esc(c)}</li>`).join('')}</ul><p>Os valores originais de cada linha alterada ficam guardados no programa.</p>`); break;
+    case 'toggle': if (el.dataset.k === 'warm') openWarm = !openWarm; else if (el.dataset.k === 'how') openHow = !openHow; else openNotes = !openNotes; render(); break;
+    case 'changes': sheet(`<h2>Sobre o plano atual</h2><ul class="topics">${P.changes.map(c => `<li>${esc(c)}</li>`).join('')}</ul>`); break;
     case 'general': generalSheet(); break;
     case 'gyms': gymsSheet(); break;
     case 'gymSave': {
