@@ -16,6 +16,8 @@ ROT = L('rot-ext', ['Cable External Rotation', 'Band External Rotation', 'Side-L
 ROT90 = L('rot-ext-90', ['Cable External Rotation at 90°', 'Band External Rotation at 90°', 'Cable External Rotation'], 2, '12-15', 'Manguito rotador',
           'Prevenção para o beach tennis: a mesma rotação de segunda, mas com o braço na altura do ombro, que é a posição do saque. Carga bem leve, sem falha. Se incomodar o ombro, use a alternativa 2 (cotovelo junto ao corpo).',
           rpe=('~7', '~8'), new=True, warm='0')
+# panturrilha em pé (peso nos ombros) trocada pela do leg press em 06/12/2026, para proteger a lombar
+PANT = lambda s, note: L('pant-legpress', ['Leg Press Calf Press', 'Donkey Calf Raise', 'Single-Leg Calf Raise'], s, '10-15', 'Panturrilha', note, rpe=('~8-9', '10'), tech=F)
 CALF = 'Joelho estendido: é a posição que mais cresce o gastrocnêmio (Kinoshita 2023). Pausa de 1-2 s embaixo, amplitude completa. Última série até a falha.'
 
 PLAN = {
@@ -25,11 +27,11 @@ PLAN = {
    L('crossover', ['Seated Cable Flye', 'Pec Deck', 'DB Flye'], 3, '10-12', 'Peitoral', 'Bloco 2: o cabo mantém a tensão no peito durante todo o arco. Mesmo papel do Pec Deck do bloco 1.')),
   (L('lateral', ['DB Lateral Raise', 'Machine Lateral Raise', 'High-Cable Lateral Raise'], 3, '12-15', 'Deltoide lateral', '1ª das 3 exposições semanais do deltoide lateral. Halteres: tradicional e equivalente em ganho. Última série até a falha.', rpe=('~8-9', '10'), tech=F),
    L('', None, 3, '12-15', 'Deltoide lateral', 'Bloco 2: no cabo a tensão começa já embaixo, com o deltoide alongado. Última série com parciais no alongamento.', k='push-a-4', rpe=('~8-9', '10'), tech=LLP)),
-  (L('', None, 3, '10-12', 'Tríceps', 'Primeiro tríceps da semana. Braço acima da cabeça alonga a cabeça longa e cresceu mais que o tríceps na polia em estudo direto (Maeo 2023).', k='push-a-5'),
-   L('', None, 3, '10-12', 'Tríceps', 'Bloco 2: mesma extensão acima da cabeça, agora com a corda (punho mais livre).', k='push-a-5')),
+  (L('', None, 3, '10-12', 'Tríceps', 'Primeiro tríceps da semana. Braço acima da cabeça alonga a cabeça longa e cresceu mais que o tríceps na polia em estudo direto (Maeo 2023). Um pé à frente e abdômen firme, sem arquear a lombar.', k='push-a-5'),
+   L('', None, 3, '10-12', 'Tríceps', 'Bloco 2: mesma extensão acima da cabeça, agora com a corda (punho mais livre). Um pé à frente e abdômen firme, sem arquear a lombar.', k='push-a-5')),
   (L('', None, 3, '10-12', 'Bíceps', '1ª das 3 exposições semanais do bíceps (prioridade). No banco Scott o bíceps trabalha forte na parte alongada. Pare com ~1 rep de reserva: amanhã tem puxada.', k='legs-a-7'),
    L('', None, 3, '10-12', 'Bíceps', 'Bloco 2: Scott com barra EZ no lugar da máquina. Extensão completa e controlada; ~1 rep de reserva.', k='legs-a-7')),
-  (L('', None, 3, '10-15', 'Panturrilha', '1ª das 4 exposições semanais da panturrilha (prioridade). ' + CALF, k='pull-a-7', rpe=('~8-9', '10'), tech=F), None),
+  (PANT(3, '1ª das 4 exposições semanais da panturrilha (prioridade). No leg press, sem o peso nos ombros comprimindo a coluna (troca para proteger a lombar). ' + CALF), None),
   (ROT, None),
  ],
  'Pull A': [
@@ -47,13 +49,12 @@ PLAN = {
    L('', None, 2, '12-20', 'Antebraço', 'Bloco 2: mesma rosca punho, no cabo. Flexores do punho, que seguram a raquete no impacto. Sem falha.', k='pull-a-8', warm='0')),
  ],
  'Legs A': [
-  (L('', None, 3, '6-8', 'Quadríceps', 'COMPOSTO FIXO e PRIMEIRO do dia. Desça o mais fundo que conseguir com a coluna firme: é o que mais trabalha quadríceps e glúteo. ~1-2 reps de reserva.', k='legs-a-1', kind=C, rpe=('~8', '~9'), warm='2-3'), None),
+  (L('belt-squat', ['Belt Squat', 'Hack Squat', 'Leg Press'], 3, '8-10', 'Quadríceps', 'COMPOSTO FIXO e PRIMEIRO do dia (entrou no lugar do agachamento no Smith para proteger a lombar). O cinto no quadril tira a carga da coluna. Desça fundo com o tronco ereto, até onde a pelve não enrola. ~1-2 reps de reserva. Sem belt squat: hack, com as costas coladas no encosto.', kind=C, rpe=('~8', '~9'), warm='2-3'), None),
   (L('', None, 4, '8-10', 'Posterior de coxa', '4 séries. Sentada cresceu mais os posteriores que a deitada (Maeo 2021). Última série com parciais no alongamento.', k='legs-a-2', rpe=('~8-9', '10'), tech=LLP), None),
   (L('', None, 3, '10-12', 'Quadríceps', 'Encosto reclinado: alonga o reto femoral, que o agachamento quase não trabalha.', k='legs-a-3', warm='0'), None),
   (L('', None, 3, '12-15', 'Glúteos', 'Glúteo médio: estabiliza quadril e joelho nos deslocamentos laterais do beach tennis.', k='legs-a-5', new=True), None),
-  (L('', None, 4, '10-15', 'Panturrilha', '2ª exposição da panturrilha, com 4 séries. ' + CALF, k='legs-a-6', rpe=('~8-9', '10'), tech=F), None),
-  (L('elev-pernas', ['Roman Chair Leg Raise', 'Hanging Leg Raise', 'Modified Candlestick'], 3, '10-20', 'Abdômen', 'Core: flexão do tronco de baixo para cima. Suba enrolando a pelve, sem balanço.', warm='0'),
-   L('elev-pernas-barra', ['Hanging Leg Raise', 'Roman Chair Leg Raise', 'Modified Candlestick'], 3, '10-20', 'Abdômen', 'Bloco 2: pendurado na barra é mais difícil e ainda fortalece a pegada.', warm='0')),
+  (PANT(4, '2ª exposição da panturrilha, com 4 séries, no leg press para poupar a lombar. ' + CALF), None),
+  (L('dead-bug', ['Weighted Dead Bug', 'Dead Bug', 'Band-Resisted Dead Bug'], 3, '8-12/lado', 'Abdômen', 'Core anti-extensão (entrou no lugar da elevação de pernas, que puxa a lombar pelo flexor do quadril). Faz o papel do curl-up do McGill: o abdômen segura a lombar colada no chão enquanto braço e perna se movem. Progrida com anilha nas mãos ou elástico nos pés. Enquanto a lombar doer, pare 2-3 reps antes da falha.', rpe=('~7-8', '~8'), warm='0'), None),
  ],
  'Push B': [
   (L('', None, 3, '8-10', 'Peitoral', 'COMPOSTO FIXO. Banco a 15-30°: peito superior. ~1 rep de reserva com halteres.', k='push-b-1', kind=C, warm='2-3'), None),
@@ -70,23 +71,24 @@ PLAN = {
  'Pull B': [
   (L('', None, 3, '8-10', 'Costas (dorsais)', 'COMPOSTO FIXO e PRIMEIRO do dia. Mais de 10 reps: adicione carga. Menos de 6: use a alternativa na máquina.', k='pull-b-1', kind=C, warm='2'), None),
   (L('', None, 3, '8-10', 'Costas (meio)', 'COMPOSTO FIXO. Peito apoiado no banco inclinado: remada pesada sem lombar.', k='pull-b-2', kind=C), None),
-  (L('rosca-ez', ['EZ-Bar Curl', 'EZ-Bar Cable Curl', 'DB Curl'], 3, '8-12', 'Bíceps', '3ª exposição do bíceps e a rosca mais pesada da semana. Última série até a falha.', rpe=('~8-9', '10'), tech=F),
+  (L('rosca-ez', ['EZ-Bar Curl', 'EZ-Bar Cable Curl', 'DB Curl'], 3, '8-12', 'Bíceps', '3ª exposição do bíceps e a rosca mais pesada da semana. Sem balançar o tronco, para poupar a lombar. Última série até a falha.', rpe=('~8-9', '10'), tech=F),
    L('', None, 3, '10-12', 'Bíceps', 'Bloco 2: rosca no cabo com barra reta (supinação máxima, tensão constante). Última série até a falha.', k='pull-b-3', rpe=('~8-9', '10'), tech=F)),
   (L('', None, 2, '10-12', 'Bíceps', 'Braquial e braquiorradial: dão espessura ao braço e fortalecem o antebraço. Última série até a falha.', k='pull-b-5', rpe=('~8-9', '10'), tech=F, warm='0'),
    L('', None, 2, '10-12', 'Bíceps', 'Bloco 2: martelo na corda, com tensão constante. Última série até a falha.', k='pull-b-5', rpe=('~8-9', '10'), tech=F, warm='0')),
   (L('face-pull', ['Rope Face Pull', 'Reverse Pec Deck', 'Cable Reverse Flye'], 2, '12-15', 'Deltoide posterior', 'Prevenção para o beach tennis: deltoide posterior, manguito e os músculos que giram a escápula para cima, que dão espaço ao ombro quando o braço sobe. Sem falha.', new=True, warm='0'), None),
   (L('pant-sentada', ['Seated Calf Raise', 'Seated DB Calf Raise', 'Standing Calf Raise'], 3, '10-15', 'Panturrilha', '3ª exposição da panturrilha. Joelho dobrado passa o trabalho para o sóleo, que protege o tendão de Aquiles nas arrancadas na areia. Pausa de 1-2 s embaixo. Última série até a falha.', rpe=('~8-9', '10'), tech=F, new=True), None),
+  (L('', None, 3, '30-40 s/lado', 'Abdômen', 'Core anti-inclinação: carregue um halter pesado em uma mão só, andando com o tronco reto. Completa a prancha lateral de domingo com carga de verdade e ainda fortalece a pegada. Pare antes de o tronco tombar para o lado do peso.', k='legs-a-9', rpe=('~7-8', '~8'), new=True, warm='0'), None),
   (L('punho-inv', ['DB Reverse Wrist Curl', 'Cable Reverse Wrist Curl', 'Barbell Reverse Wrist Curl'], 2, '12-20', 'Antebraço', 'Prevenção para o beach tennis: 2ª sessão dos extensores do punho na semana. Sem falha.', new=True, warm='0'),
    L('punho-inv-cabo', ['Cable Reverse Wrist Curl', 'DB Reverse Wrist Curl', 'Barbell Reverse Wrist Curl'], 2, '12-20', 'Antebraço', 'Bloco 2: mesma rosca punho inversa, no cabo. Sem falha.', warm='0')),
  ],
  'Legs B': [
-  (L('', None, 3, '8-10', 'Posterior de coxa', 'COMPOSTO FIXO e PRIMEIRO do dia. Todas as séries com 2 reps de reserva: é o exercício mais pesado para a lombar. Use straps.', k='legs-b-1', kind=C, rpe=('~8', '~8'), warm='2-3'), None),
-  (L('', None, 4, '10-12', 'Quadríceps', '4 séries. COMPOSTO FIXO. Quadríceps e glúteo sem carga na lombar depois do RDL. Pés mais baixos na plataforma, desça fundo.', k='legs-b-2', kind=C, rpe=('~8', '~9'), warm='2'), None),
-  (L('', None, 4, '10-12', 'Posterior de coxa', '4 séries. Segundo estímulo dos posteriores na semana; com o quadril estendido, complementa a flexora sentada e o RDL.', k='legs-b-3', warm='0'), None),
+  (L('', None, 4, '10-12', 'Quadríceps', '4 séries. COMPOSTO FIXO e PRIMEIRO do dia. Pés no meio da plataforma; desça só até onde o quadril não descola do encosto. Se a pelve enrolar, a lombar dobra sob carga.', k='legs-b-2', kind=C, rpe=('~8', '~9'), warm='2-3'), None),
+  (L('hip-thrust', ['Machine Hip Thrust', 'Barbell Hip Thrust', 'Glute Bridge'], 3, '8-12', 'Glúteos', 'COMPOSTO FIXO (entrou no lugar do RDL para proteger a lombar). Glúteo forte com a coluna apoiada. Queixo para baixo e costelas fechadas: a força sai do quadril, sem arquear a lombar no alto. Quando a dor passar, dá para incluir 2x12-15 de extensão a 45° só com o peso do corpo, ou voltar o RDL leve com halteres.', kind=C, rpe=('~8', '~9'), warm='2'), None),
+  (L('', None, 4, '10-12', 'Posterior de coxa', '4 séries. Segundo estímulo dos posteriores na semana; com o quadril estendido, complementa a flexora sentada.', k='legs-b-3', warm='0'), None),
   (L('', None, 3, '12-15', 'Quadríceps', 'Completa o quadríceps (reto femoral) depois do leg press.', k='legs-b-4', warm='0'), None),
   (L('', None, 2, '12-15', 'Glúteos', '2ª sessão do glúteo médio na semana: estabilidade de quadril e joelho para o beach tennis.', k='legs-b-6', warm='0'), None),
   (L('', None, 4, '10-15', 'Panturrilha', '4ª exposição da panturrilha, com 4 séries, na mesma máquina do leg press. Joelho estendido. Última série com parciais no alongamento.', k='legs-b-7', rpe=('~8-9', '10'), tech=LLP), None),
-  (L('', None, 3, '8-12', 'Abdômen', 'Core anti-extensão: protege a lombar. Progrida pelo alcance e pare quando a lombar começar a ceder.', k='legs-b-5', warm='0'), None),
+  (L('prancha-lat', ['Side Plank', 'Weighted Side Plank', 'Feet-Elevated Side Plank'], 3, '30-45 s/lado', 'Abdômen', 'Core anti-inclinação (entrou no lugar da roda abdominal, que arqueia a lombar no fim da série). É a prancha lateral do McGill: fortalece oblíquos e quadrado lombar, que estabilizam a coluna. Passou de 45 s com folga: anilha no quadril ou pés elevados. Pare antes de tremer ou o quadril cair.', rpe=('~7-8', '~8'), warm='0'), None),
  ],
 }
 
@@ -94,7 +96,7 @@ GENERAL_NOTES = """NOTAS DO PROGRAMA (plano de 10 semanas de 05/12/2026)
 
 • Divisão: Seg Push A · Ter Pull A · Qua Legs A · Qui Push B · Sex Pull B · Sáb Legs B · Dom DESCANSO.
 • Objetivo: hipertrofia com foco em braço e panturrilha, core forte e prevenção de lesões para a volta ao beach tennis. Treinos de até 70 min; o sábado (Legs B) vai a ~75 min, porque nesse dia não há aeróbico.
-• Séries diretas por semana: bíceps 11 (3 dias), tríceps 9, panturrilha 14 (4 dias), peito 12, costas 14, quadríceps 13, posteriores 11, deltoide lateral 9, deltoide posterior 5, core 9 (3 dias), glúteo médio 5, manguito rotador 4, punho 6.
+• Séries diretas por semana: bíceps 11 (3 dias), tríceps 9, panturrilha 14 (4 dias), peito 12, costas 14, quadríceps 13, posteriores 8, glúteo (hip thrust) 3, deltoide lateral 9, deltoide posterior 5, core 12 (4 dias), glúteo médio 5, manguito rotador 4, punho 6.
 • Blocos: semanas 1-5 (bloco 1) e 6-10 (bloco 2). Os COMPOSTOS FIXOS são os mesmos nas 10 semanas, para medir o progresso. Na semana 6 trocam alguns isolados; os que entram começam com 2 séries nessa semana.
 • Semana 1: não há semana de introdução. Só os exercícios novos para você (rotação externa, face pull, rosca punho, Pallof, abdutora, panturrilha sentada) começam com 2 séries leves, a 2-3 reps da falha.
 • Intensidade: toda série de trabalho termina a 0-2 reps da falha. Última série até a falha só em roscas, elevações laterais e panturrilhas. Compostos param com 1-2 reps de reserva. Manguito e punho: carga leve, sem falha.
@@ -102,6 +104,7 @@ GENERAL_NOTES = """NOTAS DO PROGRAMA (plano de 10 semanas de 05/12/2026)
 • Aquecimento: séries de aproximação só no 1º exercício de cada grupo muscular.
 • Progressão: dupla progressão. Ao atingir o topo da faixa de reps em todas as séries com o RPE indicado, aumente a carga 2-5% na sessão seguinte.
 • Deload: não há deload fixo. Faça 1 semana com metade das séries e RPE ~7 se a carga ou as repetições caírem em 2 sessões seguidas do mesmo composto, ou se surgirem dor persistente, sono ruim ou cansaço fora do normal. Depois da semana 10, faça uma semana leve antes de recomeçar.
+• Lombar (06/12/2026): sem carga axial pesada na coluna. Agachamento no Smith → belt squat, RDL → hip thrust, panturrilha em pé → no leg press, elevação de pernas → dead bug, roda abdominal → prancha lateral, e suitcase carry na sexta. O core cobre o Big 3 do McGill ao longo da semana (Pallof, dead bug, suitcase carry, prancha lateral). Enquanto houver dor, pare o core 2-3 reps antes da falha. Se a dor piorar, irradiar para a perna ou persistir, procure um médico ou fisioterapeuta.
 • Beach tennis: volte aos poucos, com sessões curtas nas primeiras semanas. O jogo também conta como carga para ombro, punho e panturrilha; se sentir esses pontos, use o deload.
 • Monitoramento: peso em jejum 3-7x/semana (use a MÉDIA semanal); circunferências (braço, panturrilha, coxa, tórax, ombros, cintura) e fotos a cada 4 semanas."""
 
@@ -114,5 +117,6 @@ CHANGES = [
   'Trocas por exercícios tradicionais equivalentes: elevação lateral com halteres, tríceps testa, rosca direta com barra EZ e rosca inclinada com halteres. No bloco 2 (semanas 6-10) parte dos isolados muda.',
   'Sem semana de introdução: a semana 1 já tem as séries completas, menos nos exercícios novos para você, que começam com 2 séries.',
   'Cada exercício e cada alternativa agora tem a descrição de como fazer, no botão "Como fazer".',
+  'Proteção da lombar (06/12/2026), pedida por você: agachamento no Smith → belt squat, RDL com barra → hip thrust (o leg press passa a ser o 1º do sábado), panturrilha em pé (Push A e Legs A) → no leg press, elevação de pernas → dead bug com carga, roda abdominal → prancha lateral, e suitcase carry (3 séries) na Pull B. Core: 12 séries em 4 dias. Notas de execução no leg press, no tríceps acima da cabeça e na rosca com barra EZ.',
   'Registros antigos continuam guardados no aparelho, no backup e no CSV. Os de exercícios que saíram ou mudaram de dia não aparecem mais na tela do treino.',
 ]

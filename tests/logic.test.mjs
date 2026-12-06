@@ -20,7 +20,7 @@ const seqNames = (w, t, states = {}) => L.sequence(wo(w, t), states, pid).map(s 
 test('I1 plano de 10 semanas: contagens', () => {
   const lines = P.weeks.flatMap(w => w.workouts.flatMap(x => x.lines));
   assert.equal(P.weeks.length, 10);
-  assert.equal(lines.length, 420); // 42 linhas por semana
+  assert.equal(lines.length, 430); // 43 linhas por semana
   assert.equal(new Set(lines.map(l => l.id)).size, lines.length);
   assert.equal(lines.reduce((a, l) => a + l.opt, 0), 0);
   assert.equal(lines.filter(l => l.ss).length, 0);
@@ -28,13 +28,21 @@ test('I1 plano de 10 semanas: contagens', () => {
 });
 test('I2 semana 1 sem introdução geral: só os exercícios novos começam com 2 séries leves', () => {
   const intro = P.weeks[0].workouts.flatMap(x => x.lines.filter(l => l.intro).map(l => name(l)));
-  assert.deepEqual(intro.sort(), ['Barbell Reverse Wrist Curl', 'Cable External Rotation', 'Cable External Rotation at 90°', 'DB Reverse Wrist Curl', 'DB Wrist Curl', 'Machine Hip Abduction', 'Pallof Press', 'Rope Face Pull', 'Seated Calf Raise']);
+  assert.deepEqual(intro.sort(), ['Barbell Reverse Wrist Curl', 'Cable External Rotation', 'Cable External Rotation at 90°', 'DB Reverse Wrist Curl', 'DB Wrist Curl', 'Machine Hip Abduction', 'Pallof Press', 'Rope Face Pull', 'Seated Calf Raise', 'Suitcase Carry']);
   for (const x of P.weeks[0].workouts) for (const l of x.lines) if (l.intro) assert.deepEqual([l.sets, l.rpe1, l.rpeL, l.tech], [2, '~7', '~8', 'N/A']);
   assert.equal(byName(1, 'Push A', 'Low Incline Barbell Bench Press').sets, 3);
   assert.equal(byName(2, 'Legs A', 'Machine Hip Abduction').sets, 3);
 });
-test('I3 Barbell RDL semanas 2-10', () => {
-  for (let w = 2; w <= 10; w++) { const l = byName(w, 'Legs B', 'Barbell RDL'); assert.deepEqual([l.sets, l.rpe1, l.rpeL], [3, '~8', '~8']); } // ajuste de 60 min: todas a ~2 reps da falha
+test('I3 lombar: sem agachamento no Smith, RDL, panturrilha em pé, elevação de pernas nem roda abdominal', () => {
+  const fora = ['Smith Machine Squat', 'High-Bar Back Squat', 'Barbell RDL', 'DB RDL', 'Standing Calf Raise', 'Roman Chair Leg Raise', 'Hanging Leg Raise', 'Ab Wheel Rollout'];
+  for (const w of P.weeks) for (const x of w.workouts) for (const l of x.lines) assert.ok(!fora.includes(name(l)), `${name(l)} na semana ${w.n}`);
+  for (let w = 2; w <= 10; w++) {
+    assert.deepEqual(wo(w, 'Legs B').lines.slice(0, 2).map(l => [name(l), l.rest]), [['Leg Press', '2-3 min'], ['Machine Hip Thrust', '2-3 min']]);
+    assert.equal(wo(w, 'Legs A').lines[0].options.map(o => P.exercises[o.ex]).join(), 'Belt Squat,Hack Squat,Leg Press');
+    const p = byName(w, 'Legs B', 'Side Plank'); assert.deepEqual([p.unit, p.perSide, p.sets], ['s', true, 3]);
+    const c = byName(w, 'Pull B', 'Suitcase Carry'); assert.deepEqual([c.unit, c.perSide, c.sets, c.id.endsWith('legs-a-9')], ['s', true, 3, true]);
+    assert.equal(byName(w, 'Legs B', 'Lying Leg Curl').sets, 4);
+  }
 });
 test('I4 panturrilha: 14 séries em 4 dias, sentada na sexta', () => {
   const l = byName(2, 'Pull B', 'Seated Calf Raise'); assert.deepEqual([l.sets, l.tech, l.rpeL], [3, 'Falha', '10']);
@@ -101,7 +109,7 @@ test('C3 principal na semana 5, alternativa na semana 6', () => {
   assert.equal(L.comparison(P, logs, 6, 'Pull A', l6.options[1].ex, 1).kind, 'none');
 });
 test('C5 mesmo exercício em outro treino não entra', () => {
-  const logs = {}, a = byName(2, 'Push A', 'Standing Calf Raise'), b = byName(3, 'Legs A', 'Standing Calf Raise');
+  const logs = {}, a = byName(2, 'Push A', 'Leg Press Calf Press'), b = byName(3, 'Legs A', 'Leg Press Calf Press');
   rec(logs, 2, 'Push A', a, 0, 1, 80, 12);
   assert.equal(L.comparison(P, logs, 3, 'Legs A', b.options[0].ex, 1).kind, 'none');
 });
@@ -117,7 +125,7 @@ test('comparação recua para a última vez feita', () => {
   assert.deepEqual([c.kind, c.week], ['earlier', 2]);
 });
 test('S1 sem superséries: cada exercício com todas as séries seguidas', () => {
-  assert.deepEqual(seqNames(2, 'Pull B').slice(-5), ['Seated Calf Raise#1', 'Seated Calf Raise#2', 'Seated Calf Raise#3', 'DB Reverse Wrist Curl#1', 'DB Reverse Wrist Curl#2']);
+  assert.deepEqual(seqNames(2, 'Pull B').slice(-5), ['Suitcase Carry#1', 'Suitcase Carry#2', 'Suitcase Carry#3', 'DB Reverse Wrist Curl#1', 'DB Reverse Wrist Curl#2']);
   for (const w of P.weeks) for (const x of w.workouts) for (const l of x.lines) { assert.equal(l.ss, null); assert.doesNotMatch(l.rest + l.notes, /supersérie/i); }
 });
 test('S5/S8 sem séries opcionais depois do ajuste de 60 min', () => {
@@ -173,8 +181,8 @@ test('plano: até 7 exercícios, descansos, aquecimento e volume semanal', () =>
   const vol = w => { const v = {}; for (const x of P.weeks[w - 1].workouts) for (const l of x.lines) v[l.muscle] = (v[l.muscle] || 0) + l.sets; return v; };
   for (const w of [2, 3, 8]) {
     const v = vol(w);
-    assert.deepEqual([v['Bíceps'], v['Tríceps'], v['Panturrilha'], v['Abdômen'], v['Peitoral'], v['Quadríceps'], v['Deltoide lateral']], [11, 9, 14, 9, 12, 13, 9]);
-    assert.deepEqual([v['Manguito rotador'], v['Antebraço'], v['Glúteos'], v['Costas (dorsais)'] + v['Costas (meio)']], [4, 6, 5, 14]);
+    assert.deepEqual([v['Bíceps'], v['Tríceps'], v['Panturrilha'], v['Abdômen'], v['Peitoral'], v['Quadríceps'], v['Deltoide lateral']], [11, 9, 14, 12, 12, 13, 9]);
+    assert.deepEqual([v['Manguito rotador'], v['Antebraço'], v['Glúteos'], v['Costas (dorsais)'] + v['Costas (meio)'], v['Posterior de coxa']], [4, 6, 8, 14, 8]);
   }
   for (const w of P.weeks) for (const x of w.workouts) {
     assert.ok(x.lines.length >= 6 && x.lines.length <= 8);
@@ -183,7 +191,7 @@ test('plano: até 7 exercícios, descansos, aquecimento e volume semanal', () =>
     for (const l of x.lines) { assert.ok(['2-3 min', '60-90 s'].includes(l.rest)); assert.ok(l.sets >= 2 && l.sets <= 4); assert.ok(l.notes.length > 20); }
   }
   assert.equal(byName(2, 'Push A', 'Pec Deck').warm, '0');
-  assert.equal(byName(2, 'Legs B', 'Barbell RDL').rpe1, '~8');
+  assert.equal(byName(2, 'Legs B', 'Machine Hip Thrust').rpe1, '~8');
   assert.match(P.general.notes, /Seg Push A · Ter Pull A/); assert.match(P.general.notes, /Sem superséries/);
 });
 test('plano: bloco 2 troca isolados e eles entram com 2 séries na semana 6', () => {
