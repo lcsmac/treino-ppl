@@ -397,9 +397,9 @@
  },
  "Leg Press": {
   "pt": "Leg press",
-  "pos": "Costas e quadril colados no encosto. Pés na largura dos ombros, na parte mais baixa da plataforma, pontas levemente abertas.",
+  "pos": "Costas e quadril colados no encosto. Pés na largura dos ombros, no meio da plataforma, pontas levemente abertas.",
   "mov": "Destrave, desça em 2-3 s até os joelhos chegarem perto do peito sem o quadril descolar. Empurre sem travar os joelhos no alto.",
-  "cuid": "Se o quadril enrolar e sair do encosto, você desceu demais. Não empurre os joelhos com as mãos."
+  "cuid": "Se o quadril enrolar e sair do encosto, você desceu demais: a lombar dobra sob carga. Não empurre os joelhos com as mãos."
  },
  "Belt Squat": {
   "pt": "Agachamento com cinto (belt squat)",
@@ -568,5 +568,83 @@
   "pos": "Barra longa no puxador, pegada por cima um pouco mais larga que os ombros. Coxas travadas sob as almofadas, tronco levemente inclinado para trás, peito alto.",
   "mov": "Puxe levando os cotovelos para baixo e para os lados até a barra chegar na parte alta do peito. Volte em 2-3 s até estender os braços.",
   "cuid": "Abaixe os ombros antes de puxar, sem encolher. Não puxe atrás da nuca e não jogue o tronco para trás."
+ },
+ "Machine Hip Thrust": {
+  "pt": "Elevação de quadril na máquina (hip thrust)",
+  "pos": "Sente com a parte de cima das costas (logo abaixo das escápulas) no encosto e o cinto ou a almofada sobre o quadril. Pés na largura do quadril, apoiados de modo que a canela fique vertical no alto.",
+  "mov": "Empurre o chão com os calcanhares e suba o quadril até o tronco ficar em linha com as coxas. Segure 1 s apertando os glúteos e desça em 2-3 s.",
+  "cuid": "Queixo para baixo e costelas fechadas: no alto, o movimento termina no quadril, não arqueando a lombar. Se sentir a lombar, suba menos."
+ },
+ "Barbell Hip Thrust": {
+  "pt": "Elevação de quadril com barra (hip thrust)",
+  "pos": "Parte de cima das costas apoiada na borda de um banco, barra com proteção sobre a dobra do quadril, pés na largura do quadril e canelas verticais no alto.",
+  "mov": "Empurre com os calcanhares e suba o quadril até o tronco ficar em linha com as coxas. Segure 1 s apertando os glúteos e desça em 2-3 s.",
+  "cuid": "Olhar para a frente e queixo para baixo, costelas fechadas. Não arqueie a lombar para subir mais: a extensão vem do quadril."
+ },
+ "Glute Bridge": {
+  "pt": "Ponte de glúteo",
+  "pos": "Deitado de costas no chão, joelhos dobrados, pés na largura do quadril perto do glúteo. Para progredir, apoie uma anilha ou barra sobre o quadril.",
+  "mov": "Empurre o chão com os calcanhares e suba o quadril até ombros, quadril e joelhos ficarem em linha. Segure 1-2 s apertando os glúteos e desça em 2-3 s.",
+  "cuid": "Abdômen firme e costelas fechadas: não arqueie a lombar no alto. Se sentir só o posterior de coxa, aproxime os pés."
+ },
+ "Weighted Dead Bug": {
+  "pt": "Dead bug com carga",
+  "pos": "Deitado de costas, braços estendidos para o teto segurando uma anilha leve com as duas mãos, quadris e joelhos a 90°. Encoste a lombar no chão.",
+  "mov": "Estenda devagar uma perna até quase tocar o chão, mantendo a anilha parada acima do peito. Volte e troque de perna. Conte 1 rep por lado.",
+  "cuid": "A lombar não pode descolar do chão. Se descolar, estenda menos a perna ou tire a carga. Expire ao estender."
+ },
+ "Dead Bug": {
+  "pt": "Dead bug",
+  "pos": "Deitado de costas, braços estendidos para o teto, quadris e joelhos a 90°. Encoste a lombar no chão contraindo o abdômen.",
+  "mov": "Estenda devagar um braço para trás da cabeça e a perna oposta até quase tocarem o chão, volte e troque de lado. Conte 1 rep por lado.",
+  "cuid": "A lombar não pode descolar do chão. Movimento lento e controlado; expire ao estender."
+ },
+ "Band-Resisted Dead Bug": {
+  "pt": "Dead bug com elástico",
+  "pos": "Deitado de costas, quadris e joelhos a 90°, um elástico preso atrás da cabeça (num suporte baixo) e seguro com as mãos acima do peito, braços estendidos e elástico tenso.",
+  "mov": "Mantendo os braços parados contra a tensão do elástico, estenda devagar uma perna até quase tocar o chão. Volte e troque de perna. Conte 1 rep por lado.",
+  "cuid": "Lombar colada no chão o tempo todo. Se ela descolar, estenda menos a perna ou use um elástico mais leve."
+ },
+ "Side Plank": {
+  "pt": "Prancha lateral",
+  "pos": "Deitado de lado, cotovelo embaixo do ombro, pernas estendidas com um pé à frente do outro (ou um sobre o outro). Mão livre no quadril.",
+  "mov": "Suba o quadril até cabeça, tronco e pernas ficarem em linha reta e sustente pelo tempo indicado. Troque de lado.",
+  "cuid": "O quadril não pode cair nem ir para trás. Não encolha o ombro de apoio. Se a lombar incomodar, faça com os joelhos dobrados."
+ },
+ "Weighted Side Plank": {
+  "pt": "Prancha lateral com carga",
+  "pos": "Igual à prancha lateral, com uma anilha ou halter apoiado sobre o quadril de cima, segurado pela mão livre.",
+  "mov": "Suba o quadril até o corpo ficar em linha reta e sustente pelo tempo indicado. Troque de lado.",
+  "cuid": "Comece com pouca carga. O quadril não cai nem gira. Pare antes de perder o alinhamento."
+ },
+ "Feet-Elevated Side Plank": {
+  "pt": "Prancha lateral com pés elevados",
+  "pos": "Prancha lateral com o cotovelo no chão, embaixo do ombro, e os pés apoiados num banco baixo ou step.",
+  "mov": "Suba o quadril até o corpo ficar em linha reta e sustente pelo tempo indicado. Troque de lado.",
+  "cuid": "Mais difícil que a prancha normal: use quando passar de 45 s com folga. Quadril alinhado, sem cair."
+ },
+ "Single-Leg Calf Raise": {
+  "pt": "Panturrilha unilateral em pé",
+  "pos": "Em pé sobre um degrau ou anilha, só a ponta de um pé apoiada, joelho estendido. Segure um halter na mão do mesmo lado e apoie a outra mão para equilíbrio.",
+  "mov": "Desça o calcanhar o máximo possível, pausa de 1-2 s embaixo, e suba até a ponta do pé. Termine todas as reps de um lado e troque.",
+  "cuid": "Joelho estendido sem travar. O halter fica na mão, não nos ombros, então a coluna não recebe carga. Não quique embaixo."
+ },
+ "Suitcase Carry": {
+  "pt": "Caminhada com peso em uma mão (suitcase carry)",
+  "pos": "Em pé, um halter ou kettlebell pesado em uma mão ao lado do corpo, ombros nivelados, tronco reto, abdômen firme.",
+  "mov": "Caminhe com passos normais pelo tempo indicado, sem deixar o tronco inclinar para nenhum lado. Troque de mão.",
+  "cuid": "Não incline para o lado do peso nem compense para o outro lado. Ombro do peso não desce. Pegue e solte o halter dobrando os joelhos, com a coluna reta."
+ },
+ "Single-Arm Farmer Carry": {
+  "pt": "Caminhada do fazendeiro unilateral",
+  "pos": "Em pé, um halter ou kettlebell em uma mão, braço estendido, ombros para trás e nivelados, tronco ereto.",
+  "mov": "Caminhe pelo tempo indicado mantendo o tronco reto e o peso parado ao lado da coxa. Troque de mão.",
+  "cuid": "O tronco não tomba para o lado do peso. Passos curtos e firmes. Pegue o peso do chão dobrando os joelhos."
+ },
+ "Offset Dumbbell Carry": {
+  "pt": "Caminhada com halter desigual",
+  "pos": "Em pé, um halter em cada mão, um bem mais pesado que o outro (ou um halter na mão e outro apoiado no ombro do outro lado). Tronco ereto.",
+  "mov": "Caminhe pelo tempo indicado mantendo o tronco reto, sem inclinar para o lado mais pesado. Troque os lados.",
+  "cuid": "Ombros nivelados e abdômen firme. Se o tronco tombar, reduza a diferença de peso."
  }
 }
