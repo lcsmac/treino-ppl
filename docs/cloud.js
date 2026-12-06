@@ -4,9 +4,20 @@ const API = 'https://api.github.com';
 
 /** Aceita "dono/repositorio" ou o endereço do repositório. */
 export function parseRepo(text) {
-  const t = String(text || '').trim().replace(/\/+$/, '').replace(/\.git$/, '');
-  const m = t.match(/^(?:https?:\/\/github\.com\/)?([A-Za-z0-9-]+)\/([A-Za-z0-9._-]+)$/);
-  return m ? { owner: m[1], repo: m[2] } : null;
+  // Tolera o que o teclado do iPhone costuma inserir: espaços (inclusive invisíveis), barras parecidas, @, aspas e pontuação no fim.
+  let t = String(text || '').normalize('NFKC')
+    .replace(/[\s\u200B-\u200D\u2060\uFEFF]+/g, '')
+    .replace(/[\u2044\u2215\u29F8\uFF0F]/g, '/')
+    .replace(/[‐-―−]/g, '-')
+    .replace(/^["'“”‘’<(]+|["'“”‘’>).,;:]+$/g, '')
+    .replace(/^@/, '');
+  t = t.replace(/^(?:https?:)?\/\/(?:www\.)?github\.com\//i, '').replace(/^(?:www\.)?github\.com\//i, '');
+  t = t.split(/[?#]/)[0].replace(/\/+$/, '').replace(/\.git$/i, '');
+  const parts = t.split('/').filter(Boolean);
+  if (parts.length < 2) return null;
+  const [owner, repo] = parts;
+  if (!/^[A-Za-z0-9-]{1,39}$/.test(owner) || !/^[A-Za-z0-9._-]{1,100}$/.test(repo)) return null;
+  return { owner, repo };
 }
 
 export function b64(text) {

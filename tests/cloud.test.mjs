@@ -18,7 +18,9 @@ test('parseRepo aceita dono/repo e endereço', () => {
   assert.deepEqual(C.parseRepo('lcsmac/treino-backup'), { owner: 'lcsmac', repo: 'treino-backup' });
   assert.deepEqual(C.parseRepo(' https://github.com/lcsmac/treino-backup.git/ '), { owner: 'lcsmac', repo: 'treino-backup' });
   assert.equal(C.parseRepo('treino-backup'), null);
-  assert.equal(C.parseRepo('a/b/c'), null);
+  for (const x of ['lcsmac / treino-backup', 'Lcsmac/treino-backup ', '\u200Blcsmac/treino-backup\u200B', 'lcsmac\u2215treino-backup', 'lcsmac\uFF0Ftreino-backup', '"lcsmac/treino-backup".',
+    'github.com/lcsmac/treino-backup', 'https://github.com/lcsmac/treino-backup/tree/main', '@lcsmac/treino-backup', 'lcsmac/treino\u2011backup', 'lcsmac/treino\u00A0-backup'])
+    assert.deepEqual(C.parseRepo(x), { owner: x.startsWith('Lc') ? 'Lcsmac' : 'lcsmac', repo: 'treino-backup' }, JSON.stringify(x));
 });
 test('b64 com acentos', () => {
   assert.equal(Buffer.from(C.b64('Série ção'), 'base64').toString('utf8'), 'Série ção');
