@@ -322,10 +322,15 @@ if NEWPLAN:
             check(minutes(wo) <= {'Legs B': 76, 'Pull A': 72}.get(wo['type'], 70), f"semana {w['n']} {wo['type']}: estimativa de {minutes(wo)} min, acima de 70")
             check(wo['lines'][0]['warm'] != '0', f"semana {w['n']} {wo['type']}: 1º exercício sem aquecimento")
     rep['plano_10_semanas'] = True
+    # mobilidade antes do treino e alongamento opcional depois (07/12/2026): lista para marcar, sem carga nem reps
+    mobility = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mobilidade.json'), encoding='utf-8'))
+    for t in ('pre', 'post'):
+        for wt, items in mobility[t].items():
+            check(len({i['id'] for i in items}) == len(items) and all(i.get(k) for i in items for k in ('nome', 'dose', 'pos', 'mov', 'cuid')), f'mobilidade {t} {wt}: item repetido ou incompleto')
     if errors:
         print('\nFALHOU:'); [print('  -', e) for e in errors]; sys.exit(1)
 
 prog = {'id': 'ppl-hibrido-' + sha[:8], 'name': general['title'], 'sourceFile': 'Programa_PPL_Hibrido (7).xlsx',
-        'sha256': sha, 'adjusted': ADJUST, 'changes': changes, 'general': general, 'blocks': blocks, 'exercises': exercises, 'desc': desc if NEWPLAN else {}, 'weeks': weeks, 'report': rep}
+        'sha256': sha, 'adjusted': ADJUST, 'changes': changes, 'general': general, 'blocks': blocks, 'exercises': exercises, 'desc': desc if NEWPLAN else {}, 'mobility': mobility if NEWPLAN else None, 'weeks': weeks, 'report': rep}
 json.dump(prog, open(out, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('\nOK ->', out, prog['id'])
