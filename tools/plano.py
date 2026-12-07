@@ -101,6 +101,7 @@ GENERAL_NOTES = """NOTAS DO PROGRAMA (plano de 10 semanas de 05/12/2026)
 • Semana 1: não há semana de introdução. Só os exercícios novos para você (rotação externa, face pull, rosca punho, Pallof, abdutora, panturrilha sentada) começam com 2 séries leves, a 2-3 reps da falha.
 • Intensidade: toda série de trabalho termina a 0-2 reps da falha. Última série até a falha só em roscas, elevações laterais e panturrilhas. Compostos param com 1-2 reps de reserva. Manguito e punho: carga leve, sem falha.
 • Descanso: 2-3 min nos compostos e 60-90 s nos isolados. Sem superséries: cada exercício é feito sozinho.
+• Mobilidade (07/12/2026): antes do 1º exercício, ~8 min, fora do tempo do treino. Base diária (coluna, pescoço, postura com prancha invertida, quadril e tornozelo) mais 3 movimentos do dia. Depois do treino, alongamento opcional de ~5 min.
 • Aquecimento: séries de aproximação só no 1º exercício de cada grupo muscular.
 • Progressão: dupla progressão. Ao atingir o topo da faixa de reps em todas as séries com o RPE indicado, aumente a carga 2-5% na sessão seguinte.
 • Deload: não há deload fixo. Faça 1 semana com metade das séries e RPE ~7 se a carga ou as repetições caírem em 2 sessões seguidas do mesmo composto, ou se surgirem dor persistente, sono ruim ou cansaço fora do normal. Depois da semana 10, faça uma semana leve antes de recomeçar.
@@ -118,5 +119,6 @@ CHANGES = [
   'Sem semana de introdução: a semana 1 já tem as séries completas, menos nos exercícios novos para você, que começam com 2 séries.',
   'Cada exercício e cada alternativa agora tem a descrição de como fazer, no botão "Como fazer".',
   'Proteção da lombar (06/12/2026), pedida por você: agachamento no Smith → belt squat, RDL com barra → hip thrust (o leg press passa a ser o 1º do sábado), panturrilha em pé (Push A e Legs A) → no leg press, elevação de pernas → dead bug com carga, roda abdominal → prancha lateral, e suitcase carry (3 séries) na Pull B. Core: 12 séries em 4 dias. Notas de execução no leg press, no tríceps acima da cabeça e na rosca com barra EZ.',
+  'Mobilidade (07/12/2026), pedida por você: lista para marcar antes do 1º exercício (pescoço, postura com prancha invertida, coluna, quadril, tornozelo e 3 movimentos do dia), cada item com o "Como fazer". Depois do último exercício aparece o alongamento opcional. Não conta no tempo do treino.',
   'Registros antigos continuam guardados no aparelho, no backup e no CSV. Os de exercícios que saíram ou mudaram de dia não aparecem mais na tela do treino.',
 ]

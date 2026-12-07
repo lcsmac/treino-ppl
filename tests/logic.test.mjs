@@ -297,3 +297,12 @@ test('W2 sem a semana anterior: última vez em um dia anterior; só o dia atual 
   assert.deepEqual([c.kind, c.rec.week], ['earlier', 1]);
   assert.equal(L.weekComparison(P, {}, 4, 'Push A', ex, 1, g, 'x', '2026-01-19'), null);
 });
+test('mobilidade: lista antes do treino e alongamento depois, com descrição, prancha invertida em todo treino', () => {
+  for (const t of L.WORKOUT_ORDER) {
+    const pre = P.mobility.pre[t], post = P.mobility.post[t];
+    assert.ok(pre.length >= 10 && post.length >= 4);
+    for (const i of [...pre, ...post]) for (const k of ['id', 'nome', 'dose', 'pos', 'mov', 'cuid']) assert.ok(i[k], `${t} ${i.id} sem ${k}`);
+    assert.ok(pre.some(i => i.id === 'prancha-invertida') && pre.some(i => i.id === 'chin-tuck'));
+    assert.ok(!post.some(i => i.id === 'prancha-invertida'));
+  }
+});

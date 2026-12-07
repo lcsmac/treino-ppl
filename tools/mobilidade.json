@@ -1,0 +1,750 @@
+{
+ "pre": {
+  "Push A": [
+   {
+    "id": "gato-camelo",
+    "nome": "Gato-camelo",
+    "dose": "6-8 lentos",
+    "pos": "Em quatro apoios: mãos embaixo dos ombros, joelhos embaixo do quadril.",
+    "mov": "Arredonde as costas devagar levando o queixo ao peito, depois afunde suavemente a coluna olhando para a frente. Cada ida e volta leva ~4 s.",
+    "cuid": "Amplitude confortável, sem forçar o fim do movimento. Serve para soltar a coluna, não para alongar a lombar."
+   },
+   {
+    "id": "chin-tuck",
+    "nome": "Queixo para dentro (chin tuck)",
+    "dose": "10 x 3 s",
+    "pos": "Em pé ou sentado, coluna alta, olhando para a frente.",
+    "mov": "Leve o queixo para trás, como se fizesse um \"queixo duplo\", sem baixar a cabeça. Segure 3 s e solte.",
+    "cuid": "O olhar continua na horizontal. Não incline a cabeça para baixo nem prenda a respiração."
+   },
+   {
+    "id": "cervical",
+    "nome": "Rotação e inclinação do pescoço",
+    "dose": "5 por lado, de cada",
+    "pos": "Em pé ou sentado, ombros relaxados e baixos.",
+    "mov": "Gire a cabeça devagar para olhar por cima de um ombro e depois do outro. Em seguida, leve a orelha em direção ao ombro, dos dois lados.",
+    "cuid": "Movimentos lentos, sem forçar nem fazer círculos rápidos com a cabeça. Se formigar ou irradiar para o braço, pare."
+   },
+   {
+    "id": "prece",
+    "nome": "Extensão torácica na prece",
+    "dose": "8 x 3 s",
+    "pos": "No colchonete, em quatro apoios. Sente o quadril em direção aos calcanhares e leve as mãos bem à frente, com os cotovelos estendidos.",
+    "mov": "Deixe o peito afundar em direção ao colchonete, estendendo a parte de cima das costas. Segure 3 s, solte um pouco e repita.",
+    "cuid": "O quadril fica perto dos calcanhares, o que trava a lombar: quem estende é a parte de cima das costas. Se incomodar o ombro, afaste mais as mãos."
+   },
+   {
+    "id": "prancha-invertida",
+    "nome": "Prancha invertida (reverse plank)",
+    "dose": "1 x 20-30 s",
+    "pos": "Sentado no chão, pernas estendidas, mãos no chão um pouco atrás do quadril com os dedos para os pés.",
+    "mov": "Aperte os glúteos e suba o quadril até ombros, quadril e calcanhares ficarem em linha. Peito aberto, ombros longe das orelhas. Segure.",
+    "cuid": "A força sai do glúteo, não da lombar. Se a lombar reclamar, faça com os joelhos dobrados (mesa invertida). Fortalece o que o sentar deixa fraco: glúteos, costas e parte de trás dos ombros. É uma série só, para ativar sem cansar braços e core antes do treino."
+   },
+   {
+    "id": "quadril-9090",
+    "nome": "Quadril 90/90",
+    "dose": "5 trocas por lado",
+    "pos": "Sentado no chão, uma perna dobrada à frente e a outra dobrada para o lado, os dois joelhos a ~90°. Mãos no chão atrás, se precisar.",
+    "mov": "Gire os dois joelhos juntos para o outro lado, trocando a posição das pernas sem tirar os pés do chão. Fique 2 s em cada lado, tronco alto.",
+    "cuid": "Tronco ereto, sem arredondar a lombar. Se incomodar o joelho, abra mais os pés."
+   },
+   {
+    "id": "afundo-rot",
+    "nome": "Afundo com rotação do tronco",
+    "dose": "4 por lado",
+    "pos": "Passo largo à frente, joelho de trás no chão ou perto dele, as duas mãos no chão por dentro do pé da frente.",
+    "mov": "Contraia o glúteo da perna de trás, depois gire o tronco levando o braço do lado do pé da frente em direção ao teto, seguindo a mão com o olhar. Volte e troque de lado.",
+    "cuid": "A rotação vem da parte de cima das costas. O glúteo de trás contraído protege a lombar e alonga o flexor do quadril."
+   },
+   {
+    "id": "tornozelo",
+    "nome": "Tornozelo com joelho no espaldar",
+    "dose": "10 por lado",
+    "pos": "De frente para o espaldar, segurando nele, um pé a um palmo da base e o outro atrás para apoio.",
+    "mov": "Leve o joelho da frente em direção ao espaldar sem tirar o calcanhar do chão e volte. Afaste o pé quando ficar fácil.",
+    "cuid": "Calcanhar no chão e joelho na direção do 2º dedo do pé. Nada de quicar."
+   },
+   {
+    "id": "anjo-chao",
+    "nome": "Anjo no chão",
+    "dose": "10",
+    "pos": "Deitado de costas no colchonete, joelhos dobrados, lombar encostada. Braços em \"W\", com o dorso das mãos e os cotovelos no chão.",
+    "mov": "Deslize os braços pelo chão para cima até onde conseguir sem tirá-los do colchonete e volte ao \"W\", apertando as escápulas para baixo.",
+    "cuid": "A lombar fica no colchonete o tempo todo. Se mãos ou cotovelos saírem do chão, suba menos."
+   },
+   {
+    "id": "ombro-espaldar",
+    "nome": "Abertura de ombro no espaldar",
+    "dose": "10",
+    "pos": "De frente para o espaldar, mãos numa barra na altura do quadril, na largura dos ombros. Dê passos para trás até os braços ficarem estendidos e o tronco inclinado.",
+    "mov": "Leve o quadril para trás e deixe o peito descer entre os braços, segure 2 s e volte. Em seguida, gire levemente o tronco para cada lado.",
+    "cuid": "Costelas fechadas, sem afundar a lombar. Amplitude confortável no ombro."
+   },
+   {
+    "id": "punho",
+    "nome": "Círculos e mobilidade de punho",
+    "dose": "10 para cada lado",
+    "pos": "Em pé ou em quatro apoios no colchonete, mãos apoiadas com os dedos para a frente.",
+    "mov": "Faça círculos com os punhos para os dois lados. Em quatro apoios, leve o peso devagar para a frente e para trás sobre as mãos e depois repita com os dedos virados para trás.",
+    "cuid": "Sem dor: pare no primeiro incômodo. Prepara o punho para as roscas, os supinos e a raquete."
+   }
+  ],
+  "Pull A": [
+   {
+    "id": "gato-camelo",
+    "nome": "Gato-camelo",
+    "dose": "6-8 lentos",
+    "pos": "Em quatro apoios: mãos embaixo dos ombros, joelhos embaixo do quadril.",
+    "mov": "Arredonde as costas devagar levando o queixo ao peito, depois afunde suavemente a coluna olhando para a frente. Cada ida e volta leva ~4 s.",
+    "cuid": "Amplitude confortável, sem forçar o fim do movimento. Serve para soltar a coluna, não para alongar a lombar."
+   },
+   {
+    "id": "chin-tuck",
+    "nome": "Queixo para dentro (chin tuck)",
+    "dose": "10 x 3 s",
+    "pos": "Em pé ou sentado, coluna alta, olhando para a frente.",
+    "mov": "Leve o queixo para trás, como se fizesse um \"queixo duplo\", sem baixar a cabeça. Segure 3 s e solte.",
+    "cuid": "O olhar continua na horizontal. Não incline a cabeça para baixo nem prenda a respiração."
+   },
+   {
+    "id": "cervical",
+    "nome": "Rotação e inclinação do pescoço",
+    "dose": "5 por lado, de cada",
+    "pos": "Em pé ou sentado, ombros relaxados e baixos.",
+    "mov": "Gire a cabeça devagar para olhar por cima de um ombro e depois do outro. Em seguida, leve a orelha em direção ao ombro, dos dois lados.",
+    "cuid": "Movimentos lentos, sem forçar nem fazer círculos rápidos com a cabeça. Se formigar ou irradiar para o braço, pare."
+   },
+   {
+    "id": "prece",
+    "nome": "Extensão torácica na prece",
+    "dose": "8 x 3 s",
+    "pos": "No colchonete, em quatro apoios. Sente o quadril em direção aos calcanhares e leve as mãos bem à frente, com os cotovelos estendidos.",
+    "mov": "Deixe o peito afundar em direção ao colchonete, estendendo a parte de cima das costas. Segure 3 s, solte um pouco e repita.",
+    "cuid": "O quadril fica perto dos calcanhares, o que trava a lombar: quem estende é a parte de cima das costas. Se incomodar o ombro, afaste mais as mãos."
+   },
+   {
+    "id": "prancha-invertida",
+    "nome": "Prancha invertida (reverse plank)",
+    "dose": "1 x 20-30 s",
+    "pos": "Sentado no chão, pernas estendidas, mãos no chão um pouco atrás do quadril com os dedos para os pés.",
+    "mov": "Aperte os glúteos e suba o quadril até ombros, quadril e calcanhares ficarem em linha. Peito aberto, ombros longe das orelhas. Segure.",
+    "cuid": "A força sai do glúteo, não da lombar. Se a lombar reclamar, faça com os joelhos dobrados (mesa invertida). Fortalece o que o sentar deixa fraco: glúteos, costas e parte de trás dos ombros. É uma série só, para ativar sem cansar braços e core antes do treino."
+   },
+   {
+    "id": "quadril-9090",
+    "nome": "Quadril 90/90",
+    "dose": "5 trocas por lado",
+    "pos": "Sentado no chão, uma perna dobrada à frente e a outra dobrada para o lado, os dois joelhos a ~90°. Mãos no chão atrás, se precisar.",
+    "mov": "Gire os dois joelhos juntos para o outro lado, trocando a posição das pernas sem tirar os pés do chão. Fique 2 s em cada lado, tronco alto.",
+    "cuid": "Tronco ereto, sem arredondar a lombar. Se incomodar o joelho, abra mais os pés."
+   },
+   {
+    "id": "afundo-rot",
+    "nome": "Afundo com rotação do tronco",
+    "dose": "4 por lado",
+    "pos": "Passo largo à frente, joelho de trás no chão ou perto dele, as duas mãos no chão por dentro do pé da frente.",
+    "mov": "Contraia o glúteo da perna de trás, depois gire o tronco levando o braço do lado do pé da frente em direção ao teto, seguindo a mão com o olhar. Volte e troque de lado.",
+    "cuid": "A rotação vem da parte de cima das costas. O glúteo de trás contraído protege a lombar e alonga o flexor do quadril."
+   },
+   {
+    "id": "tornozelo",
+    "nome": "Tornozelo com joelho no espaldar",
+    "dose": "10 por lado",
+    "pos": "De frente para o espaldar, segurando nele, um pé a um palmo da base e o outro atrás para apoio.",
+    "mov": "Leve o joelho da frente em direção ao espaldar sem tirar o calcanhar do chão e volte. Afaste o pé quando ficar fácil.",
+    "cuid": "Calcanhar no chão e joelho na direção do 2º dedo do pé. Nada de quicar."
+   },
+   {
+    "id": "livro-aberto",
+    "nome": "Livro aberto (rotação torácica)",
+    "dose": "6 por lado",
+    "pos": "Deitado de lado, quadril e joelhos dobrados a 90°, braços estendidos à frente com as palmas juntas. Um travesseiro sob a cabeça.",
+    "mov": "Abra o braço de cima como a capa de um livro, girando o tronco e seguindo a mão com o olhar, até o braço chegar ao outro lado. Segure 2 s e volte.",
+    "cuid": "Os joelhos ficam juntos e no chão: quem gira é a parte de cima das costas, não a lombar."
+   },
+   {
+    "id": "y-t",
+    "nome": "Y-T de bruços",
+    "dose": "8 de cada",
+    "pos": "Deitado de bruços, testa apoiada nas mãos ou no colchonete, braços estendidos acima da cabeça em \"Y\", polegares para cima.",
+    "mov": "Tire os braços do chão apertando as escápulas para trás e para baixo, segure 2 s e desça. Faça as 8 em \"Y\" e depois 8 com os braços abertos em \"T\".",
+    "cuid": "Sem peso. O pescoço fica neutro (queixo para dentro) e a lombar não arqueia: a força é entre as escápulas."
+   },
+   {
+    "id": "punho",
+    "nome": "Círculos e mobilidade de punho",
+    "dose": "10 para cada lado",
+    "pos": "Em pé ou em quatro apoios no colchonete, mãos apoiadas com os dedos para a frente.",
+    "mov": "Faça círculos com os punhos para os dois lados. Em quatro apoios, leve o peso devagar para a frente e para trás sobre as mãos e depois repita com os dedos virados para trás.",
+    "cuid": "Sem dor: pare no primeiro incômodo. Prepara o punho para a barra, as roscas e a raquete."
+   }
+  ],
+  "Legs A": [
+   {
+    "id": "gato-camelo",
+    "nome": "Gato-camelo",
+    "dose": "6-8 lentos",
+    "pos": "Em quatro apoios: mãos embaixo dos ombros, joelhos embaixo do quadril.",
+    "mov": "Arredonde as costas devagar levando o queixo ao peito, depois afunde suavemente a coluna olhando para a frente. Cada ida e volta leva ~4 s.",
+    "cuid": "Amplitude confortável, sem forçar o fim do movimento. Serve para soltar a coluna, não para alongar a lombar."
+   },
+   {
+    "id": "chin-tuck",
+    "nome": "Queixo para dentro (chin tuck)",
+    "dose": "10 x 3 s",
+    "pos": "Em pé ou sentado, coluna alta, olhando para a frente.",
+    "mov": "Leve o queixo para trás, como se fizesse um \"queixo duplo\", sem baixar a cabeça. Segure 3 s e solte.",
+    "cuid": "O olhar continua na horizontal. Não incline a cabeça para baixo nem prenda a respiração."
+   },
+   {
+    "id": "cervical",
+    "nome": "Rotação e inclinação do pescoço",
+    "dose": "5 por lado, de cada",
+    "pos": "Em pé ou sentado, ombros relaxados e baixos.",
+    "mov": "Gire a cabeça devagar para olhar por cima de um ombro e depois do outro. Em seguida, leve a orelha em direção ao ombro, dos dois lados.",
+    "cuid": "Movimentos lentos, sem forçar nem fazer círculos rápidos com a cabeça. Se formigar ou irradiar para o braço, pare."
+   },
+   {
+    "id": "prece",
+    "nome": "Extensão torácica na prece",
+    "dose": "8 x 3 s",
+    "pos": "No colchonete, em quatro apoios. Sente o quadril em direção aos calcanhares e leve as mãos bem à frente, com os cotovelos estendidos.",
+    "mov": "Deixe o peito afundar em direção ao colchonete, estendendo a parte de cima das costas. Segure 3 s, solte um pouco e repita.",
+    "cuid": "O quadril fica perto dos calcanhares, o que trava a lombar: quem estende é a parte de cima das costas. Se incomodar o ombro, afaste mais as mãos."
+   },
+   {
+    "id": "prancha-invertida",
+    "nome": "Prancha invertida (reverse plank)",
+    "dose": "1 x 20-30 s",
+    "pos": "Sentado no chão, pernas estendidas, mãos no chão um pouco atrás do quadril com os dedos para os pés.",
+    "mov": "Aperte os glúteos e suba o quadril até ombros, quadril e calcanhares ficarem em linha. Peito aberto, ombros longe das orelhas. Segure.",
+    "cuid": "A força sai do glúteo, não da lombar. Se a lombar reclamar, faça com os joelhos dobrados (mesa invertida). Fortalece o que o sentar deixa fraco: glúteos, costas e parte de trás dos ombros. É uma série só, para ativar sem cansar braços e core antes do treino."
+   },
+   {
+    "id": "quadril-9090",
+    "nome": "Quadril 90/90",
+    "dose": "5 trocas por lado",
+    "pos": "Sentado no chão, uma perna dobrada à frente e a outra dobrada para o lado, os dois joelhos a ~90°. Mãos no chão atrás, se precisar.",
+    "mov": "Gire os dois joelhos juntos para o outro lado, trocando a posição das pernas sem tirar os pés do chão. Fique 2 s em cada lado, tronco alto.",
+    "cuid": "Tronco ereto, sem arredondar a lombar. Se incomodar o joelho, abra mais os pés."
+   },
+   {
+    "id": "afundo-rot",
+    "nome": "Afundo com rotação do tronco",
+    "dose": "4 por lado",
+    "pos": "Passo largo à frente, joelho de trás no chão ou perto dele, as duas mãos no chão por dentro do pé da frente.",
+    "mov": "Contraia o glúteo da perna de trás, depois gire o tronco levando o braço do lado do pé da frente em direção ao teto, seguindo a mão com o olhar. Volte e troque de lado.",
+    "cuid": "A rotação vem da parte de cima das costas. O glúteo de trás contraído protege a lombar e alonga o flexor do quadril."
+   },
+   {
+    "id": "tornozelo",
+    "nome": "Tornozelo com joelho no espaldar",
+    "dose": "10 por lado",
+    "pos": "De frente para o espaldar, segurando nele, um pé a um palmo da base e o outro atrás para apoio.",
+    "mov": "Leve o joelho da frente em direção ao espaldar sem tirar o calcanhar do chão e volte. Afaste o pé quando ficar fácil.",
+    "cuid": "Calcanhar no chão e joelho na direção do 2º dedo do pé. Nada de quicar."
+   },
+   {
+    "id": "balanco-perna",
+    "nome": "Balanço de perna (frente e lado)",
+    "dose": "10 por lado, de cada",
+    "pos": "Em pé de lado para o espaldar, segurando com uma mão.",
+    "mov": "Balance a perna de fora para a frente e para trás, aumentando a amplitude aos poucos. Depois, de frente para o apoio, balance de um lado para o outro.",
+    "cuid": "O tronco fica parado e alto: o movimento é só no quadril. Não force no fim."
+   },
+   {
+    "id": "cossack",
+    "nome": "Cossack leve",
+    "dose": "5 por lado",
+    "pos": "Em pé, pés bem afastados, pontas um pouco para fora.",
+    "mov": "Desça para um lado dobrando aquele joelho, com a outra perna estendida e a ponta do pé para cima. Passe para o outro lado pelo meio, sem subir totalmente.",
+    "cuid": "Desça só até onde o calcanhar da perna dobrada fica no chão e o tronco reto. Segure no espaldar se precisar."
+   },
+   {
+    "id": "agach-profundo",
+    "nome": "Agachamento profundo segurando",
+    "dose": "3 x 20 s",
+    "pos": "De frente para o espaldar, segurando numa barra na altura do peito. Pés na largura dos ombros, pontas um pouco para fora.",
+    "mov": "Desça o mais fundo que conseguir com o tronco alto, usando o espaldar como contrapeso, e fique 20 s empurrando os joelhos para fora.",
+    "cuid": "Calcanhares no chão. Se a pelve enrolar no fundo, suba um pouco."
+   }
+  ],
+  "Push B": [
+   {
+    "id": "gato-camelo",
+    "nome": "Gato-camelo",
+    "dose": "6-8 lentos",
+    "pos": "Em quatro apoios: mãos embaixo dos ombros, joelhos embaixo do quadril.",
+    "mov": "Arredonde as costas devagar levando o queixo ao peito, depois afunde suavemente a coluna olhando para a frente. Cada ida e volta leva ~4 s.",
+    "cuid": "Amplitude confortável, sem forçar o fim do movimento. Serve para soltar a coluna, não para alongar a lombar."
+   },
+   {
+    "id": "chin-tuck",
+    "nome": "Queixo para dentro (chin tuck)",
+    "dose": "10 x 3 s",
+    "pos": "Em pé ou sentado, coluna alta, olhando para a frente.",
+    "mov": "Leve o queixo para trás, como se fizesse um \"queixo duplo\", sem baixar a cabeça. Segure 3 s e solte.",
+    "cuid": "O olhar continua na horizontal. Não incline a cabeça para baixo nem prenda a respiração."
+   },
+   {
+    "id": "cervical",
+    "nome": "Rotação e inclinação do pescoço",
+    "dose": "5 por lado, de cada",
+    "pos": "Em pé ou sentado, ombros relaxados e baixos.",
+    "mov": "Gire a cabeça devagar para olhar por cima de um ombro e depois do outro. Em seguida, leve a orelha em direção ao ombro, dos dois lados.",
+    "cuid": "Movimentos lentos, sem forçar nem fazer círculos rápidos com a cabeça. Se formigar ou irradiar para o braço, pare."
+   },
+   {
+    "id": "prece",
+    "nome": "Extensão torácica na prece",
+    "dose": "8 x 3 s",
+    "pos": "No colchonete, em quatro apoios. Sente o quadril em direção aos calcanhares e leve as mãos bem à frente, com os cotovelos estendidos.",
+    "mov": "Deixe o peito afundar em direção ao colchonete, estendendo a parte de cima das costas. Segure 3 s, solte um pouco e repita.",
+    "cuid": "O quadril fica perto dos calcanhares, o que trava a lombar: quem estende é a parte de cima das costas. Se incomodar o ombro, afaste mais as mãos."
+   },
+   {
+    "id": "prancha-invertida",
+    "nome": "Prancha invertida (reverse plank)",
+    "dose": "1 x 20-30 s",
+    "pos": "Sentado no chão, pernas estendidas, mãos no chão um pouco atrás do quadril com os dedos para os pés.",
+    "mov": "Aperte os glúteos e suba o quadril até ombros, quadril e calcanhares ficarem em linha. Peito aberto, ombros longe das orelhas. Segure.",
+    "cuid": "A força sai do glúteo, não da lombar. Se a lombar reclamar, faça com os joelhos dobrados (mesa invertida). Fortalece o que o sentar deixa fraco: glúteos, costas e parte de trás dos ombros. É uma série só, para ativar sem cansar braços e core antes do treino."
+   },
+   {
+    "id": "quadril-9090",
+    "nome": "Quadril 90/90",
+    "dose": "5 trocas por lado",
+    "pos": "Sentado no chão, uma perna dobrada à frente e a outra dobrada para o lado, os dois joelhos a ~90°. Mãos no chão atrás, se precisar.",
+    "mov": "Gire os dois joelhos juntos para o outro lado, trocando a posição das pernas sem tirar os pés do chão. Fique 2 s em cada lado, tronco alto.",
+    "cuid": "Tronco ereto, sem arredondar a lombar. Se incomodar o joelho, abra mais os pés."
+   },
+   {
+    "id": "afundo-rot",
+    "nome": "Afundo com rotação do tronco",
+    "dose": "4 por lado",
+    "pos": "Passo largo à frente, joelho de trás no chão ou perto dele, as duas mãos no chão por dentro do pé da frente.",
+    "mov": "Contraia o glúteo da perna de trás, depois gire o tronco levando o braço do lado do pé da frente em direção ao teto, seguindo a mão com o olhar. Volte e troque de lado.",
+    "cuid": "A rotação vem da parte de cima das costas. O glúteo de trás contraído protege a lombar e alonga o flexor do quadril."
+   },
+   {
+    "id": "tornozelo",
+    "nome": "Tornozelo com joelho no espaldar",
+    "dose": "10 por lado",
+    "pos": "De frente para o espaldar, segurando nele, um pé a um palmo da base e o outro atrás para apoio.",
+    "mov": "Leve o joelho da frente em direção ao espaldar sem tirar o calcanhar do chão e volte. Afaste o pé quando ficar fácil.",
+    "cuid": "Calcanhar no chão e joelho na direção do 2º dedo do pé. Nada de quicar."
+   },
+   {
+    "id": "anjo-chao",
+    "nome": "Anjo no chão",
+    "dose": "10",
+    "pos": "Deitado de costas no colchonete, joelhos dobrados, lombar encostada. Braços em \"W\", com o dorso das mãos e os cotovelos no chão.",
+    "mov": "Deslize os braços pelo chão para cima até onde conseguir sem tirá-los do colchonete e volte ao \"W\", apertando as escápulas para baixo.",
+    "cuid": "A lombar fica no colchonete o tempo todo. Se mãos ou cotovelos saírem do chão, suba menos."
+   },
+   {
+    "id": "ombro-espaldar",
+    "nome": "Abertura de ombro no espaldar",
+    "dose": "10",
+    "pos": "De frente para o espaldar, mãos numa barra na altura do quadril, na largura dos ombros. Dê passos para trás até os braços ficarem estendidos e o tronco inclinado.",
+    "mov": "Leve o quadril para trás e deixe o peito descer entre os braços, segure 2 s e volte. Em seguida, gire levemente o tronco para cada lado.",
+    "cuid": "Costelas fechadas, sem afundar a lombar. Amplitude confortável no ombro."
+   },
+   {
+    "id": "punho",
+    "nome": "Círculos e mobilidade de punho",
+    "dose": "10 para cada lado",
+    "pos": "Em pé ou em quatro apoios no colchonete, mãos apoiadas com os dedos para a frente.",
+    "mov": "Faça círculos com os punhos para os dois lados. Em quatro apoios, leve o peso devagar para a frente e para trás sobre as mãos e depois repita com os dedos virados para trás.",
+    "cuid": "Sem dor: pare no primeiro incômodo. Prepara o punho para as roscas, os supinos e a raquete."
+   }
+  ],
+  "Pull B": [
+   {
+    "id": "gato-camelo",
+    "nome": "Gato-camelo",
+    "dose": "6-8 lentos",
+    "pos": "Em quatro apoios: mãos embaixo dos ombros, joelhos embaixo do quadril.",
+    "mov": "Arredonde as costas devagar levando o queixo ao peito, depois afunde suavemente a coluna olhando para a frente. Cada ida e volta leva ~4 s.",
+    "cuid": "Amplitude confortável, sem forçar o fim do movimento. Serve para soltar a coluna, não para alongar a lombar."
+   },
+   {
+    "id": "chin-tuck",
+    "nome": "Queixo para dentro (chin tuck)",
+    "dose": "10 x 3 s",
+    "pos": "Em pé ou sentado, coluna alta, olhando para a frente.",
+    "mov": "Leve o queixo para trás, como se fizesse um \"queixo duplo\", sem baixar a cabeça. Segure 3 s e solte.",
+    "cuid": "O olhar continua na horizontal. Não incline a cabeça para baixo nem prenda a respiração."
+   },
+   {
+    "id": "cervical",
+    "nome": "Rotação e inclinação do pescoço",
+    "dose": "5 por lado, de cada",
+    "pos": "Em pé ou sentado, ombros relaxados e baixos.",
+    "mov": "Gire a cabeça devagar para olhar por cima de um ombro e depois do outro. Em seguida, leve a orelha em direção ao ombro, dos dois lados.",
+    "cuid": "Movimentos lentos, sem forçar nem fazer círculos rápidos com a cabeça. Se formigar ou irradiar para o braço, pare."
+   },
+   {
+    "id": "prece",
+    "nome": "Extensão torácica na prece",
+    "dose": "8 x 3 s",
+    "pos": "No colchonete, em quatro apoios. Sente o quadril em direção aos calcanhares e leve as mãos bem à frente, com os cotovelos estendidos.",
+    "mov": "Deixe o peito afundar em direção ao colchonete, estendendo a parte de cima das costas. Segure 3 s, solte um pouco e repita.",
+    "cuid": "O quadril fica perto dos calcanhares, o que trava a lombar: quem estende é a parte de cima das costas. Se incomodar o ombro, afaste mais as mãos."
+   },
+   {
+    "id": "prancha-invertida",
+    "nome": "Prancha invertida (reverse plank)",
+    "dose": "1 x 20-30 s",
+    "pos": "Sentado no chão, pernas estendidas, mãos no chão um pouco atrás do quadril com os dedos para os pés.",
+    "mov": "Aperte os glúteos e suba o quadril até ombros, quadril e calcanhares ficarem em linha. Peito aberto, ombros longe das orelhas. Segure.",
+    "cuid": "A força sai do glúteo, não da lombar. Se a lombar reclamar, faça com os joelhos dobrados (mesa invertida). Fortalece o que o sentar deixa fraco: glúteos, costas e parte de trás dos ombros. É uma série só, para ativar sem cansar braços e core antes do treino."
+   },
+   {
+    "id": "quadril-9090",
+    "nome": "Quadril 90/90",
+    "dose": "5 trocas por lado",
+    "pos": "Sentado no chão, uma perna dobrada à frente e a outra dobrada para o lado, os dois joelhos a ~90°. Mãos no chão atrás, se precisar.",
+    "mov": "Gire os dois joelhos juntos para o outro lado, trocando a posição das pernas sem tirar os pés do chão. Fique 2 s em cada lado, tronco alto.",
+    "cuid": "Tronco ereto, sem arredondar a lombar. Se incomodar o joelho, abra mais os pés."
+   },
+   {
+    "id": "afundo-rot",
+    "nome": "Afundo com rotação do tronco",
+    "dose": "4 por lado",
+    "pos": "Passo largo à frente, joelho de trás no chão ou perto dele, as duas mãos no chão por dentro do pé da frente.",
+    "mov": "Contraia o glúteo da perna de trás, depois gire o tronco levando o braço do lado do pé da frente em direção ao teto, seguindo a mão com o olhar. Volte e troque de lado.",
+    "cuid": "A rotação vem da parte de cima das costas. O glúteo de trás contraído protege a lombar e alonga o flexor do quadril."
+   },
+   {
+    "id": "tornozelo",
+    "nome": "Tornozelo com joelho no espaldar",
+    "dose": "10 por lado",
+    "pos": "De frente para o espaldar, segurando nele, um pé a um palmo da base e o outro atrás para apoio.",
+    "mov": "Leve o joelho da frente em direção ao espaldar sem tirar o calcanhar do chão e volte. Afaste o pé quando ficar fácil.",
+    "cuid": "Calcanhar no chão e joelho na direção do 2º dedo do pé. Nada de quicar."
+   },
+   {
+    "id": "livro-aberto",
+    "nome": "Livro aberto (rotação torácica)",
+    "dose": "6 por lado",
+    "pos": "Deitado de lado, quadril e joelhos dobrados a 90°, braços estendidos à frente com as palmas juntas. Um travesseiro sob a cabeça.",
+    "mov": "Abra o braço de cima como a capa de um livro, girando o tronco e seguindo a mão com o olhar, até o braço chegar ao outro lado. Segure 2 s e volte.",
+    "cuid": "Os joelhos ficam juntos e no chão: quem gira é a parte de cima das costas, não a lombar."
+   },
+   {
+    "id": "y-t",
+    "nome": "Y-T de bruços",
+    "dose": "8 de cada",
+    "pos": "Deitado de bruços, testa apoiada nas mãos ou no colchonete, braços estendidos acima da cabeça em \"Y\", polegares para cima.",
+    "mov": "Tire os braços do chão apertando as escápulas para trás e para baixo, segure 2 s e desça. Faça as 8 em \"Y\" e depois 8 com os braços abertos em \"T\".",
+    "cuid": "Sem peso. O pescoço fica neutro (queixo para dentro) e a lombar não arqueia: a força é entre as escápulas."
+   },
+   {
+    "id": "punho",
+    "nome": "Círculos e mobilidade de punho",
+    "dose": "10 para cada lado",
+    "pos": "Em pé ou em quatro apoios no colchonete, mãos apoiadas com os dedos para a frente.",
+    "mov": "Faça círculos com os punhos para os dois lados. Em quatro apoios, leve o peso devagar para a frente e para trás sobre as mãos e depois repita com os dedos virados para trás.",
+    "cuid": "Sem dor: pare no primeiro incômodo. Prepara o punho para a barra, as roscas e a raquete."
+   }
+  ],
+  "Legs B": [
+   {
+    "id": "gato-camelo",
+    "nome": "Gato-camelo",
+    "dose": "6-8 lentos",
+    "pos": "Em quatro apoios: mãos embaixo dos ombros, joelhos embaixo do quadril.",
+    "mov": "Arredonde as costas devagar levando o queixo ao peito, depois afunde suavemente a coluna olhando para a frente. Cada ida e volta leva ~4 s.",
+    "cuid": "Amplitude confortável, sem forçar o fim do movimento. Serve para soltar a coluna, não para alongar a lombar."
+   },
+   {
+    "id": "chin-tuck",
+    "nome": "Queixo para dentro (chin tuck)",
+    "dose": "10 x 3 s",
+    "pos": "Em pé ou sentado, coluna alta, olhando para a frente.",
+    "mov": "Leve o queixo para trás, como se fizesse um \"queixo duplo\", sem baixar a cabeça. Segure 3 s e solte.",
+    "cuid": "O olhar continua na horizontal. Não incline a cabeça para baixo nem prenda a respiração."
+   },
+   {
+    "id": "cervical",
+    "nome": "Rotação e inclinação do pescoço",
+    "dose": "5 por lado, de cada",
+    "pos": "Em pé ou sentado, ombros relaxados e baixos.",
+    "mov": "Gire a cabeça devagar para olhar por cima de um ombro e depois do outro. Em seguida, leve a orelha em direção ao ombro, dos dois lados.",
+    "cuid": "Movimentos lentos, sem forçar nem fazer círculos rápidos com a cabeça. Se formigar ou irradiar para o braço, pare."
+   },
+   {
+    "id": "prece",
+    "nome": "Extensão torácica na prece",
+    "dose": "8 x 3 s",
+    "pos": "No colchonete, em quatro apoios. Sente o quadril em direção aos calcanhares e leve as mãos bem à frente, com os cotovelos estendidos.",
+    "mov": "Deixe o peito afundar em direção ao colchonete, estendendo a parte de cima das costas. Segure 3 s, solte um pouco e repita.",
+    "cuid": "O quadril fica perto dos calcanhares, o que trava a lombar: quem estende é a parte de cima das costas. Se incomodar o ombro, afaste mais as mãos."
+   },
+   {
+    "id": "prancha-invertida",
+    "nome": "Prancha invertida (reverse plank)",
+    "dose": "1 x 20-30 s",
+    "pos": "Sentado no chão, pernas estendidas, mãos no chão um pouco atrás do quadril com os dedos para os pés.",
+    "mov": "Aperte os glúteos e suba o quadril até ombros, quadril e calcanhares ficarem em linha. Peito aberto, ombros longe das orelhas. Segure.",
+    "cuid": "A força sai do glúteo, não da lombar. Se a lombar reclamar, faça com os joelhos dobrados (mesa invertida). Fortalece o que o sentar deixa fraco: glúteos, costas e parte de trás dos ombros. É uma série só, para ativar sem cansar braços e core antes do treino."
+   },
+   {
+    "id": "quadril-9090",
+    "nome": "Quadril 90/90",
+    "dose": "5 trocas por lado",
+    "pos": "Sentado no chão, uma perna dobrada à frente e a outra dobrada para o lado, os dois joelhos a ~90°. Mãos no chão atrás, se precisar.",
+    "mov": "Gire os dois joelhos juntos para o outro lado, trocando a posição das pernas sem tirar os pés do chão. Fique 2 s em cada lado, tronco alto.",
+    "cuid": "Tronco ereto, sem arredondar a lombar. Se incomodar o joelho, abra mais os pés."
+   },
+   {
+    "id": "afundo-rot",
+    "nome": "Afundo com rotação do tronco",
+    "dose": "4 por lado",
+    "pos": "Passo largo à frente, joelho de trás no chão ou perto dele, as duas mãos no chão por dentro do pé da frente.",
+    "mov": "Contraia o glúteo da perna de trás, depois gire o tronco levando o braço do lado do pé da frente em direção ao teto, seguindo a mão com o olhar. Volte e troque de lado.",
+    "cuid": "A rotação vem da parte de cima das costas. O glúteo de trás contraído protege a lombar e alonga o flexor do quadril."
+   },
+   {
+    "id": "tornozelo",
+    "nome": "Tornozelo com joelho no espaldar",
+    "dose": "10 por lado",
+    "pos": "De frente para o espaldar, segurando nele, um pé a um palmo da base e o outro atrás para apoio.",
+    "mov": "Leve o joelho da frente em direção ao espaldar sem tirar o calcanhar do chão e volte. Afaste o pé quando ficar fácil.",
+    "cuid": "Calcanhar no chão e joelho na direção do 2º dedo do pé. Nada de quicar."
+   },
+   {
+    "id": "balanco-perna",
+    "nome": "Balanço de perna (frente e lado)",
+    "dose": "10 por lado, de cada",
+    "pos": "Em pé de lado para o espaldar, segurando com uma mão.",
+    "mov": "Balance a perna de fora para a frente e para trás, aumentando a amplitude aos poucos. Depois, de frente para o apoio, balance de um lado para o outro.",
+    "cuid": "O tronco fica parado e alto: o movimento é só no quadril. Não force no fim."
+   },
+   {
+    "id": "cossack",
+    "nome": "Cossack leve",
+    "dose": "5 por lado",
+    "pos": "Em pé, pés bem afastados, pontas um pouco para fora.",
+    "mov": "Desça para um lado dobrando aquele joelho, com a outra perna estendida e a ponta do pé para cima. Passe para o outro lado pelo meio, sem subir totalmente.",
+    "cuid": "Desça só até onde o calcanhar da perna dobrada fica no chão e o tronco reto. Segure no espaldar se precisar."
+   },
+   {
+    "id": "agach-profundo",
+    "nome": "Agachamento profundo segurando",
+    "dose": "3 x 20 s",
+    "pos": "De frente para o espaldar, segurando numa barra na altura do peito. Pés na largura dos ombros, pontas um pouco para fora.",
+    "mov": "Desça o mais fundo que conseguir com o tronco alto, usando o espaldar como contrapeso, e fique 20 s empurrando os joelhos para fora.",
+    "cuid": "Calcanhares no chão. Se a pelve enrolar no fundo, suba um pouco."
+   }
+  ]
+ },
+ "post": {
+  "Push A": [
+   {
+    "id": "flexor-quadril",
+    "nome": "Flexor do quadril meio ajoelhado",
+    "dose": "30-45 s por lado",
+    "pos": "Um joelho no colchonete, o outro pé à frente, tronco alto.",
+    "mov": "Contraia o glúteo do lado do joelho no chão e leve o quadril levemente para a frente até sentir a frente da coxa e do quadril. Segure.",
+    "cuid": "Não arqueie a lombar: com o glúteo contraído e as costelas fechadas, um movimento pequeno já alonga."
+   },
+   {
+    "id": "posterior-maos",
+    "nome": "Posterior de coxa deitado",
+    "dose": "30-45 s por lado",
+    "pos": "Deitado de costas no colchonete, a outra perna estendida no chão.",
+    "mov": "Suba uma perna e segure atrás da coxa com as duas mãos. Estenda o joelho até sentir atrás da coxa e segure, relaxando a perna.",
+    "cuid": "A lombar e o quadril ficam no chão. Alongar deitado poupa a coluna, ao contrário de tocar os pés em pé."
+   },
+   {
+    "id": "panturrilha-espaldar",
+    "nome": "Panturrilha no espaldar",
+    "dose": "30-45 s por lado",
+    "pos": "Ponta de um pé apoiada na barra mais baixa do espaldar (ou na base), calcanhar no chão, mãos no espaldar.",
+    "mov": "Com o joelho estendido, leve o corpo em direção ao espaldar até sentir a panturrilha. Depois dobre um pouco o mesmo joelho para alongar o sóleo, mais embaixo.",
+    "cuid": "Calcanhar no chão. Aproxime o quadril aos poucos, sem forçar."
+   },
+   {
+    "id": "peitoral-espaldar",
+    "nome": "Peitoral no espaldar",
+    "dose": "30-45 s por lado",
+    "pos": "De lado para o espaldar, a mão segurando uma barra na altura do ombro, braço estendido para trás.",
+    "mov": "Gire o tronco devagar para o lado oposto até sentir o peito e a frente do ombro. Segure.",
+    "cuid": "Ombro longe da orelha. Sem dor na frente do ombro: se doer, segure numa barra mais baixa."
+   }
+  ],
+  "Pull A": [
+   {
+    "id": "flexor-quadril",
+    "nome": "Flexor do quadril meio ajoelhado",
+    "dose": "30-45 s por lado",
+    "pos": "Um joelho no colchonete, o outro pé à frente, tronco alto.",
+    "mov": "Contraia o glúteo do lado do joelho no chão e leve o quadril levemente para a frente até sentir a frente da coxa e do quadril. Segure.",
+    "cuid": "Não arqueie a lombar: com o glúteo contraído e as costelas fechadas, um movimento pequeno já alonga."
+   },
+   {
+    "id": "posterior-maos",
+    "nome": "Posterior de coxa deitado",
+    "dose": "30-45 s por lado",
+    "pos": "Deitado de costas no colchonete, a outra perna estendida no chão.",
+    "mov": "Suba uma perna e segure atrás da coxa com as duas mãos. Estenda o joelho até sentir atrás da coxa e segure, relaxando a perna.",
+    "cuid": "A lombar e o quadril ficam no chão. Alongar deitado poupa a coluna, ao contrário de tocar os pés em pé."
+   },
+   {
+    "id": "panturrilha-espaldar",
+    "nome": "Panturrilha no espaldar",
+    "dose": "30-45 s por lado",
+    "pos": "Ponta de um pé apoiada na barra mais baixa do espaldar (ou na base), calcanhar no chão, mãos no espaldar.",
+    "mov": "Com o joelho estendido, leve o corpo em direção ao espaldar até sentir a panturrilha. Depois dobre um pouco o mesmo joelho para alongar o sóleo, mais embaixo.",
+    "cuid": "Calcanhar no chão. Aproxime o quadril aos poucos, sem forçar."
+   },
+   {
+    "id": "dorsal-espaldar",
+    "nome": "Dorsal no espaldar",
+    "dose": "30-45 s",
+    "pos": "De frente para o espaldar, segure uma barra na altura do quadril com uma mão sobre a outra.",
+    "mov": "Leve o quadril para trás e para um lado, deixando o braço estendido, até sentir a lateral das costas. Segure e troque de lado na metade do tempo.",
+    "cuid": "Costelas fechadas, sem afundar a lombar."
+   }
+  ],
+  "Legs A": [
+   {
+    "id": "flexor-quadril",
+    "nome": "Flexor do quadril meio ajoelhado",
+    "dose": "30-45 s por lado",
+    "pos": "Um joelho no colchonete, o outro pé à frente, tronco alto.",
+    "mov": "Contraia o glúteo do lado do joelho no chão e leve o quadril levemente para a frente até sentir a frente da coxa e do quadril. Segure.",
+    "cuid": "Não arqueie a lombar: com o glúteo contraído e as costelas fechadas, um movimento pequeno já alonga."
+   },
+   {
+    "id": "posterior-maos",
+    "nome": "Posterior de coxa deitado",
+    "dose": "30-45 s por lado",
+    "pos": "Deitado de costas no colchonete, a outra perna estendida no chão.",
+    "mov": "Suba uma perna e segure atrás da coxa com as duas mãos. Estenda o joelho até sentir atrás da coxa e segure, relaxando a perna.",
+    "cuid": "A lombar e o quadril ficam no chão. Alongar deitado poupa a coluna, ao contrário de tocar os pés em pé."
+   },
+   {
+    "id": "panturrilha-espaldar",
+    "nome": "Panturrilha no espaldar",
+    "dose": "30-45 s por lado",
+    "pos": "Ponta de um pé apoiada na barra mais baixa do espaldar (ou na base), calcanhar no chão, mãos no espaldar.",
+    "mov": "Com o joelho estendido, leve o corpo em direção ao espaldar até sentir a panturrilha. Depois dobre um pouco o mesmo joelho para alongar o sóleo, mais embaixo.",
+    "cuid": "Calcanhar no chão. Aproxime o quadril aos poucos, sem forçar."
+   },
+   {
+    "id": "gluteo-4",
+    "nome": "Glúteo deitado (figura 4)",
+    "dose": "30-45 s por lado",
+    "pos": "Deitado de costas, joelhos dobrados, cruze o tornozelo sobre o joelho oposto.",
+    "mov": "Puxe a coxa de baixo em direção ao peito até sentir o glúteo da perna cruzada. Segure.",
+    "cuid": "Cabeça e lombar no chão. Não force o joelho cruzado."
+   }
+  ],
+  "Push B": [
+   {
+    "id": "flexor-quadril",
+    "nome": "Flexor do quadril meio ajoelhado",
+    "dose": "30-45 s por lado",
+    "pos": "Um joelho no colchonete, o outro pé à frente, tronco alto.",
+    "mov": "Contraia o glúteo do lado do joelho no chão e leve o quadril levemente para a frente até sentir a frente da coxa e do quadril. Segure.",
+    "cuid": "Não arqueie a lombar: com o glúteo contraído e as costelas fechadas, um movimento pequeno já alonga."
+   },
+   {
+    "id": "posterior-maos",
+    "nome": "Posterior de coxa deitado",
+    "dose": "30-45 s por lado",
+    "pos": "Deitado de costas no colchonete, a outra perna estendida no chão.",
+    "mov": "Suba uma perna e segure atrás da coxa com as duas mãos. Estenda o joelho até sentir atrás da coxa e segure, relaxando a perna.",
+    "cuid": "A lombar e o quadril ficam no chão. Alongar deitado poupa a coluna, ao contrário de tocar os pés em pé."
+   },
+   {
+    "id": "panturrilha-espaldar",
+    "nome": "Panturrilha no espaldar",
+    "dose": "30-45 s por lado",
+    "pos": "Ponta de um pé apoiada na barra mais baixa do espaldar (ou na base), calcanhar no chão, mãos no espaldar.",
+    "mov": "Com o joelho estendido, leve o corpo em direção ao espaldar até sentir a panturrilha. Depois dobre um pouco o mesmo joelho para alongar o sóleo, mais embaixo.",
+    "cuid": "Calcanhar no chão. Aproxime o quadril aos poucos, sem forçar."
+   },
+   {
+    "id": "peitoral-espaldar",
+    "nome": "Peitoral no espaldar",
+    "dose": "30-45 s por lado",
+    "pos": "De lado para o espaldar, a mão segurando uma barra na altura do ombro, braço estendido para trás.",
+    "mov": "Gire o tronco devagar para o lado oposto até sentir o peito e a frente do ombro. Segure.",
+    "cuid": "Ombro longe da orelha. Sem dor na frente do ombro: se doer, segure numa barra mais baixa."
+   }
+  ],
+  "Pull B": [
+   {
+    "id": "flexor-quadril",
+    "nome": "Flexor do quadril meio ajoelhado",
+    "dose": "30-45 s por lado",
+    "pos": "Um joelho no colchonete, o outro pé à frente, tronco alto.",
+    "mov": "Contraia o glúteo do lado do joelho no chão e leve o quadril levemente para a frente até sentir a frente da coxa e do quadril. Segure.",
+    "cuid": "Não arqueie a lombar: com o glúteo contraído e as costelas fechadas, um movimento pequeno já alonga."
+   },
+   {
+    "id": "posterior-maos",
+    "nome": "Posterior de coxa deitado",
+    "dose": "30-45 s por lado",
+    "pos": "Deitado de costas no colchonete, a outra perna estendida no chão.",
+    "mov": "Suba uma perna e segure atrás da coxa com as duas mãos. Estenda o joelho até sentir atrás da coxa e segure, relaxando a perna.",
+    "cuid": "A lombar e o quadril ficam no chão. Alongar deitado poupa a coluna, ao contrário de tocar os pés em pé."
+   },
+   {
+    "id": "panturrilha-espaldar",
+    "nome": "Panturrilha no espaldar",
+    "dose": "30-45 s por lado",
+    "pos": "Ponta de um pé apoiada na barra mais baixa do espaldar (ou na base), calcanhar no chão, mãos no espaldar.",
+    "mov": "Com o joelho estendido, leve o corpo em direção ao espaldar até sentir a panturrilha. Depois dobre um pouco o mesmo joelho para alongar o sóleo, mais embaixo.",
+    "cuid": "Calcanhar no chão. Aproxime o quadril aos poucos, sem forçar."
+   },
+   {
+    "id": "dorsal-espaldar",
+    "nome": "Dorsal no espaldar",
+    "dose": "30-45 s",
+    "pos": "De frente para o espaldar, segure uma barra na altura do quadril com uma mão sobre a outra.",
+    "mov": "Leve o quadril para trás e para um lado, deixando o braço estendido, até sentir a lateral das costas. Segure e troque de lado na metade do tempo.",
+    "cuid": "Costelas fechadas, sem afundar a lombar."
+   }
+  ],
+  "Legs B": [
+   {
+    "id": "flexor-quadril",
+    "nome": "Flexor do quadril meio ajoelhado",
+    "dose": "30-45 s por lado",
+    "pos": "Um joelho no colchonete, o outro pé à frente, tronco alto.",
+    "mov": "Contraia o glúteo do lado do joelho no chão e leve o quadril levemente para a frente até sentir a frente da coxa e do quadril. Segure.",
+    "cuid": "Não arqueie a lombar: com o glúteo contraído e as costelas fechadas, um movimento pequeno já alonga."
+   },
+   {
+    "id": "posterior-maos",
+    "nome": "Posterior de coxa deitado",
+    "dose": "30-45 s por lado",
+    "pos": "Deitado de costas no colchonete, a outra perna estendida no chão.",
+    "mov": "Suba uma perna e segure atrás da coxa com as duas mãos. Estenda o joelho até sentir atrás da coxa e segure, relaxando a perna.",
+    "cuid": "A lombar e o quadril ficam no chão. Alongar deitado poupa a coluna, ao contrário de tocar os pés em pé."
+   },
+   {
+    "id": "panturrilha-espaldar",
+    "nome": "Panturrilha no espaldar",
+    "dose": "30-45 s por lado",
+    "pos": "Ponta de um pé apoiada na barra mais baixa do espaldar (ou na base), calcanhar no chão, mãos no espaldar.",
+    "mov": "Com o joelho estendido, leve o corpo em direção ao espaldar até sentir a panturrilha. Depois dobre um pouco o mesmo joelho para alongar o sóleo, mais embaixo.",
+    "cuid": "Calcanhar no chão. Aproxime o quadril aos poucos, sem forçar."
+   },
+   {
+    "id": "gluteo-4",
+    "nome": "Glúteo deitado (figura 4)",
+    "dose": "30-45 s por lado",
+    "pos": "Deitado de costas, joelhos dobrados, cruze o tornozelo sobre o joelho oposto.",
+    "mov": "Puxe a coxa de baixo em direção ao peito até sentir o glúteo da perna cruzada. Segure.",
+    "cuid": "Cabeça e lombar no chão. Não force o joelho cruzado."
+   }
+  ]
+ }
+}

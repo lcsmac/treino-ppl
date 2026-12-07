@@ -15,6 +15,15 @@ const wo = () => L.getWorkout(P, view.week, view.type);
 const lineOf = () => L.getLine(wo(), view.lineId);
 const stOf = line => L.lineState(states, P.id, line);
 const exName = (line, o) => P.exercises[line.options[o].ex];
+// Mobilidade antes do treino e alongamento opcional depois: lista para marcar, sem carga nem reps.
+const MOB = '__mob', STR = '__str';
+const special = id => id === MOB || id === STR;
+const mobItems = kind => ((P.mobility || {})[kind === MOB ? 'pre' : 'post'] || {})[view.type] || [];
+const mobKey = kind => `${view.week}|${view.type}|${kind === MOB ? 'pre' : 'post'}`;
+const mobDone = kind => (meta.mob || {})[mobKey(kind)] || [];
+const startMob = () => mobItems(MOB).length > 0 && L.progress(wo(), logs, states, P.id).done === 0 && mobDone(MOB).length < mobItems(MOB).length;
+const fullSeq = () => [...(mobItems(MOB).length ? [{ lineId: MOB, set: 1 }] : []), ...L.sequence(wo(), states, P.id), ...(mobItems(STR).length ? [{ lineId: STR, set: 1 }] : [])];
+let openMob = null;
 const doneCount = () => Object.values(logs).filter(r => r.status === 'done' && !r.deleted).length;
 
 async function init() {
@@ -25,6 +34,7 @@ async function init() {
   view = { week: t.week, type: t.type, lineId: null, set: 1 };
   const w = wo(); const step = t.step || { lineId: w.lines[0].id, set: 1 };
   view.lineId = step.lineId; view.set = step.set;
+  if (startMob()) { view.lineId = MOB; view.set = 1; }
   render();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });
   wake();
@@ -88,20 +98,22 @@ function go(week, type, lineId, set) {
   if (!lineId) {
     const step = L.nextPending(w, logs, states, P.id, null) || L.sequence(w, states, P.id)[0];
     lineId = step.lineId; set = step.set;
+    if (startMob()) { lineId = MOB; set = 1; }
   }
   view.lineId = lineId; view.set = set; render(); scrollTo(0, 0);
 }
 function goLine(lineId) {
+  if (special(lineId)) { view.lineId = lineId; view.set = 1; openMob = null; render(); return; }
   const line = L.getLine(wo(), lineId), n = L.totalSets(line, stOf(line));
   let s = 1; for (let i = 1; i <= line.sets; i++) if (!L.positionDone(logs, P.id, line, i)) { s = i; break; }
   view.lineId = lineId; view.set = s; render();
 }
 function move(d) {
-  const seq = L.sequence(wo(), states, P.id);
+  const seq = fullSeq();
   let i = seq.findIndex(s => s.lineId === view.lineId && s.set === view.set);
   if (i < 0) i = 0;
   const t = seq[Math.min(seq.length - 1, Math.max(0, i + d))];
-  view.lineId = t.lineId; view.set = t.set; render(); scrollTo(0, 0);
+  view.lineId = t.lineId; view.set = t.set; openMob = null; render(); scrollTo(0, 0);
 }
 
 function currentRecord(line, opt, set) { return logs[L.logId(P.id, line.id, opt, set)]; }
@@ -145,7 +157,7 @@ function register() {
   setMeta('position', { week: view.week, type: view.type, lineId: line.id, set });
   const next = L.nextPending(wo(), logs, states, P.id, { lineId: line.id, set });
   if (next) { view.lineId = next.lineId; view.set = next.set; focusValue = true; }
-  else toast('Treino concluído!');
+  else { toast('Treino concluído!'); if (mobItems(STR).length) { view.lineId = STR; view.set = 1; openMob = null; } }
   render(); scrollTo(0, 0);
 }
 function unmark() {
@@ -171,9 +183,10 @@ function techMark(line, st, set) {
 }
 
 function render() {
-  const w = wo(), line = lineOf(), st = stOf(line), n = L.totalSets(line, st);
+  const sp = special(view.lineId);
+  const w = wo(), line = sp ? null : lineOf(), st = sp ? null : stOf(line), n = sp ? 1 : L.totalSets(line, st);
   if (view.set > n) view.set = n;
-  if (lastLine !== line.id) { openWarm = false; openNotes = false; openHow = false; lastLine = line.id; }
+  if (lastLine !== view.lineId) { openWarm = false; openNotes = false; openHow = false; lastLine = view.lineId; }
   const pr = L.progress(w, logs, states, P.id);
   const opts = (arr, sel) => arr.map(([v, t]) => `<option value="${esc(v)}"${String(v) === String(sel) ? ' selected' : ''}>${esc(t)}</option>`).join('');
   const typeLabel = Object.fromEntries(L.WORKOUT_ORDER.map(t => [t, `${t} (${L.WORKOUT_DAYS[t]})`]));
@@ -181,15 +194,19 @@ function render() {
     const lp = L.lineProgress(l, logs, states, P.id), o = L.lineState(states, P.id, l).opt;
     return [l.id, `${i + 1}. ${exName(l, o)} · ${lp.done}/${lp.total}${lp.done === lp.total ? ' ✓' : ''}${l.ss ? ' ⇄' : ''}`];
   });
+  const mobLabel = (k, t) => { const n_ = mobItems(k).length, d = mobDone(k).length; return [k, `${t} · ${d}/${n_}${d === n_ ? ' ✓' : ''}`]; };
+  if (mobItems(MOB).length) lineItems.unshift(mobLabel(MOB, 'Mobilidade'));
+  if (mobItems(STR).length) lineItems.push(mobLabel(STR, 'Alongamento (opcional)'));
   $('top').innerHTML =
     `<div class="head"><h1>Meu treino · PPL</h1><span class="prog${pr.done === pr.total ? ' full' : ''}" aria-label="Séries concluídas">${pr.done}/${pr.total} séries</span><button class="menu" data-act="menu" aria-label="Menu">☰</button></div>` +
     `<div class="row2"><select id="selWeek" aria-label="Semana">${opts(P.weeks.map(x => [x.n, 'Sem. ' + x.n]), view.week)}</select>` +
     `<select id="selType" aria-label="Treino">${opts(L.WORKOUT_ORDER.map(t => [t, typeLabel[t] || t]), view.type)}</select>` +
     `<select id="selGym" aria-label="Academia">${opts([...gyms().map(g => [g.id, g.name]), ['__manage', 'Gerenciar academias…']], curGym())}</select></div>` +
     `<div class="bar"><i style="width:${pr.total ? Math.round(pr.done / pr.total * 100) : 0}%"></i></div>` +
-    `<select class="exsel" id="selLine" aria-label="Exercícios do dia">${opts(lineItems, line.id)}</select>`;
+    `<select class="exsel" id="selLine" aria-label="Exercícios do dia">${opts(lineItems, view.lineId)}</select>`;
 
   renderBanners();
+  if (sp) { $('card').innerHTML = mobHtml(view.lineId); $('bar').innerHTML = ''; return; }
 
   const opt = st.opt, ex = line.options[opt], cur = currentRecord(line, opt, view.set);
   const isDone = cur && cur.status === 'done' && !cur.deleted;
@@ -237,7 +254,7 @@ function render() {
   const otherTag = other ? `<div class="tag">Esta série já foi registrada em outra opção desta linha.</div>` : '';
   const unit = line.unit === 's' ? 'Segundos' : 'Repetições';
 
-  const seq = L.sequence(w, states, P.id);
+  const seq = fullSeq();
   const idx = seq.findIndex(s => s.lineId === line.id && s.set === view.set);
   const nxt = !isDone ? L.nextPending(w, logs, states, P.id, { lineId: line.id, set: view.set }) : null;
   const nxtLine = nxt && L.getLine(w, nxt.lineId);
@@ -265,6 +282,26 @@ function render() {
   $('bar').innerHTML = '';
 
   if (focusValue) { focusValue = false; try { $('val').focus(); } catch { } }
+}
+
+function mobHtml(kind) {
+  const items = mobItems(kind), done = new Set(mobDone(kind)), pre = kind === MOB;
+  const rows = items.map(i => {
+    const d = done.has(i.id), open = openMob === i.id;
+    return `<div class="mob${d ? ' done' : ''}"><button class="tick" data-act="mobTick" data-id="${esc(i.id)}" aria-pressed="${d}" aria-label="${d ? 'Desmarcar' : 'Marcar'} ${esc(i.nome)}">${d ? '✓' : ''}</button>` +
+      `<button class="mname${open ? ' open' : ''}" data-act="mobHow" data-id="${esc(i.id)}" aria-expanded="${open}"><span>${esc(i.nome)}</span><small>${esc(i.dose)}</small></button></div>` +
+      (open ? `<div class="panel mobhow"><h3>Posição</h3><p>${esc(i.pos)}</p><h3>Movimento</h3><p>${esc(i.mov)}</p><h3>Cuidados</h3><p>${esc(i.cuid)}</p></div>` : '');
+  }).join('');
+  const seq = fullSeq(), idx = seq.findIndex(s => s.lineId === kind);
+  return `<section class="card"><h2 class="mobt">${pre ? 'Mobilidade' : 'Alongamento (opcional)'}</h2>` +
+    `<p class="mobsub">${pre ? 'Antes do 1º exercício · ~8 min · não conta no tempo do treino.' : 'Depois do treino · ~5 min.'} Toque no nome para ver como fazer.</p>${rows}` +
+    `<button class="reg" data-act="${pre ? 'mobStart' : 'mobEnd'}">${pre ? 'Começar o treino' : 'Concluir'}<small>${done.size}/${items.length} feitos</small></button></section>` +
+    `<div class="nav"><button data-act="prev" ${idx <= 0 ? 'disabled' : ''}>← Anterior</button><button data-act="next" ${idx >= seq.length - 1 ? 'disabled' : ''}>Próxima →</button></div>`;
+}
+function mobTick(id) {
+  const k = mobKey(view.lineId), cur = new Set(mobDone(view.lineId));
+  cur.has(id) ? cur.delete(id) : cur.add(id);
+  setMeta('mob', { ...(meta.mob || {}), [k]: [...cur] }); render();
 }
 
 function renderBanners() {
@@ -413,6 +450,10 @@ document.addEventListener('click', e => {
     case 'next': move(1); break;
     case 'set': view.set = Number(el.dataset.set); render(); break;
     case 'unmark': unmark(); break;
+    case 'mobTick': mobTick(el.dataset.id); break;
+    case 'mobHow': openMob = openMob === el.dataset.id ? null : el.dataset.id; render(); break;
+    case 'mobStart': { openMob = null; const w = wo(), s = L.nextPending(w, logs, states, P.id, null) || L.sequence(w, states, P.id)[0]; view.lineId = s.lineId; view.set = s.set; render(); scrollTo(0, 0); break; }
+    case 'mobEnd': toast(mobDone(STR).length ? 'Alongamento concluído. Bom descanso!' : 'Treino concluído!'); break;
     case 'undo': { const u = undo; $('toast').classList.remove('show'); undo = null; u && u(); break; }
     case 'menu': menuSheet(); break;
     case 'toggle': if (el.dataset.k === 'warm') openWarm = !openWarm; else if (el.dataset.k === 'how') openHow = !openHow; else openNotes = !openNotes; render(); break;
