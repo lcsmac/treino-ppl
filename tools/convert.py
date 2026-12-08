@@ -319,7 +319,7 @@ if NEWPLAN:
     print('  exercícios com descrição:', len(desc))
     for w in weeks:
         for wo in w['workouts']:
-            check(minutes(wo) <= {'Legs B': 76, 'Pull A': 72}.get(wo['type'], 70), f"semana {w['n']} {wo['type']}: estimativa de {minutes(wo)} min, acima de 70")
+            check(minutes(wo) <= {'Legs B': 76, 'Pull A': 72, 'Legs A': 72, 'Push B': 73}.get(wo['type'], 70), f"semana {w['n']} {wo['type']}: estimativa de {minutes(wo)} min, acima de 70")
             check(wo['lines'][0]['warm'] != '0', f"semana {w['n']} {wo['type']}: 1º exercício sem aquecimento")
     rep['plano_10_semanas'] = True
     # mobilidade antes do treino e alongamento opcional depois (07/12/2026): lista para marcar, sem carga nem reps

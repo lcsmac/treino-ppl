@@ -57,6 +57,8 @@ PLAN = {
   (L('', None, 3, '12-15', 'Glúteos', 'Glúteo médio: estabiliza quadril e joelho nos deslocamentos laterais do beach tennis.', k='legs-a-5', new=True), None),
   (PANT(4, '2ª exposição da panturrilha, com 4 séries, no leg press para poupar a lombar. ' + CALF), None),
   (L('dead-bug', ['Weighted Dead Bug', 'Dead Bug', 'Band-Resisted Dead Bug'], 3, '8-12/lado', 'Abdômen', 'Core anti-extensão (entrou no lugar da elevação de pernas, que puxa a lombar pelo flexor do quadril). Faz o papel do curl-up do McGill: o abdômen segura a lombar colada no chão enquanto braço e perna se movem. Progrida com anilha nas mãos ou elástico nos pés. Enquanto a lombar doer, pare 2-3 reps antes da falha.', rpe=('~7-8', '~8'), warm='0'), None),
+  # 08/12/2026: reto abdominal com flexão e carga (a lombar não dói nos abdominais), para ele crescer como os outros músculos
+  (L('crunch-polia', ['Cable Crunch', 'Machine Crunch', 'Weighted Decline Crunch'], 4, '10-15', 'Abdômen', 'Reto abdominal com carga (o "tanquinho"): é a flexão do tronco que faz ele crescer, o que o dead bug não faz. Ajoelhado, quadril parado, enrole a coluna levando as costelas em direção à pelve e volte até alongar o abdômen. Última série até a falha. Se a lombar reclamar, encurte a amplitude.', rpe=('~8-9', '10'), tech=F, warm='0'), None),
  ],
  'Push B': [
   (L('', None, 4, '8-10', 'Peitoral', 'COMPOSTO FIXO. Banco a 15-30°: peito superior, num ângulo diferente do supino de segunda. ~1 rep de reserva com halteres.', k='push-b-1', kind=C, warm='2-3', alts=['Low Incline Barbell Bench Press', 'Incline DB Press']), None),
@@ -66,6 +68,7 @@ PLAN = {
   (L('testa', ['EZ-Bar Skull Crusher', 'DB Skull Crusher', 'Katana Triceps Extension'], 3, '10-12', 'Tríceps', 'Tríceps testa: tradicional e equivalente ao Katana. Desça a barra para trás da cabeça, o que alonga a cabeça longa.'), None),
   (L('', None, 3, '12-15', 'Tríceps', 'Fecha o tríceps com pouco estresse no cotovelo. Cabeças lateral e medial.', k='push-b-6', warm='0', alts=['Triceps Pressdown (Rope)', 'DB Triceps Kickback']),
    L('', None, 3, '12-15', 'Tríceps', 'Bloco 2: unilateral, para igualar os dois braços. Braço mais fraco primeiro.', k='push-b-6', warm='0')),
+  (L('crunch-maq', ['Machine Crunch', 'Cable Crunch', 'Weighted Decline Crunch'], 3, '10-15', 'Abdômen', '2ª sessão do reto abdominal na semana. Na máquina, a carga sobe fácil e a trajetória é fixa. Enrole o tronco levando as costelas à pelve, segure 1 s e volte devagar até alongar. Última série até a falha.', rpe=('~8-9', '10'), tech=F, warm='0'), None),
   (ROT90, None),
   (L('', None, 2, '12-20', 'Antebraço', 'Prevenção para o beach tennis: extensores do punho, onde aparece o "cotovelo de tenista". Sem falha.', k='push-b-7', new=True, warm='0', alts=['DB Reverse Wrist Curl', 'EZ-Bar Reverse Wrist Curl']),
    L('', None, 2, '12-20', 'Antebraço', 'Bloco 2: mesma rosca punho inversa, sentado com o antebraço apoiado. Sem falha.', k='push-b-7', warm='0')),
@@ -98,7 +101,7 @@ GENERAL_NOTES = """NOTAS DO PROGRAMA (plano de 10 semanas de 05/12/2026)
 
 • Divisão: Seg Push A · Ter Pull A · Qua Legs A · Qui Push B · Sex Pull B · Sáb Legs B · Dom DESCANSO.
 • Objetivo: hipertrofia com foco em braço e panturrilha, core forte e prevenção de lesões para a volta ao beach tennis. Treinos de até 70 min; o sábado (Legs B) vai a ~75 min, porque nesse dia não há aeróbico.
-• Séries diretas por semana: bíceps 11 (3 dias), tríceps 9, panturrilha 14 (4 dias), peito 16, costas 14, quadríceps 13, posteriores 8, glúteo (hip thrust) 3, deltoide lateral 9, deltoide posterior 5, core 12 (4 dias), glúteo médio 5, manguito rotador 4, punho 6.
+• Séries diretas por semana: bíceps 11 (3 dias), tríceps 9, panturrilha 14 (4 dias), peito 16, costas 14, quadríceps 13, posteriores 8, glúteo (hip thrust) 3, deltoide lateral 9, deltoide posterior 5, core 19 (5 dias, 7 delas de abdominal com carga), glúteo médio 5, manguito rotador 4, punho 6.
 • Blocos: semanas 1-5 (bloco 1) e 6-10 (bloco 2). Os COMPOSTOS FIXOS são os mesmos nas 10 semanas, para medir o progresso. Na semana 6 trocam alguns isolados, já com as séries completas.
 • Semana 1: não há semana de introdução. Só os exercícios novos para você (rotação externa, face pull, rosca punho, Pallof, abdutora, panturrilha sentada) começam com 2 séries leves, a 2-3 reps da falha.
 • Intensidade: toda série de trabalho termina a 0-2 reps da falha. Última série até a falha só em roscas, elevações laterais e panturrilhas. Compostos param com 1-2 reps de reserva. Manguito e punho: carga leve, sem falha.
@@ -125,5 +128,6 @@ CHANGES = [
   'Academias (08/12/2026), pedido seu: o 1º do Push A passa a ser o supino inclinado com barra no banco de 45°. Saíram o supino inclinado no Smith, o supino inclinado na máquina e tudo que pedia levar banco até a polia: crucifixo no cabo sentado (bloco 2 do Push A → crucifixo com halteres), rosca Bayesian sentada, rosca punho e punho inversa no cabo (bloco 2 da terça e da sexta → com barra). As alternativas foram trocadas por halteres e barra.',
   'Peito (08/12/2026), pedido seu: de 12 para 16 séries por semana (4 séries em cada exercício de peito), dentro do teto de 70 min.',
   'Semana 6 e polias (08/12/2026), pedido seu: os isolados que entram no bloco 2 já começam com as séries completas. Todo exercício tem pelo menos uma opção sem polia (Pallof → prancha com toque no ombro; rotação externa a 90° → com halter; tríceps na polia → coice com halter). No Push A, o tríceps acima da cabeça no cabo continua o principal (é o que mais cresce o tríceps) e ganhou como alternativas a extensão acima da cabeça com halter e o tríceps testa.',
+  'Abdominal (08/12/2026), pedido seu: abdominal na polia (4 séries, quarta) e na máquina (3 séries, quinta), com carga e última série até a falha, para o reto abdominal crescer. Os exercícios de estabilidade (Pallof, dead bug, suitcase carry, prancha lateral) continuam. Core: 19 séries em 5 dias. Quarta e quinta ficam com ~72 min.',
   'Registros antigos continuam guardados no aparelho, no backup e no CSV. Os de exercícios que saíram ou mudaram de dia não aparecem mais na tela do treino.',
 ]
