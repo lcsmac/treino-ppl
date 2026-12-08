@@ -51,6 +51,14 @@ test('I8 academias: supino inclinado com barra a 45° no Push A, sem Smith, máq
     const l = wo(w, 'Push A').lines[0]; assert.deepEqual([name(l), l.rest, l.sets], ['Incline Barbell Bench Press', '2-3 min', 4]);
   }
 });
+test('I9 polias ocupadas: todo exercício tem ao menos uma opção sem polia; tríceps acima da cabeça no Push A', () => {
+  const cabo = n => /Cable|Pressdown|Face Pull|Pallof|Katana|Lat Pulldown|Anti-Rotation/.test(n);
+  for (const w of P.weeks) for (const x of w.workouts) for (const l of x.lines)
+    assert.ok([0, 1, 2].some(o => !cabo(name(l, o))), `${name(l)} na semana ${w.n} ${x.type}: só opções com polia`);
+  for (const w of [1, 6]) { const l = wo(w, 'Push A').lines.find(x => x.muscle === 'Tríceps');
+    assert.ok(name(l).startsWith('Overhead Cable Triceps Extension')); assert.ok(l.id.endsWith('push-a-5'));
+    assert.deepEqual([name(l, 1), name(l, 2)], ['Seated DB Overhead Triceps Extension', 'EZ-Bar Skull Crusher']); }
+});
 test('I4 panturrilha: 14 séries em 4 dias, sentada na sexta', () => {
   const l = byName(2, 'Pull B', 'Seated Calf Raise'); assert.deepEqual([l.sets, l.tech, l.rpeL], [3, 'Falha', '10']);
   const tot = P.weeks[1].workouts.flatMap(x => x.lines).filter(l => l.muscle === 'Panturrilha').reduce((a, l) => a + l.sets, 0);
@@ -201,10 +209,12 @@ test('plano: até 7 exercícios, descansos, aquecimento e volume semanal', () =>
   assert.equal(byName(2, 'Legs B', 'Machine Hip Thrust').rpe1, '~8');
   assert.match(P.general.notes, /Seg Push A · Ter Pull A/); assert.match(P.general.notes, /Sem superséries/);
 });
-test('plano: bloco 2 troca isolados e eles entram com 2 séries na semana 6', () => {
+test('plano: bloco 2 troca isolados e eles já entram com as séries completas na semana 6', () => {
   assert.equal(byName(5, 'Push A', 'DB Lateral Raise').sets, 3);
   const e6 = byName(6, 'Push A', 'Egyptian Cable Lateral Raise'), e7 = byName(7, 'Push A', 'Egyptian Cable Lateral Raise');
-  assert.deepEqual([e6.sets, e6.intro, e7.sets], [2, true, 3]);
+  assert.deepEqual([e6.sets, !!e6.intro, e7.sets], [3, false, 3]);
+  assert.equal(byName(6, 'Push A', 'DB Flye').sets, 4);
+  assert.equal(P.weeks[5].workouts.flatMap(x => x.lines).filter(l => l.intro).length, 0);
   for (const t of L.WORKOUT_ORDER) assert.equal(name(wo(6, t).lines[0]), name(wo(5, t).lines[0])); // compostos fixos
   assert.equal(byName(6, 'Legs B', 'Leg Press Calf Press').sets, 4);
   assert.deepEqual([byName(2, 'Legs B', 'Leg Press').sets, byName(2, 'Legs B', 'Lying Leg Curl').sets], [4, 4]);
