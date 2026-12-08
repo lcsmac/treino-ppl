@@ -676,5 +676,23 @@
   "pos": "Sentado, antebraços apoiados nas coxas ou num banco, barra EZ com as palmas para baixo na parte angulada, punhos passando da borda.",
   "mov": "Estenda os punhos levando as costas das mãos para cima, aperte 1 s e desça em 2-3 s.",
   "cuid": "Carga leve. Os antebraços não saem do apoio. A pegada angulada costuma incomodar menos o punho que a barra reta."
+ },
+ "Seated DB Overhead Triceps Extension": {
+  "pt": "Tríceps francês sentado com halter (acima da cabeça)",
+  "pos": "Sentado num banco com encosto alto, segure um halter com as duas mãos pela anilha de cima, braços estendidos acima da cabeça, cotovelos apontando para a frente.",
+  "mov": "Desça o halter atrás da cabeça em 2-3 s, dobrando só os cotovelos, até sentir o tríceps alongar. Estenda de volta até quase travar.",
+  "cuid": "Cotovelos não abrem para os lados. Costas no encosto e abdômen firme, sem arquear a lombar."
+ },
+ "Plank Shoulder Tap": {
+  "pt": "Prancha alta com toque no ombro",
+  "pos": "Prancha com os braços estendidos, mãos embaixo dos ombros, pés um pouco mais afastados que o quadril, corpo em linha reta.",
+  "mov": "Tire uma mão do chão e toque o ombro do outro lado, devagar, sem deixar o quadril girar. Volte e troque. Conte as repetições de cada lado.",
+  "cuid": "O quadril não balança nem sobe. Afaste mais os pés para facilitar. Abdômen e glúteos firmes, sem afundar a lombar."
+ },
+ "Seated DB External Rotation at 90°": {
+  "pt": "Rotação externa a 90° com halter, sentado",
+  "pos": "Sentado, pé do lado que trabalha num banco ou step, cotovelo apoiado no joelho na altura do ombro, cotovelo dobrado a 90° e antebraço apontando para a frente, halter leve na mão.",
+  "mov": "Gire o ombro levando o antebraço para cima até ficar vertical, sem mexer o cotovelo. Volte em 2-3 s.",
+  "cuid": "Carga bem leve. O cotovelo fica parado no joelho. Se incomodar o ombro, faça com o cotovelo junto ao corpo, deitado de lado."
  }
 }

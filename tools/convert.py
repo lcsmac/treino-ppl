@@ -282,8 +282,8 @@ if NEWPLAN:
                 l['warm'] = '0' if g in seen else d['warm']
                 seen.add(g)
                 ex0 = l['options'][0]['ex']
-                # exercício novo para o Lucas (semana 1) ou isolado que entra no bloco 2 (semana 6): começa com 2 séries
-                intro = (w['n'] == 1 and d['new']) or (w['n'] == 6 and first_ex.get((wo['type'], slot)) not in (None, ex0))
+                # exercício novo para o Lucas (semana 1): começa com 2 séries. Desde 08/12/2026 o bloco 2 (semana 6) já entra com as séries completas.
+                intro = w['n'] == 1 and d['new']
                 if w['n'] == 1: first_ex[(wo['type'], slot)] = ex0
                 if intro:
                     l['sets'] = min(l['sets'], 2); l['intro'] = True
@@ -307,7 +307,7 @@ if NEWPLAN:
     general['notes'] = plano.GENERAL_NOTES
     general['sections'][1]['items'] = [it for it in general['sections'][1]['items'] if it['label'] != 'Série opcional']
     blocks[0]['text'] = 'Séries completas desde a semana 1. Só os exercícios novos para você começam com 2 séries leves na semana 1.'
-    blocks[1]['text'] = 'Mesmos compostos (comparáveis com o bloco 1); parte dos isolados muda. Na semana 6, os isolados que entram começam com 2 séries.'
+    blocks[1]['text'] = 'Mesmos compostos (comparáveis com o bloco 1); parte dos isolados muda. Na semana 6, os isolados que entram já têm as séries completas.'
     changes = plano.CHANGES
     vol = collections.Counter(); tot = {}
     for wo in weeks[1]['workouts']:
