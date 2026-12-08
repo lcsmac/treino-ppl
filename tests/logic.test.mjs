@@ -30,7 +30,7 @@ test('I2 semana 1 sem introdução geral: só os exercícios novos começam com 
   const intro = P.weeks[0].workouts.flatMap(x => x.lines.filter(l => l.intro).map(l => name(l)));
   assert.deepEqual(intro.sort(), ['Barbell Reverse Wrist Curl', 'Cable External Rotation', 'Cable External Rotation at 90°', 'DB Reverse Wrist Curl', 'DB Wrist Curl', 'Machine Hip Abduction', 'Pallof Press', 'Rope Face Pull', 'Seated Calf Raise', 'Suitcase Carry']);
   for (const x of P.weeks[0].workouts) for (const l of x.lines) if (l.intro) assert.deepEqual([l.sets, l.rpe1, l.rpeL, l.tech], [2, '~7', '~8', 'N/A']);
-  assert.equal(byName(1, 'Push A', 'Incline Barbell Bench Press').sets, 3);
+  assert.equal(byName(1, 'Push A', 'Incline Barbell Bench Press').sets, 4);
   assert.equal(byName(2, 'Legs A', 'Machine Hip Abduction').sets, 3);
 });
 test('I3 lombar: sem agachamento no Smith, RDL, panturrilha em pé, elevação de pernas nem roda abdominal', () => {
@@ -48,7 +48,7 @@ test('I8 academias: supino inclinado com barra a 45° no Push A, sem Smith, máq
   const fora = ['Low Incline Smith Machine Press', '45° Incline Machine Press', 'Seated Cable Flye', 'Seated Super-Bayesian High Cable Curl', 'Cable Wrist Curl', 'Cable Reverse Wrist Curl'];
   for (const w of P.weeks) for (const x of w.workouts) for (const l of x.lines) for (let o = 0; o < 3; o++) assert.ok(!fora.includes(name(l, o)), `${name(l, o)} na semana ${w.n} ${x.type}`);
   for (let w = 1; w <= 10; w++) {
-    const l = wo(w, 'Push A').lines[0]; assert.deepEqual([name(l), l.rest, l.sets], ['Incline Barbell Bench Press', '2-3 min', 3]);
+    const l = wo(w, 'Push A').lines[0]; assert.deepEqual([name(l), l.rest, l.sets], ['Incline Barbell Bench Press', '2-3 min', 4]);
   }
 });
 test('I4 panturrilha: 14 séries em 4 dias, sentada na sexta', () => {
@@ -65,7 +65,7 @@ test('I7 link de busca marcado como busca', () => {
 });
 test('R8 RPE da última série vem da planilha', () => {
   const l = byName(3, 'Push A', 'Incline Barbell Bench Press'); const st = { opt: 0, optionalOn: false };
-  assert.equal(L.rpeFor(l, st, 3), '~9'); assert.equal(L.rpeFor(l, st, 1), '~8');
+  assert.equal(L.rpeFor(l, st, 4), '~9'); assert.equal(L.rpeFor(l, st, 1), '~8');
 });
 test('R1/R6 rascunho não conta; posição conta uma vez', () => {
   const logs = {}, l = byName(2, 'Pull A', 'Neutral-Grip Lat Pulldown');
@@ -188,7 +188,7 @@ test('plano: até 7 exercícios, descansos, aquecimento e volume semanal', () =>
   const vol = w => { const v = {}; for (const x of P.weeks[w - 1].workouts) for (const l of x.lines) v[l.muscle] = (v[l.muscle] || 0) + l.sets; return v; };
   for (const w of [2, 3, 8]) {
     const v = vol(w);
-    assert.deepEqual([v['Bíceps'], v['Tríceps'], v['Panturrilha'], v['Abdômen'], v['Peitoral'], v['Quadríceps'], v['Deltoide lateral']], [11, 9, 14, 12, 12, 13, 9]);
+    assert.deepEqual([v['Bíceps'], v['Tríceps'], v['Panturrilha'], v['Abdômen'], v['Peitoral'], v['Quadríceps'], v['Deltoide lateral']], [11, 9, 14, 12, 16, 13, 9]);
     assert.deepEqual([v['Manguito rotador'], v['Antebraço'], v['Glúteos'], v['Costas (dorsais)'] + v['Costas (meio)'], v['Posterior de coxa']], [4, 6, 8, 14, 8]);
   }
   for (const w of P.weeks) for (const x of w.workouts) {
