@@ -20,7 +20,7 @@ const seqNames = (w, t, states = {}) => L.sequence(wo(w, t), states, pid).map(s 
 test('I1 plano de 10 semanas: contagens', () => {
   const lines = P.weeks.flatMap(w => w.workouts.flatMap(x => x.lines));
   assert.equal(P.weeks.length, 10);
-  assert.equal(lines.length, 450); // 45 linhas por semana
+  assert.equal(lines.length, 460); // 46 linhas por semana
   assert.equal(new Set(lines.map(l => l.id)).size, lines.length);
   assert.equal(lines.reduce((a, l) => a + l.opt, 0), 0);
   assert.equal(lines.filter(l => l.ss).length, 0);
@@ -140,7 +140,7 @@ test('comparação recua para a última vez feita', () => {
   assert.deepEqual([c.kind, c.week], ['earlier', 2]);
 });
 test('S1 sem superséries: cada exercício com todas as séries seguidas', () => {
-  assert.deepEqual(seqNames(2, 'Pull B').slice(-5), ['Suitcase Carry#1', 'Suitcase Carry#2', 'Suitcase Carry#3', 'DB Reverse Wrist Curl#1', 'DB Reverse Wrist Curl#2']);
+  assert.deepEqual(seqNames(2, 'Pull B').slice(-8), ['Suitcase Carry#1', 'Suitcase Carry#2', 'Suitcase Carry#3', 'Weighted Decline Crunch#1', 'Weighted Decline Crunch#2', 'Weighted Decline Crunch#3', 'DB Reverse Wrist Curl#1', 'DB Reverse Wrist Curl#2']);
   for (const w of P.weeks) for (const x of w.workouts) for (const l of x.lines) { assert.equal(l.ss, null); assert.doesNotMatch(l.rest + l.notes, /supersérie/i); }
 });
 test('S5/S8 sem séries opcionais depois do ajuste de 60 min', () => {
@@ -196,11 +196,11 @@ test('plano: até 7 exercícios, descansos, aquecimento e volume semanal', () =>
   const vol = w => { const v = {}; for (const x of P.weeks[w - 1].workouts) for (const l of x.lines) v[l.muscle] = (v[l.muscle] || 0) + l.sets; return v; };
   for (const w of [2, 3, 8]) {
     const v = vol(w);
-    assert.deepEqual([v['Bíceps'], v['Tríceps'], v['Panturrilha'], v['Abdômen'], v['Peitoral'], v['Quadríceps'], v['Deltoide lateral']], [11, 9, 14, 19, 16, 13, 9]);
+    assert.deepEqual([v['Bíceps'], v['Tríceps'], v['Panturrilha'], v['Abdômen'], v['Peitoral'], v['Quadríceps'], v['Deltoide lateral']], [11, 9, 14, 22, 16, 13, 9]);
     assert.deepEqual([v['Manguito rotador'], v['Antebraço'], v['Glúteos'], v['Costas (dorsais)'] + v['Costas (meio)'], v['Posterior de coxa']], [4, 6, 8, 14, 8]);
   }
   for (const w of P.weeks) for (const x of w.workouts) {
-    assert.ok(x.lines.length >= 6 && x.lines.length <= 8);
+    assert.ok(x.lines.length >= 6 && x.lines.length <= 9);
     assert.deepEqual(x.lines.map(l => l.pos), x.lines.map((_, i) => i + 1));
     assert.notEqual(x.lines[0].warm, '0');
     for (const l of x.lines) { assert.ok(['2-3 min', '60-90 s'].includes(l.rest)); assert.ok(l.sets >= 2 && l.sets <= 4); assert.ok(l.notes.length > 20); }
