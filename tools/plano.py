@@ -22,9 +22,10 @@ CALF = 'Joelho estendido: é a posição que mais cresce o gastrocnêmio (Kinosh
 
 PLAN = {
  'Push A': [
-  (L('', None, 3, '6-8', 'Peitoral', 'COMPOSTO FIXO nas 10 semanas (mede o progresso). Banco a ~30°: prioriza o peito superior. Pare com ~1 rep de reserva.', k='push-a-1', kind=C, rpe=('~8', '~9'), warm='2-3'), None),
-  (L('', None, 3, '10-12', 'Peitoral', 'Segundo estímulo de peito do dia, com tensão no alongamento e pouco custo para o ombro.', k='push-a-3'),
-   L('crossover', ['Seated Cable Flye', 'Pec Deck', 'DB Flye'], 3, '10-12', 'Peitoral', 'Bloco 2: o cabo mantém a tensão no peito durante todo o arco. Mesmo papel do Pec Deck do bloco 1.')),
+  # 08/12/2026: supino inclinado com barra no banco fixo de 45° no lugar do inclinado baixo (sem Smith nem máquina inclinada nas academias dele)
+  (L('supino-incl-45', ['Incline Barbell Bench Press', 'Incline DB Press', 'Low Incline Barbell Bench Press'], 3, '6-8', 'Peitoral', 'COMPOSTO FIXO nas 10 semanas (mede o progresso). Banco fixo de 45°: peito superior com um pouco mais de deltoide anterior que o banco baixo. Pegada um pouco mais larga que os ombros e escápulas presas no banco. Pare com ~1 rep de reserva.', kind=C, rpe=('~8', '~9'), warm='2-3'), None),
+  (L('', None, 3, '10-12', 'Peitoral', 'Segundo estímulo de peito do dia, com tensão no alongamento e pouco custo para o ombro.', k='push-a-3', alts=['Flat DB Press', 'DB Flye']),
+   L('crucifixo-halt', ['DB Flye', 'Pec Deck', 'Flat DB Press'], 3, '10-12', 'Peitoral', 'Bloco 2: crucifixo com halteres no banco reto, com o peito bem alongado embaixo (entrou no lugar do crucifixo no cabo, que pedia levar banco até a polia). Desça só até onde o ombro fica confortável.')),
   (L('lateral', ['DB Lateral Raise', 'Machine Lateral Raise', 'High-Cable Lateral Raise'], 3, '12-15', 'Deltoide lateral', '1ª das 3 exposições semanais do deltoide lateral. Halteres: tradicional e equivalente em ganho. Última série até a falha.', rpe=('~8-9', '10'), tech=F),
    L('', None, 3, '12-15', 'Deltoide lateral', 'Bloco 2: no cabo a tensão começa já embaixo, com o deltoide alongado. Última série com parciais no alongamento.', k='push-a-4', rpe=('~8-9', '10'), tech=LLP)),
   (L('', None, 3, '10-12', 'Tríceps', 'Primeiro tríceps da semana. Braço acima da cabeça alonga a cabeça longa e cresceu mais que o tríceps na polia em estudo direto (Maeo 2023). Um pé à frente e abdômen firme, sem arquear a lombar.', k='push-a-5'),
@@ -38,15 +39,15 @@ PLAN = {
   (L('barra-neutra', ['Neutral-Grip Pull-Up', 'Assisted Wide-Grip Pull-Up', 'Wide-Grip Pull-Up'], 2, '6-10', 'Costas (dorsais)', 'Barra livre no começo do dia: dorsal com pegada, core e controle da escápula, úteis para o beach tennis. Pegada neutra porque a de sexta é aberta. Mais de 10 reps: pendure carga. Menos de 6: use a barra assistida.', kind=C, warm='2'), None),
   (L('', None, 3, '8-10', 'Costas (dorsais)', 'COMPOSTO FIXO nas 10 semanas. Vem depois da barra: a carga fica um pouco menor que antes, mas a ordem é sempre a mesma, então a comparação continua valendo. Descida de 2-3 s.', k='pull-a-1', kind=C, warm='1', alts=['Machine Pulldown', 'Wide-Grip Lat Pulldown']), None),
   (L('', None, 3, '8-10', 'Costas (meio)', 'COMPOSTO FIXO. Peito apoiado: remada pesada sem cansar a lombar.', k='pull-a-2', kind=C), None),
-  (L('rosca-incl', ['Incline DB Stretch Curl', 'Bayesian Cable Curl', 'Seated Super-Bayesian High Cable Curl'], 3, '10-12', 'Bíceps', '2ª exposição do bíceps, com o braço atrás do tronco (bíceps alongado). Última série até a falha.', rpe=('~8-9', '10'), tech=F),
-   L('', None, 3, '12-15', 'Bíceps', 'Bloco 2: mesmo estímulo com o bíceps alongado, agora no cabo (tensão constante). Braço mais fraco primeiro. Última série até a falha.', k='pull-a-5', rpe=('~8-9', '10'), tech=F)),
+  (L('rosca-incl', ['Incline DB Stretch Curl', 'Bayesian Cable Curl', 'DB Preacher Curl'], 3, '10-12', 'Bíceps', '2ª exposição do bíceps, com o braço atrás do tronco (bíceps alongado). Última série até a falha.', rpe=('~8-9', '10'), tech=F),
+   L('', None, 3, '12-15', 'Bíceps', 'Bloco 2: mesmo estímulo com o bíceps alongado, agora no cabo (tensão constante). Braço mais fraco primeiro. Última série até a falha.', k='pull-a-5', rpe=('~8-9', '10'), tech=F, alts=['DB Preacher Curl', 'Incline DB Stretch Curl'])),
   (L('', None, 3, '12-15', 'Deltoide posterior', 'Deltoide posterior: equilibra o ombro contra o volume de supino e ajuda a frear o braço no saque.', k='pull-a-6'),
    L('rev-peck', ['Reverse Pec Deck', 'Cable Reverse Flye', '1-Arm 45° Cable Rear Delt Flye'], 3, '12-15', 'Deltoide posterior', 'Bloco 2: mesma função do crucifixo inverso no cabo, na máquina.')),
   (L('lateral', ['DB Lateral Raise', 'Machine Lateral Raise', 'Single-Arm Cable Lateral Raise'], 3, '12-15', 'Deltoide lateral', '2ª exposição do deltoide lateral (veio da quarta para dar lugar à abdutora). Última série até a falha.', rpe=('~8-9', '10'), tech=F),
    L('lateral-maq', ['Machine Lateral Raise', 'DB Lateral Raise', 'Single-Arm Cable Lateral Raise'], 3, '12-15', 'Deltoide lateral', 'Bloco 2: máquina, com trajetória fixa e fácil de progredir. Última série até a falha.', rpe=('~8-9', '10'), tech=F)),
   (L('pallof', ['Pallof Press', 'Half-Kneeling Pallof Press', 'Cable Anti-Rotation Hold'], 3, '10-12/lado', 'Abdômen', 'Core para o beach tennis: treina o tronco a resistir à rotação, o que protege a lombar nas batidas. Entrou no lugar do abdominal na polia.', new=True, warm='0'), None),
-  (L('', None, 2, '12-20', 'Antebraço', 'Prevenção para o beach tennis: flexores do punho, que seguram a raquete no impacto. Sem falha.', k='pull-a-8', new=True, warm='0'),
-   L('', None, 2, '12-20', 'Antebraço', 'Bloco 2: mesma rosca punho, no cabo. Flexores do punho, que seguram a raquete no impacto. Sem falha.', k='pull-a-8', warm='0')),
+  (L('', None, 2, '12-20', 'Antebraço', 'Prevenção para o beach tennis: flexores do punho, que seguram a raquete no impacto. Sem falha.', k='pull-a-8', new=True, warm='0', alts=['Barbell Wrist Curl', 'Behind-the-Back Barbell Wrist Curl']),
+   L('punho-barra', ['Barbell Wrist Curl', 'DB Wrist Curl', 'Behind-the-Back Barbell Wrist Curl'], 2, '12-20', 'Antebraço', 'Bloco 2: mesma rosca punho, com barra (no lugar da do cabo, que pedia banco na polia). Flexores do punho, que seguram a raquete no impacto. Sem falha.', warm='0')),
  ],
  'Legs A': [
   (L('belt-squat', ['Belt Squat', 'Hack Squat', 'Leg Press'], 3, '8-10', 'Quadríceps', 'COMPOSTO FIXO e PRIMEIRO do dia (entrou no lugar do agachamento no Smith para proteger a lombar). O cinto no quadril tira a carga da coluna. Desça fundo com o tronco ereto, até onde a pelve não enrola. ~1-2 reps de reserva. Sem belt squat: hack, com as costas coladas no encosto.', kind=C, rpe=('~8', '~9'), warm='2-3'), None),
@@ -57,7 +58,7 @@ PLAN = {
   (L('dead-bug', ['Weighted Dead Bug', 'Dead Bug', 'Band-Resisted Dead Bug'], 3, '8-12/lado', 'Abdômen', 'Core anti-extensão (entrou no lugar da elevação de pernas, que puxa a lombar pelo flexor do quadril). Faz o papel do curl-up do McGill: o abdômen segura a lombar colada no chão enquanto braço e perna se movem. Progrida com anilha nas mãos ou elástico nos pés. Enquanto a lombar doer, pare 2-3 reps antes da falha.', rpe=('~7-8', '~8'), warm='0'), None),
  ],
  'Push B': [
-  (L('', None, 3, '8-10', 'Peitoral', 'COMPOSTO FIXO. Banco a 15-30°: peito superior. ~1 rep de reserva com halteres.', k='push-b-1', kind=C, warm='2-3'), None),
+  (L('', None, 3, '8-10', 'Peitoral', 'COMPOSTO FIXO. Banco a 15-30°: peito superior, num ângulo diferente do supino de segunda. ~1 rep de reserva com halteres.', k='push-b-1', kind=C, warm='2-3', alts=['Low Incline Barbell Bench Press', 'Incline DB Press']), None),
   (L('', None, 3, '10-12', 'Peitoral', 'Crucifixo inclinado: alonga o peito superior. Amplitude confortável, sem forçar o ombro embaixo.', k='push-b-2'), None),
   (L('lateral', ['DB Lateral Raise', 'Machine Lateral Raise', 'Meadows Incline DB Lateral Raise'], 3, '12-15', 'Deltoide lateral', '3ª exposição do deltoide lateral. Última série até a falha.', rpe=('~8-9', '10'), tech=F),
    L('lateral-cabo', ['Single-Arm Cable Lateral Raise', 'DB Lateral Raise', 'Machine Lateral Raise'], 3, '12-15', 'Deltoide lateral', 'Bloco 2: unilateral no cabo, com tensão desde o início do movimento. Última série até a falha.', rpe=('~8-9', '10'), tech=F)),
@@ -65,7 +66,7 @@ PLAN = {
   (L('', None, 3, '12-15', 'Tríceps', 'Fecha o tríceps com pouco estresse no cotovelo. Cabeças lateral e medial.', k='push-b-6', warm='0'),
    L('', None, 3, '12-15', 'Tríceps', 'Bloco 2: unilateral, para igualar os dois braços. Braço mais fraco primeiro.', k='push-b-6', warm='0')),
   (ROT90, None),
-  (L('', None, 2, '12-20', 'Antebraço', 'Prevenção para o beach tennis: extensores do punho, onde aparece o "cotovelo de tenista". Sem falha.', k='push-b-7', new=True, warm='0'),
+  (L('', None, 2, '12-20', 'Antebraço', 'Prevenção para o beach tennis: extensores do punho, onde aparece o "cotovelo de tenista". Sem falha.', k='push-b-7', new=True, warm='0', alts=['DB Reverse Wrist Curl', 'EZ-Bar Reverse Wrist Curl']),
    L('', None, 2, '12-20', 'Antebraço', 'Bloco 2: mesma rosca punho inversa, sentado com o antebraço apoiado. Sem falha.', k='push-b-7', warm='0')),
  ],
  'Pull B': [
@@ -78,8 +79,8 @@ PLAN = {
   (L('face-pull', ['Rope Face Pull', 'Reverse Pec Deck', 'Cable Reverse Flye'], 2, '12-15', 'Deltoide posterior', 'Prevenção para o beach tennis: deltoide posterior, manguito e os músculos que giram a escápula para cima, que dão espaço ao ombro quando o braço sobe. Sem falha.', new=True, warm='0'), None),
   (L('pant-sentada', ['Seated Calf Raise', 'Seated DB Calf Raise', 'Standing Calf Raise'], 3, '10-15', 'Panturrilha', '3ª exposição da panturrilha. Joelho dobrado passa o trabalho para o sóleo, que protege o tendão de Aquiles nas arrancadas na areia. Pausa de 1-2 s embaixo. Última série até a falha.', rpe=('~8-9', '10'), tech=F, new=True), None),
   (L('', None, 3, '30-40 s/lado', 'Abdômen', 'Core anti-inclinação: carregue um halter pesado em uma mão só, andando com o tronco reto. Completa a prancha lateral de domingo com carga de verdade e ainda fortalece a pegada. Pare antes de o tronco tombar para o lado do peso.', k='legs-a-9', rpe=('~7-8', '~8'), new=True, warm='0'), None),
-  (L('punho-inv', ['DB Reverse Wrist Curl', 'Cable Reverse Wrist Curl', 'Barbell Reverse Wrist Curl'], 2, '12-20', 'Antebraço', 'Prevenção para o beach tennis: 2ª sessão dos extensores do punho na semana. Sem falha.', new=True, warm='0'),
-   L('punho-inv-cabo', ['Cable Reverse Wrist Curl', 'DB Reverse Wrist Curl', 'Barbell Reverse Wrist Curl'], 2, '12-20', 'Antebraço', 'Bloco 2: mesma rosca punho inversa, no cabo. Sem falha.', warm='0')),
+  (L('punho-inv', ['DB Reverse Wrist Curl', 'EZ-Bar Reverse Wrist Curl', 'Barbell Reverse Wrist Curl'], 2, '12-20', 'Antebraço', 'Prevenção para o beach tennis: 2ª sessão dos extensores do punho na semana. Sem falha.', new=True, warm='0'),
+   L('punho-inv-barra', ['Barbell Reverse Wrist Curl', 'DB Reverse Wrist Curl', 'EZ-Bar Reverse Wrist Curl'], 2, '12-20', 'Antebraço', 'Bloco 2: mesma rosca punho inversa, com barra (no lugar da do cabo, que pedia banco na polia). Sem falha.', warm='0')),
  ],
  'Legs B': [
   (L('', None, 4, '10-12', 'Quadríceps', '4 séries. COMPOSTO FIXO e PRIMEIRO do dia. Pés no meio da plataforma; desça só até onde o quadril não descola do encosto. Se a pelve enrolar, a lombar dobra sob carga.', k='legs-b-2', kind=C, rpe=('~8', '~9'), warm='2-3'), None),
@@ -120,5 +121,6 @@ CHANGES = [
   'Cada exercício e cada alternativa agora tem a descrição de como fazer, no botão "Como fazer".',
   'Proteção da lombar (06/12/2026), pedida por você: agachamento no Smith → belt squat, RDL com barra → hip thrust (o leg press passa a ser o 1º do sábado), panturrilha em pé (Push A e Legs A) → no leg press, elevação de pernas → dead bug com carga, roda abdominal → prancha lateral, e suitcase carry (3 séries) na Pull B. Core: 12 séries em 4 dias. Notas de execução no leg press, no tríceps acima da cabeça e na rosca com barra EZ.',
   'Mobilidade (07/12/2026), pedida por você: lista para marcar antes do 1º exercício (pescoço, postura com prancha invertida, coluna, quadril, tornozelo e 3 movimentos do dia), cada item com o "Como fazer". Depois do último exercício aparece o alongamento opcional. Não conta no tempo do treino.',
+  'Academias (08/12/2026), pedido seu: o 1º do Push A passa a ser o supino inclinado com barra no banco de 45°. Saíram o supino inclinado no Smith, o supino inclinado na máquina e tudo que pedia levar banco até a polia: crucifixo no cabo sentado (bloco 2 do Push A → crucifixo com halteres), rosca Bayesian sentada, rosca punho e punho inversa no cabo (bloco 2 da terça e da sexta → com barra). As alternativas foram trocadas por halteres e barra.',
   'Registros antigos continuam guardados no aparelho, no backup e no CSV. Os de exercícios que saíram ou mudaram de dia não aparecem mais na tela do treino.',
 ]
