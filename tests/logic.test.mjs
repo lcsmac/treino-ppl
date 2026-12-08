@@ -30,7 +30,7 @@ test('I2 semana 1 sem introdução geral: só os exercícios novos começam com 
   const intro = P.weeks[0].workouts.flatMap(x => x.lines.filter(l => l.intro).map(l => name(l)));
   assert.deepEqual(intro.sort(), ['Barbell Reverse Wrist Curl', 'Cable External Rotation', 'Cable External Rotation at 90°', 'DB Reverse Wrist Curl', 'DB Wrist Curl', 'Machine Hip Abduction', 'Pallof Press', 'Rope Face Pull', 'Seated Calf Raise', 'Suitcase Carry']);
   for (const x of P.weeks[0].workouts) for (const l of x.lines) if (l.intro) assert.deepEqual([l.sets, l.rpe1, l.rpeL, l.tech], [2, '~7', '~8', 'N/A']);
-  assert.equal(byName(1, 'Push A', 'Low Incline Barbell Bench Press').sets, 3);
+  assert.equal(byName(1, 'Push A', 'Incline Barbell Bench Press').sets, 3);
   assert.equal(byName(2, 'Legs A', 'Machine Hip Abduction').sets, 3);
 });
 test('I3 lombar: sem agachamento no Smith, RDL, panturrilha em pé, elevação de pernas nem roda abdominal', () => {
@@ -42,6 +42,13 @@ test('I3 lombar: sem agachamento no Smith, RDL, panturrilha em pé, elevação d
     const p = byName(w, 'Legs B', 'Side Plank'); assert.deepEqual([p.unit, p.perSide, p.sets], ['s', true, 3]);
     const c = byName(w, 'Pull B', 'Suitcase Carry'); assert.deepEqual([c.unit, c.perSide, c.sets, c.id.endsWith('legs-a-9')], ['s', true, 3, true]);
     assert.equal(byName(w, 'Legs B', 'Lying Leg Curl').sets, 4);
+  }
+});
+test('I8 academias: supino inclinado com barra a 45° no Push A, sem Smith, máquina inclinada nem banco na polia', () => {
+  const fora = ['Low Incline Smith Machine Press', '45° Incline Machine Press', 'Seated Cable Flye', 'Seated Super-Bayesian High Cable Curl', 'Cable Wrist Curl', 'Cable Reverse Wrist Curl'];
+  for (const w of P.weeks) for (const x of w.workouts) for (const l of x.lines) for (let o = 0; o < 3; o++) assert.ok(!fora.includes(name(l, o)), `${name(l, o)} na semana ${w.n} ${x.type}`);
+  for (let w = 1; w <= 10; w++) {
+    const l = wo(w, 'Push A').lines[0]; assert.deepEqual([name(l), l.rest, l.sets], ['Incline Barbell Bench Press', '2-3 min', 3]);
   }
 });
 test('I4 panturrilha: 14 séries em 4 dias, sentada na sexta', () => {
@@ -57,7 +64,7 @@ test('I7 link de busca marcado como busca', () => {
   assert.equal(byName(1, 'Pull A', 'Neutral-Grip Lat Pulldown').options[0].link, 'video');
 });
 test('R8 RPE da última série vem da planilha', () => {
-  const l = byName(3, 'Push A', 'Low Incline Barbell Bench Press'); const st = { opt: 0, optionalOn: false };
+  const l = byName(3, 'Push A', 'Incline Barbell Bench Press'); const st = { opt: 0, optionalOn: false };
   assert.equal(L.rpeFor(l, st, 3), '~9'); assert.equal(L.rpeFor(l, st, 1), '~8');
 });
 test('R1/R6 rascunho não conta; posição conta uma vez', () => {
