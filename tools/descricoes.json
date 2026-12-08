@@ -646,5 +646,35 @@
   "pos": "Em pé, um halter em cada mão, um bem mais pesado que o outro (ou um halter na mão e outro apoiado no ombro do outro lado). Tronco ereto.",
   "mov": "Caminhe pelo tempo indicado mantendo o tronco reto, sem inclinar para o lado mais pesado. Troque os lados.",
   "cuid": "Ombros nivelados e abdômen firme. Se o tronco tombar, reduza a diferença de peso."
+ },
+ "Incline Barbell Bench Press": {
+  "pt": "Supino inclinado com barra (banco de 45°)",
+  "pos": "Banco inclinado fixo de 45° com suporte para a barra. Deite com os olhos embaixo da barra, pés firmes no chão, escápulas juntas e para baixo, peito alto. Pegada um pouco mais larga que os ombros.",
+  "mov": "Tire a barra do suporte com os braços estendidos acima dos ombros. Desça em 2-3 s até tocar a parte alta do peito, logo abaixo da clavícula, com os cotovelos a ~45-60° do tronco. Empurre de volta até estender os braços.",
+  "cuid": "Não quique a barra no peito, não tire o quadril do banco e não arqueie a lombar para \"virar\" o supino em reto. Punhos retos, em cima dos cotovelos. Se o ombro incomodar a 45°, use a alternativa com halteres."
+ },
+ "Incline DB Press": {
+  "pt": "Supino inclinado com halteres (banco de 45°)",
+  "pos": "Banco a 30-45°. Sente com os halteres nas coxas e deite levando-os ao peito com ajuda dos joelhos. Escápulas juntas e para baixo, pés firmes.",
+  "mov": "Empurre os halteres para cima até quase se tocarem, sem bater. Desça em 2-3 s até as mãos ficarem ao lado da parte alta do peito, com os cotovelos a ~45-60° do tronco.",
+  "cuid": "Não desça além do ponto em que o ombro incomoda. Punhos em cima dos cotovelos o tempo todo. Ao terminar, traga os halteres para as coxas e sente."
+ },
+ "Flat DB Press": {
+  "pt": "Supino reto com halteres",
+  "pos": "Banco reto. Sente com os halteres nas coxas e deite levando-os ao peito com ajuda dos joelhos. Escápulas juntas e para baixo, pés firmes no chão.",
+  "mov": "Empurre os halteres para cima até quase se tocarem. Desça em 2-3 s até as mãos ficarem ao lado do peito, sentindo o peito alongar embaixo, com os cotovelos a ~45-60° do tronco.",
+  "cuid": "Não abra os cotovelos a 90° nem desça além do confortável para o ombro. Ao terminar, traga os halteres para as coxas e sente."
+ },
+ "Behind-the-Back Barbell Wrist Curl": {
+  "pt": "Rosca punho com barra atrás do corpo (em pé)",
+  "pos": "Em pé, de costas para o suporte, segure a barra atrás das coxas com as palmas viradas para trás, braços estendidos, pegada na largura dos ombros.",
+  "mov": "Deixe a barra rolar até a ponta dos dedos, feche a mão e dobre os punhos para cima, levando a barra em direção ao glúteo. Desça em 2 s.",
+  "cuid": "Só os punhos se mexem: braços parados e sem dobrar os cotovelos. Sem tranco embaixo."
+ },
+ "EZ-Bar Reverse Wrist Curl": {
+  "pt": "Rosca punho inversa com barra EZ",
+  "pos": "Sentado, antebraços apoiados nas coxas ou num banco, barra EZ com as palmas para baixo na parte angulada, punhos passando da borda.",
+  "mov": "Estenda os punhos levando as costas das mãos para cima, aperte 1 s e desça em 2-3 s.",
+  "cuid": "Carga leve. Os antebraços não saem do apoio. A pegada angulada costuma incomodar menos o punho que a barra reta."
  }
 }
