@@ -13,8 +13,8 @@ def L(tag, ex, s, reps, m, note, k=None, kind=I, rpe=('~8-9', '~9'), tech=NA, ne
 ROT = L('rot-ext', ['Cable External Rotation', 'Band External Rotation', 'Side-Lying DB External Rotation'], 2, '12-15', 'Manguito rotador',
         'Prevenção para o beach tennis: fortalece o manguito, que freia o braço no saque e no smash. Carga leve, sem falha: o objetivo é resistência, não carga. Fica no fim do treino para não cansar o ombro antes dos supinos.',
         rpe=('~7', '~8'), new=True, warm='0')
-ROT90 = L('rot-ext-90', ['Cable External Rotation at 90°', 'Band External Rotation at 90°', 'Cable External Rotation'], 2, '12-15', 'Manguito rotador',
-          'Prevenção para o beach tennis: a mesma rotação de segunda, mas com o braço na altura do ombro, que é a posição do saque. Carga bem leve, sem falha. Se incomodar o ombro, use a alternativa 2 (cotovelo junto ao corpo).',
+ROT90 = L('rot-ext-90', ['Cable External Rotation at 90°', 'Band External Rotation at 90°', 'Seated DB External Rotation at 90°'], 2, '12-15', 'Manguito rotador',
+          'Prevenção para o beach tennis: a mesma rotação de segunda, mas com o braço na altura do ombro, que é a posição do saque. Carga bem leve, sem falha. Sem polia livre: alternativa 2, com halter e o cotovelo apoiado no joelho.',
           rpe=('~7', '~8'), new=True, warm='0')
 # panturrilha em pé (peso nos ombros) trocada pela do leg press em 06/12/2026, para proteger a lombar
 PANT = lambda s, note: L('pant-legpress', ['Leg Press Calf Press', 'Donkey Calf Raise', 'Single-Leg Calf Raise'], s, '10-15', 'Panturrilha', note, rpe=('~8-9', '10'), tech=F)
@@ -28,8 +28,9 @@ PLAN = {
    L('crucifixo-halt', ['DB Flye', 'Pec Deck', 'Flat DB Press'], 4, '10-12', 'Peitoral', 'Bloco 2: crucifixo com halteres no banco reto, com o peito bem alongado embaixo (entrou no lugar do crucifixo no cabo, que pedia levar banco até a polia). Desça só até onde o ombro fica confortável.')),
   (L('lateral', ['DB Lateral Raise', 'Machine Lateral Raise', 'High-Cable Lateral Raise'], 3, '12-15', 'Deltoide lateral', '1ª das 3 exposições semanais do deltoide lateral. Halteres: tradicional e equivalente em ganho. Última série até a falha.', rpe=('~8-9', '10'), tech=F),
    L('', None, 3, '12-15', 'Deltoide lateral', 'Bloco 2: no cabo a tensão começa já embaixo, com o deltoide alongado. Última série com parciais no alongamento.', k='push-a-4', rpe=('~8-9', '10'), tech=LLP)),
-  (L('', None, 3, '10-12', 'Tríceps', 'Primeiro tríceps da semana. Braço acima da cabeça alonga a cabeça longa e cresceu mais que o tríceps na polia em estudo direto (Maeo 2023). Um pé à frente e abdômen firme, sem arquear a lombar.', k='push-a-5'),
-   L('', None, 3, '10-12', 'Tríceps', 'Bloco 2: mesma extensão acima da cabeça, agora com a corda (punho mais livre). Um pé à frente e abdômen firme, sem arquear a lombar.', k='push-a-5')),
+  # 08/12/2026: testa no lugar da extensão acima da cabeça no cabo (pedido dele; as polias vivem ocupadas). A extensão acima da cabeça com halter fica como alternativa.
+  (L('testa-a', ['EZ-Bar Skull Crusher', 'Seated DB Overhead Triceps Extension', 'DB Skull Crusher'], 3, '10-12', 'Tríceps', 'Primeiro tríceps da semana. Tríceps testa com barra EZ: desça a barra para trás da cabeça, o que alonga a cabeça longa. Quer o estímulo acima da cabeça (Maeo 2023)? Use a alternativa 1, com halter. Cotovelos apontando para o teto, sem abrir.'),
+   L('testa-halt', ['DB Skull Crusher', 'Seated DB Overhead Triceps Extension', 'EZ-Bar Skull Crusher'], 3, '10-12', 'Tríceps', 'Bloco 2: testa com halteres (pegada neutra, mais livre para o punho e o cotovelo). Desça os halteres ao lado da cabeça, um pouco para trás, para alongar a cabeça longa.')),
   (L('', None, 3, '10-12', 'Bíceps', '1ª das 3 exposições semanais do bíceps (prioridade). No banco Scott o bíceps trabalha forte na parte alongada. Pare com ~1 rep de reserva: amanhã tem puxada.', k='legs-a-7'),
    L('', None, 3, '10-12', 'Bíceps', 'Bloco 2: Scott com barra EZ no lugar da máquina. Extensão completa e controlada; ~1 rep de reserva.', k='legs-a-7')),
   (PANT(3, '1ª das 4 exposições semanais da panturrilha (prioridade). No leg press, sem o peso nos ombros comprimindo a coluna (troca para proteger a lombar). ' + CALF), None),
@@ -45,7 +46,7 @@ PLAN = {
    L('rev-peck', ['Reverse Pec Deck', 'Cable Reverse Flye', '1-Arm 45° Cable Rear Delt Flye'], 3, '12-15', 'Deltoide posterior', 'Bloco 2: mesma função do crucifixo inverso no cabo, na máquina.')),
   (L('lateral', ['DB Lateral Raise', 'Machine Lateral Raise', 'Single-Arm Cable Lateral Raise'], 3, '12-15', 'Deltoide lateral', '2ª exposição do deltoide lateral (veio da quarta para dar lugar à abdutora). Última série até a falha.', rpe=('~8-9', '10'), tech=F),
    L('lateral-maq', ['Machine Lateral Raise', 'DB Lateral Raise', 'Single-Arm Cable Lateral Raise'], 3, '12-15', 'Deltoide lateral', 'Bloco 2: máquina, com trajetória fixa e fácil de progredir. Última série até a falha.', rpe=('~8-9', '10'), tech=F)),
-  (L('pallof', ['Pallof Press', 'Half-Kneeling Pallof Press', 'Cable Anti-Rotation Hold'], 3, '10-12/lado', 'Abdômen', 'Core para o beach tennis: treina o tronco a resistir à rotação, o que protege a lombar nas batidas. Entrou no lugar do abdominal na polia.', new=True, warm='0'), None),
+  (L('pallof', ['Pallof Press', 'Half-Kneeling Pallof Press', 'Plank Shoulder Tap'], 3, '10-12/lado', 'Abdômen', 'Core para o beach tennis: treina o tronco a resistir à rotação, o que protege a lombar nas batidas. Entrou no lugar do abdominal na polia.', new=True, warm='0'), None),
   (L('', None, 2, '12-20', 'Antebraço', 'Prevenção para o beach tennis: flexores do punho, que seguram a raquete no impacto. Sem falha.', k='pull-a-8', new=True, warm='0', alts=['Barbell Wrist Curl', 'Behind-the-Back Barbell Wrist Curl']),
    L('punho-barra', ['Barbell Wrist Curl', 'DB Wrist Curl', 'Behind-the-Back Barbell Wrist Curl'], 2, '12-20', 'Antebraço', 'Bloco 2: mesma rosca punho, com barra (no lugar da do cabo, que pedia banco na polia). Flexores do punho, que seguram a raquete no impacto. Sem falha.', warm='0')),
  ],
@@ -63,7 +64,7 @@ PLAN = {
   (L('lateral', ['DB Lateral Raise', 'Machine Lateral Raise', 'Meadows Incline DB Lateral Raise'], 3, '12-15', 'Deltoide lateral', '3ª exposição do deltoide lateral. Última série até a falha.', rpe=('~8-9', '10'), tech=F),
    L('lateral-cabo', ['Single-Arm Cable Lateral Raise', 'DB Lateral Raise', 'Machine Lateral Raise'], 3, '12-15', 'Deltoide lateral', 'Bloco 2: unilateral no cabo, com tensão desde o início do movimento. Última série até a falha.', rpe=('~8-9', '10'), tech=F)),
   (L('testa', ['EZ-Bar Skull Crusher', 'DB Skull Crusher', 'Katana Triceps Extension'], 3, '10-12', 'Tríceps', 'Tríceps testa: tradicional e equivalente ao Katana. Desça a barra para trás da cabeça, o que alonga a cabeça longa.'), None),
-  (L('', None, 3, '12-15', 'Tríceps', 'Fecha o tríceps com pouco estresse no cotovelo. Cabeças lateral e medial.', k='push-b-6', warm='0'),
+  (L('', None, 3, '12-15', 'Tríceps', 'Fecha o tríceps com pouco estresse no cotovelo. Cabeças lateral e medial.', k='push-b-6', warm='0', alts=['Triceps Pressdown (Rope)', 'DB Triceps Kickback']),
    L('', None, 3, '12-15', 'Tríceps', 'Bloco 2: unilateral, para igualar os dois braços. Braço mais fraco primeiro.', k='push-b-6', warm='0')),
   (ROT90, None),
   (L('', None, 2, '12-20', 'Antebraço', 'Prevenção para o beach tennis: extensores do punho, onde aparece o "cotovelo de tenista". Sem falha.', k='push-b-7', new=True, warm='0', alts=['DB Reverse Wrist Curl', 'EZ-Bar Reverse Wrist Curl']),
@@ -98,7 +99,7 @@ GENERAL_NOTES = """NOTAS DO PROGRAMA (plano de 10 semanas de 05/12/2026)
 • Divisão: Seg Push A · Ter Pull A · Qua Legs A · Qui Push B · Sex Pull B · Sáb Legs B · Dom DESCANSO.
 • Objetivo: hipertrofia com foco em braço e panturrilha, core forte e prevenção de lesões para a volta ao beach tennis. Treinos de até 70 min; o sábado (Legs B) vai a ~75 min, porque nesse dia não há aeróbico.
 • Séries diretas por semana: bíceps 11 (3 dias), tríceps 9, panturrilha 14 (4 dias), peito 16, costas 14, quadríceps 13, posteriores 8, glúteo (hip thrust) 3, deltoide lateral 9, deltoide posterior 5, core 12 (4 dias), glúteo médio 5, manguito rotador 4, punho 6.
-• Blocos: semanas 1-5 (bloco 1) e 6-10 (bloco 2). Os COMPOSTOS FIXOS são os mesmos nas 10 semanas, para medir o progresso. Na semana 6 trocam alguns isolados; os que entram começam com 2 séries nessa semana.
+• Blocos: semanas 1-5 (bloco 1) e 6-10 (bloco 2). Os COMPOSTOS FIXOS são os mesmos nas 10 semanas, para medir o progresso. Na semana 6 trocam alguns isolados, já com as séries completas.
 • Semana 1: não há semana de introdução. Só os exercícios novos para você (rotação externa, face pull, rosca punho, Pallof, abdutora, panturrilha sentada) começam com 2 séries leves, a 2-3 reps da falha.
 • Intensidade: toda série de trabalho termina a 0-2 reps da falha. Última série até a falha só em roscas, elevações laterais e panturrilhas. Compostos param com 1-2 reps de reserva. Manguito e punho: carga leve, sem falha.
 • Descanso: 2-3 min nos compostos e 60-90 s nos isolados. Sem superséries: cada exercício é feito sozinho.
@@ -123,5 +124,6 @@ CHANGES = [
   'Mobilidade (07/12/2026), pedida por você: lista para marcar antes do 1º exercício (pescoço, postura com prancha invertida, coluna, quadril, tornozelo e 3 movimentos do dia), cada item com o "Como fazer". Depois do último exercício aparece o alongamento opcional. Não conta no tempo do treino.',
   'Academias (08/12/2026), pedido seu: o 1º do Push A passa a ser o supino inclinado com barra no banco de 45°. Saíram o supino inclinado no Smith, o supino inclinado na máquina e tudo que pedia levar banco até a polia: crucifixo no cabo sentado (bloco 2 do Push A → crucifixo com halteres), rosca Bayesian sentada, rosca punho e punho inversa no cabo (bloco 2 da terça e da sexta → com barra). As alternativas foram trocadas por halteres e barra.',
   'Peito (08/12/2026), pedido seu: de 12 para 16 séries por semana (4 séries em cada exercício de peito), dentro do teto de 70 min.',
+  'Semana 6 e polias (08/12/2026), pedido seu: os isolados que entram no bloco 2 já começam com as séries completas. Todo exercício tem pelo menos uma opção sem polia (Pallof → prancha com toque no ombro; rotação externa a 90° → com halter; tríceps na polia → coice com halter). No Push A, o tríceps acima da cabeça no cabo virou tríceps testa (barra EZ no bloco 1, halteres no bloco 2), com a extensão acima da cabeça com halter como alternativa.',
   'Registros antigos continuam guardados no aparelho, no backup e no CSV. Os de exercícios que saíram ou mudaram de dia não aparecem mais na tela do treino.',
 ]
