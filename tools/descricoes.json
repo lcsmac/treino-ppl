@@ -694,5 +694,23 @@
   "pos": "Sentado, pé do lado que trabalha num banco ou step, cotovelo apoiado no joelho na altura do ombro, cotovelo dobrado a 90° e antebraço apontando para a frente, halter leve na mão.",
   "mov": "Gire o ombro levando o antebraço para cima até ficar vertical, sem mexer o cotovelo. Volte em 2-3 s.",
   "cuid": "Carga bem leve. O cotovelo fica parado no joelho. Se incomodar o ombro, faça com o cotovelo junto ao corpo, deitado de lado."
+ },
+ "Cable Crunch": {
+  "pt": "Abdominal na polia (ajoelhado)",
+  "pos": "Polia alta com corda. Ajoelhe de frente para a máquina, segure a corda ao lado da cabeça e incline o tronco um pouco à frente, com o quadril recuado e parado.",
+  "mov": "Enrole a coluna levando as costelas em direção à pelve, até os cotovelos chegarem perto das coxas. Segure 1 s e volte em 2-3 s até sentir o abdômen alongar.",
+  "cuid": "Quem move é a coluna, não o quadril: não sente nos calcanhares nem puxe com os braços. Se a lombar reclamar, encurte a amplitude."
+ },
+ "Machine Crunch": {
+  "pt": "Abdominal na máquina",
+  "pos": "Regule o assento para as manoplas ou almofadas ficarem na altura do peito. Pés presos, costas apoiadas.",
+  "mov": "Enrole o tronco para a frente levando as costelas em direção à pelve. Segure 1 s e volte em 2-3 s até alongar o abdômen, sem soltar a carga.",
+  "cuid": "Não puxe com os braços nem dê tranco. A lombar fica no encosto o tempo todo."
+ },
+ "Weighted Decline Crunch": {
+  "pt": "Abdominal no banco declinado com anilha",
+  "pos": "Banco declinado, pés presos, anilha abraçada no peito. Comece com o tronco levemente para trás, sem deitar todo.",
+  "mov": "Enrole a coluna subindo até o tronco ficar a ~45°, segure 1 s e desça em 2-3 s sem encostar as costas no banco.",
+  "cuid": "Queixo levemente para baixo e sem puxar o pescoço. Não suba até a vertical: em cima o abdômen descansa e o flexor do quadril assume."
  }
 }
