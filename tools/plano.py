@@ -23,9 +23,9 @@ CALF = 'Joelho estendido: é a posição que mais cresce o gastrocnêmio (Kinosh
 PLAN = {
  'Push A': [
   # 08/12/2026: supino inclinado com barra no banco fixo de 45° no lugar do inclinado baixo (sem Smith nem máquina inclinada nas academias dele)
-  (L('supino-incl-45', ['Incline Barbell Bench Press', 'Incline DB Press', 'Low Incline Barbell Bench Press'], 3, '6-8', 'Peitoral', 'COMPOSTO FIXO nas 10 semanas (mede o progresso). Banco fixo de 45°: peito superior com um pouco mais de deltoide anterior que o banco baixo. Pegada um pouco mais larga que os ombros e escápulas presas no banco. Pare com ~1 rep de reserva.', kind=C, rpe=('~8', '~9'), warm='2-3'), None),
-  (L('', None, 3, '10-12', 'Peitoral', 'Segundo estímulo de peito do dia, com tensão no alongamento e pouco custo para o ombro.', k='push-a-3', alts=['Flat DB Press', 'DB Flye']),
-   L('crucifixo-halt', ['DB Flye', 'Pec Deck', 'Flat DB Press'], 3, '10-12', 'Peitoral', 'Bloco 2: crucifixo com halteres no banco reto, com o peito bem alongado embaixo (entrou no lugar do crucifixo no cabo, que pedia levar banco até a polia). Desça só até onde o ombro fica confortável.')),
+  (L('supino-incl-45', ['Incline Barbell Bench Press', 'Incline DB Press', 'Low Incline Barbell Bench Press'], 4, '6-8', 'Peitoral', 'COMPOSTO FIXO nas 10 semanas (mede o progresso). Banco fixo de 45°: peito superior com um pouco mais de deltoide anterior que o banco baixo. Pegada um pouco mais larga que os ombros e escápulas presas no banco. Pare com ~1 rep de reserva.', kind=C, rpe=('~8', '~9'), warm='2-3'), None),
+  (L('', None, 4, '10-12', 'Peitoral', 'Segundo estímulo de peito do dia, com tensão no alongamento e pouco custo para o ombro.', k='push-a-3', alts=['Flat DB Press', 'DB Flye']),
+   L('crucifixo-halt', ['DB Flye', 'Pec Deck', 'Flat DB Press'], 4, '10-12', 'Peitoral', 'Bloco 2: crucifixo com halteres no banco reto, com o peito bem alongado embaixo (entrou no lugar do crucifixo no cabo, que pedia levar banco até a polia). Desça só até onde o ombro fica confortável.')),
   (L('lateral', ['DB Lateral Raise', 'Machine Lateral Raise', 'High-Cable Lateral Raise'], 3, '12-15', 'Deltoide lateral', '1ª das 3 exposições semanais do deltoide lateral. Halteres: tradicional e equivalente em ganho. Última série até a falha.', rpe=('~8-9', '10'), tech=F),
    L('', None, 3, '12-15', 'Deltoide lateral', 'Bloco 2: no cabo a tensão começa já embaixo, com o deltoide alongado. Última série com parciais no alongamento.', k='push-a-4', rpe=('~8-9', '10'), tech=LLP)),
   (L('', None, 3, '10-12', 'Tríceps', 'Primeiro tríceps da semana. Braço acima da cabeça alonga a cabeça longa e cresceu mais que o tríceps na polia em estudo direto (Maeo 2023). Um pé à frente e abdômen firme, sem arquear a lombar.', k='push-a-5'),
@@ -58,8 +58,8 @@ PLAN = {
   (L('dead-bug', ['Weighted Dead Bug', 'Dead Bug', 'Band-Resisted Dead Bug'], 3, '8-12/lado', 'Abdômen', 'Core anti-extensão (entrou no lugar da elevação de pernas, que puxa a lombar pelo flexor do quadril). Faz o papel do curl-up do McGill: o abdômen segura a lombar colada no chão enquanto braço e perna se movem. Progrida com anilha nas mãos ou elástico nos pés. Enquanto a lombar doer, pare 2-3 reps antes da falha.', rpe=('~7-8', '~8'), warm='0'), None),
  ],
  'Push B': [
-  (L('', None, 3, '8-10', 'Peitoral', 'COMPOSTO FIXO. Banco a 15-30°: peito superior, num ângulo diferente do supino de segunda. ~1 rep de reserva com halteres.', k='push-b-1', kind=C, warm='2-3', alts=['Low Incline Barbell Bench Press', 'Incline DB Press']), None),
-  (L('', None, 3, '10-12', 'Peitoral', 'Crucifixo inclinado: alonga o peito superior. Amplitude confortável, sem forçar o ombro embaixo.', k='push-b-2'), None),
+  (L('', None, 4, '8-10', 'Peitoral', 'COMPOSTO FIXO. Banco a 15-30°: peito superior, num ângulo diferente do supino de segunda. ~1 rep de reserva com halteres.', k='push-b-1', kind=C, warm='2-3', alts=['Low Incline Barbell Bench Press', 'Incline DB Press']), None),
+  (L('', None, 4, '10-12', 'Peitoral', 'Crucifixo inclinado: alonga o peito superior. Amplitude confortável, sem forçar o ombro embaixo.', k='push-b-2'), None),
   (L('lateral', ['DB Lateral Raise', 'Machine Lateral Raise', 'Meadows Incline DB Lateral Raise'], 3, '12-15', 'Deltoide lateral', '3ª exposição do deltoide lateral. Última série até a falha.', rpe=('~8-9', '10'), tech=F),
    L('lateral-cabo', ['Single-Arm Cable Lateral Raise', 'DB Lateral Raise', 'Machine Lateral Raise'], 3, '12-15', 'Deltoide lateral', 'Bloco 2: unilateral no cabo, com tensão desde o início do movimento. Última série até a falha.', rpe=('~8-9', '10'), tech=F)),
   (L('testa', ['EZ-Bar Skull Crusher', 'DB Skull Crusher', 'Katana Triceps Extension'], 3, '10-12', 'Tríceps', 'Tríceps testa: tradicional e equivalente ao Katana. Desça a barra para trás da cabeça, o que alonga a cabeça longa.'), None),
@@ -97,7 +97,7 @@ GENERAL_NOTES = """NOTAS DO PROGRAMA (plano de 10 semanas de 05/12/2026)
 
 • Divisão: Seg Push A · Ter Pull A · Qua Legs A · Qui Push B · Sex Pull B · Sáb Legs B · Dom DESCANSO.
 • Objetivo: hipertrofia com foco em braço e panturrilha, core forte e prevenção de lesões para a volta ao beach tennis. Treinos de até 70 min; o sábado (Legs B) vai a ~75 min, porque nesse dia não há aeróbico.
-• Séries diretas por semana: bíceps 11 (3 dias), tríceps 9, panturrilha 14 (4 dias), peito 12, costas 14, quadríceps 13, posteriores 8, glúteo (hip thrust) 3, deltoide lateral 9, deltoide posterior 5, core 12 (4 dias), glúteo médio 5, manguito rotador 4, punho 6.
+• Séries diretas por semana: bíceps 11 (3 dias), tríceps 9, panturrilha 14 (4 dias), peito 16, costas 14, quadríceps 13, posteriores 8, glúteo (hip thrust) 3, deltoide lateral 9, deltoide posterior 5, core 12 (4 dias), glúteo médio 5, manguito rotador 4, punho 6.
 • Blocos: semanas 1-5 (bloco 1) e 6-10 (bloco 2). Os COMPOSTOS FIXOS são os mesmos nas 10 semanas, para medir o progresso. Na semana 6 trocam alguns isolados; os que entram começam com 2 séries nessa semana.
 • Semana 1: não há semana de introdução. Só os exercícios novos para você (rotação externa, face pull, rosca punho, Pallof, abdutora, panturrilha sentada) começam com 2 séries leves, a 2-3 reps da falha.
 • Intensidade: toda série de trabalho termina a 0-2 reps da falha. Última série até a falha só em roscas, elevações laterais e panturrilhas. Compostos param com 1-2 reps de reserva. Manguito e punho: carga leve, sem falha.
@@ -122,5 +122,6 @@ CHANGES = [
   'Proteção da lombar (06/12/2026), pedida por você: agachamento no Smith → belt squat, RDL com barra → hip thrust (o leg press passa a ser o 1º do sábado), panturrilha em pé (Push A e Legs A) → no leg press, elevação de pernas → dead bug com carga, roda abdominal → prancha lateral, e suitcase carry (3 séries) na Pull B. Core: 12 séries em 4 dias. Notas de execução no leg press, no tríceps acima da cabeça e na rosca com barra EZ.',
   'Mobilidade (07/12/2026), pedida por você: lista para marcar antes do 1º exercício (pescoço, postura com prancha invertida, coluna, quadril, tornozelo e 3 movimentos do dia), cada item com o "Como fazer". Depois do último exercício aparece o alongamento opcional. Não conta no tempo do treino.',
   'Academias (08/12/2026), pedido seu: o 1º do Push A passa a ser o supino inclinado com barra no banco de 45°. Saíram o supino inclinado no Smith, o supino inclinado na máquina e tudo que pedia levar banco até a polia: crucifixo no cabo sentado (bloco 2 do Push A → crucifixo com halteres), rosca Bayesian sentada, rosca punho e punho inversa no cabo (bloco 2 da terça e da sexta → com barra). As alternativas foram trocadas por halteres e barra.',
+  'Peito (08/12/2026), pedido seu: de 12 para 16 séries por semana (4 séries em cada exercício de peito), dentro do teto de 70 min.',
   'Registros antigos continuam guardados no aparelho, no backup e no CSV. Os de exercícios que saíram ou mudaram de dia não aparecem mais na tela do treino.',
 ]
