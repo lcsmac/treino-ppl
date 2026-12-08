@@ -51,11 +51,13 @@ test('I8 academias: supino inclinado com barra a 45° no Push A, sem Smith, máq
     const l = wo(w, 'Push A').lines[0]; assert.deepEqual([name(l), l.rest, l.sets], ['Incline Barbell Bench Press', '2-3 min', 4]);
   }
 });
-test('I9 polias ocupadas: todo exercício tem ao menos uma opção sem polia; testa no Push A', () => {
+test('I9 polias ocupadas: todo exercício tem ao menos uma opção sem polia; tríceps acima da cabeça no Push A', () => {
   const cabo = n => /Cable|Pressdown|Face Pull|Pallof|Katana|Lat Pulldown|Anti-Rotation/.test(n);
   for (const w of P.weeks) for (const x of w.workouts) for (const l of x.lines)
     assert.ok([0, 1, 2].some(o => !cabo(name(l, o))), `${name(l)} na semana ${w.n} ${x.type}: só opções com polia`);
-  assert.ok(byName(1, 'Push A', 'EZ-Bar Skull Crusher')); assert.ok(byName(6, 'Push A', 'DB Skull Crusher'));
+  for (const w of [1, 6]) { const l = wo(w, 'Push A').lines.find(x => x.muscle === 'Tríceps');
+    assert.ok(name(l).startsWith('Overhead Cable Triceps Extension')); assert.ok(l.id.endsWith('push-a-5'));
+    assert.deepEqual([name(l, 1), name(l, 2)], ['Seated DB Overhead Triceps Extension', 'EZ-Bar Skull Crusher']); }
 });
 test('I4 panturrilha: 14 séries em 4 dias, sentada na sexta', () => {
   const l = byName(2, 'Pull B', 'Seated Calf Raise'); assert.deepEqual([l.sets, l.tech, l.rpeL], [3, 'Falha', '10']);
