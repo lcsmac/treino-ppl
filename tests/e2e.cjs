@@ -4,7 +4,7 @@ const { chromium, devices } = require('playwright');
   const ctx = await b.newContext({ ...devices['iPhone 13'], locale: 'pt-BR', serviceWorkers: 'block' });
   const p = await ctx.newPage(); const errs = [];
   p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text()));
-  await p.goto('http://localhost:8767/'); await p.waitForSelector('.exname');
+  await p.goto('http://localhost:8767/'); await p.waitForSelector('#selLine'); await p.selectOption('#selLine', { index: 1 });
   const shot = n => p.screenshot({ path: `/tmp/claude-0/shots/${n}.png` });
   await shot('1-abertura');
   const txt = async s => (await p.locator(s).innerText()).replace(/\s+/g, ' ');
@@ -13,14 +13,14 @@ const { chromium, devices } = require('playwright');
   await p.fill('#load', '40'); await p.fill('#val', '10'); await p.click('.reg');
   console.log('após registrar 1:', await txt('#top .prog'), '| sel:', await p.locator('.sets .sel').innerText());
   await p.fill('#val', '9'); console.log('carga sugerida:', await p.inputValue('#load'), await p.locator('#load').getAttribute('class'));
-  await p.click('.reg'); console.log('após registrar 2:', await txt('#top .prog'), '|', await p.inputValue('#selOpt'), await p.locator('#selOpt option:checked').innerText());
+  await p.click('.reg'); console.log('após registrar 2:', await txt('#top .prog'), '|', await txt('.exname'));
   await shot('2-segundo-exercicio');
   // consultar outro treino não muda posição; recarregar retoma
   await p.selectOption('#selType', 'Legs B'); await p.reload(); await p.waitForSelector('.exname');
   console.log('retomada:', await p.locator('#selType option:checked').innerText(), await p.locator('#selLine option:checked').innerText(), await p.locator('.sets .sel').innerText());
   // alternativa: trocar e voltar mantém dados
-  await p.selectOption('#selOpt', '1'); console.log('alt vazia:', JSON.stringify(await p.inputValue('#val')), await txt('.tag.alt'));
-  await p.selectOption('#selOpt', '0'); await p.click('.sets button:nth-child(1)'); console.log('principal mantém:', await p.inputValue('#load'), await p.inputValue('#val'));
+  await p.click('.swap'); console.log('alt:', await txt('.exname'), '| alt vazia:', JSON.stringify(await p.inputValue('#val')));
+  await p.click('.swap'); await p.click('.swap'); console.log('voltou:', await txt('.exname')); await p.click('.sets button:nth-child(1)'); console.log('principal mantém:', await p.inputValue('#load'), await p.inputValue('#val'));
   // semana 2: comparação
   await p.selectOption('#selWeek', '2'); await p.selectOption('#selType', 'Pull A'); await p.click('.sets button:nth-child(1)');
   console.log('comparação sem.2:', await txt('.cmp'));
