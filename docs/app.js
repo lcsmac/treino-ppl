@@ -201,7 +201,7 @@ function render() {
     `<div class="head"><h1>Meu treino · PPL</h1><span class="prog${pr.done === pr.total ? ' full' : ''}" aria-label="Séries concluídas">${pr.done}/${pr.total} séries</span><button class="menu" data-act="menu" aria-label="Menu">☰</button></div>` +
     `<div class="row2"><select id="selWeek" aria-label="Semana">${opts(P.weeks.map(x => [x.n, 'Sem. ' + x.n]), view.week)}</select>` +
     `<select id="selType" aria-label="Treino">${opts(L.WORKOUT_ORDER.map(t => [t, typeLabel[t] || t]), view.type)}</select>` +
-    `<select id="selGym" aria-label="Academia">${opts([...gyms().map(g => [g.id, g.name]), ['__manage', 'Gerenciar academias…']], curGym())}</select></div>` +
+    `<select id="selGym" aria-label="Academia"${L.doneToday(logs, L.localDay(now())) ? '' : ' class="hl" title="Confira a academia antes de começar"'}>${opts([...gyms().map(g => [g.id, g.name]), ['__manage', 'Gerenciar academias…']], curGym())}</select></div>` +
     `<div class="bar"><i style="width:${pr.total ? Math.round(pr.done / pr.total * 100) : 0}%"></i></div>` +
     `<div class="exrow"><label class="exsel"><span>${esc((lineItems.find(x => x[0] === view.lineId) || ['', ''])[1])}</span><select id="selLine" aria-label="Exercícios do dia">${opts(lineItems, view.lineId)}</select></label>` +
     (line && line.options.length > 1 ? `<button class="swap${st.opt ? ' on' : ''}" data-act="swap" aria-label="Trocar exercício (${st.opt ? 'alternativa ' + st.opt : 'principal'})">⇄</button>` : '') + `</div>`;
@@ -315,6 +315,25 @@ function renderBanners() {
   if (!cc && dc > 0 && (!lb ? dc >= 12 : dc > lb.count && Date.now() - Date.parse(lb.at) > 7 * 864e5))
     b += `<div class="banner"><span>${lb ? 'Há registros novos há mais de 7 dias sem backup.' : 'Você ainda não fez backup.'}</span><button data-act="backup">Fazer backup</button></div>`;
   $('banners').innerHTML = b;
+}
+
+// Trocou de academia no meio do treino: oferece passar as séries de hoje para a nova.
+function movable(to) { return L.todayLogs(logs, L.localDay(now())).filter(r => L.gymOf(r) !== to); }
+function offerMoveToday(from, to) {
+  const rs = movable(to), n = rs.filter(r => r.status === 'done').length;
+  if (!n) return;
+  const names = [...new Set(rs.map(r => gymName(L.gymOf(r))))].join(' e ');
+  const d = $('sheet');
+  d.innerHTML = `<h2>Trocar academia</h2><p>Hoje você já registrou ${n} ${n === 1 ? 'série' : 'séries'} em <b>${esc(names)}</b>. Passar ${n === 1 ? 'essa série' : 'essas séries'} para <b>${esc(gymName(to))}</b>?</p>` +
+    `<button class="reg" data-act="moveToday" data-to="${esc(to)}">Passar para ${esc(gymName(to))}</button>` +
+    `<button class="close" data-act="closeSheet">Manter em ${esc(names)}</button>`;
+  if (!d.open) d.showModal();
+}
+function moveToday(to) {
+  const rs = movable(to), n = rs.filter(r => r.status === 'done').length;
+  Promise.all(rs.map(r => saveLog({ ...r, gym: to, updatedAt: now() }))).then(() => {
+    $('sheet').close(); render(); toast(`${n} ${n === 1 ? 'série passada' : 'séries passadas'} para ${gymName(to)}.`);
+  });
 }
 
 function sheet(html) { const d = $('sheet'); d.innerHTML = html + `<button class="close" data-act="closeSheet">Fechar</button>`; if (!d.open) d.showModal(); }
@@ -476,6 +495,7 @@ document.addEventListener('click', e => {
       saveGyms([...gyms(), { id, name }], id).then(() => { gymsSheet(); render(); toast('Academia adicionada e selecionada.'); }); break;
     }
     case 'closeSheet': $('sheet').close(); break;
+    case 'moveToday': moveToday(el.dataset.to); break;
     case 'hideInstall': setMeta('hideInstall', true); render(); break;
     case 'backup': backup(); break;
     case 'cloud': $('sheet').innerHTML = ''; cloudSheet(); break;
@@ -498,7 +518,7 @@ document.addEventListener('change', e => {
   if (t.id === 'selWeek') go(Number(t.value), view.type);
   else if (t.id === 'selType') go(view.week, t.value);
   else if (t.id === 'selLine') goLine(t.value);
-  else if (t.id === 'selGym') { if (t.value === '__manage') { render(); gymsSheet(); } else setMeta('gym', t.value).then(render); }
+  else if (t.id === 'selGym') { if (t.value === '__manage') { render(); gymsSheet(); } else { const from = curGym(); setMeta('gym', t.value).then(() => { render(); offerMoveToday(from, t.value); }); } }
   else if (t.id === 'file' && t.files[0]) restoreFile(t.files[0]);
 });
 document.addEventListener('input', e => {
