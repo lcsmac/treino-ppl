@@ -162,6 +162,14 @@ export function localDay(iso) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
+/** Registros não apagados (feitos ou rascunho) do dia local `today`. */
+export function todayLogs(logs, today) {
+  return Object.values(logs).filter(r => r && !r.deleted && localDay(r.doneAt || r.updatedAt) === today);
+}
+
+/** Já há série concluída hoje? (o destaque da academia some depois da primeira) */
+export const doneToday = (logs, today) => todayLogs(logs, today).some(isDone);
+
 /** "Última vez" para comparar entre semanas, na academia `gym`, ignorando registros do dia `today`:
  *  1) o mesmo treino da semana anterior do programa: a série de mesmo número (senão, a última série dessa sessão);
  *  2) se não houver, a sessão mais recente de um dia anterior, com a mesma regra de série. */

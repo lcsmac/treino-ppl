@@ -323,3 +323,16 @@ test('mobilidade: lista antes do treino e alongamento depois, com descrição, p
     assert.ok(!post.some(i => i.id === 'prancha-invertida'));
   }
 });
+
+test('todayLogs/doneToday: só registros do dia, sem apagados', () => {
+  const t = new Date(2026, 11, 9, 10).toISOString(), y = new Date(2026, 11, 8, 10).toISOString(), day = L.localDay(t);
+  const logs = {
+    a: { id: 'a', status: 'done', doneAt: t, gym: 'g1' },
+    b: { id: 'b', status: 'draft', updatedAt: t },
+    c: { id: 'c', status: 'done', doneAt: y, updatedAt: t },
+    d: { id: 'd', status: 'done', doneAt: t, deleted: true },
+  };
+  assert.deepEqual(L.todayLogs(logs, day).map(r => r.id).sort(), ['a', 'b']);
+  assert.equal(L.doneToday(logs, day), true);
+  assert.equal(L.doneToday({ b: logs.b }, day), false);
+});
