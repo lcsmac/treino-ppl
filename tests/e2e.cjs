@@ -13,14 +13,14 @@ const { chromium, devices } = require('playwright');
   await p.fill('#load', '40'); await p.fill('#val', '10'); await p.click('.reg');
   console.log('após registrar 1:', await txt('#top .prog'), '| sel:', await p.locator('.sets .sel').innerText());
   await p.fill('#val', '9'); console.log('carga sugerida:', await p.inputValue('#load'), await p.locator('#load').getAttribute('class'));
-  await p.click('.reg'); console.log('após registrar 2:', await txt('#top .prog'), '|', await txt('.exname'));
+  await p.click('.reg'); console.log('após registrar 2:', await txt('#top .prog'), '|', await txt('#selLine option:checked'));
   await shot('2-segundo-exercicio');
   // consultar outro treino não muda posição; recarregar retoma
-  await p.selectOption('#selType', 'Legs B'); await p.reload(); await p.waitForSelector('.exname');
+  await p.selectOption('#selType', 'Legs B'); await p.reload(); await p.waitForSelector('.chips');
   console.log('retomada:', await p.locator('#selType option:checked').innerText(), await p.locator('#selLine option:checked').innerText(), await p.locator('.sets .sel').innerText());
   // alternativa: trocar e voltar mantém dados
-  await p.click('.swap'); console.log('alt:', await txt('.exname'), '| alt vazia:', JSON.stringify(await p.inputValue('#val')));
-  await p.click('.swap'); await p.click('.swap'); console.log('voltou:', await txt('.exname')); await p.click('.sets button:nth-child(1)'); console.log('principal mantém:', await p.inputValue('#load'), await p.inputValue('#val'));
+  await p.click('.swap'); console.log('alt:', await txt('#selLine option:checked'), '| alt vazia:', JSON.stringify(await p.inputValue('#val')));
+  await p.click('.swap'); await p.click('.swap'); console.log('voltou:', await txt('#selLine option:checked')); await p.click('.sets button:nth-child(1)'); console.log('principal mantém:', await p.inputValue('#load'), await p.inputValue('#val'));
   // semana 2: comparação
   await p.selectOption('#selWeek', '2'); await p.selectOption('#selType', 'Pull A'); await p.click('.sets button:nth-child(1)');
   console.log('comparação sem.2:', await txt('.cmp'));
