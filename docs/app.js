@@ -203,7 +203,8 @@ function render() {
     `<select id="selType" aria-label="Treino">${opts(L.WORKOUT_ORDER.map(t => [t, typeLabel[t] || t]), view.type)}</select>` +
     `<select id="selGym" aria-label="Academia">${opts([...gyms().map(g => [g.id, g.name]), ['__manage', 'Gerenciar academias…']], curGym())}</select></div>` +
     `<div class="bar"><i style="width:${pr.total ? Math.round(pr.done / pr.total * 100) : 0}%"></i></div>` +
-    `<select class="exsel" id="selLine" aria-label="Exercícios do dia">${opts(lineItems, view.lineId)}</select>`;
+    `<div class="exrow"><label class="exsel"><span>${esc((lineItems.find(x => x[0] === view.lineId) || ['', ''])[1])}</span><select id="selLine" aria-label="Exercícios do dia">${opts(lineItems, view.lineId)}</select></label>` +
+    (line && line.options.length > 1 ? `<button class="swap${st.opt ? ' on' : ''}" data-act="swap" aria-label="Trocar exercício (${st.opt ? 'alternativa ' + st.opt : 'principal'})">⇄</button>` : '') + `</div>`;
 
   renderBanners();
   if (sp) { $('card').innerHTML = mobHtml(view.lineId); $('bar').innerHTML = ''; return; }
@@ -264,8 +265,6 @@ function render() {
 
   $('card').innerHTML =
     `<section class="card">` +
-    `<div class="exhead"><h2 class="exname">${esc(exName(line, opt))}${opt ? `<small>Alternativa ${opt} de ${line.options.length - 1}</small>` : ''}</h2>` +
-    (line.options.length > 1 ? `<button class="swap${opt ? ' on' : ''}" data-act="swap" aria-label="Trocar exercício (${opt ? 'alternativa ' + opt : 'principal'})">⇄</button>` : '') + `</div>` +
     `<div class="chips"><span class="chip">Reps<b>${esc(line.reps)}</b></span><span class="chip">Rest<b class="${line.rest.length > 10 ? 'sm' : ''}">${esc(line.rest)}</b></span><span class="chip">RPE ${view.set}<b>${esc(rpeVal || '—')}</b></span></div>` +
     `<div class="sets">${setsHtml}</div>` + otherTag +
     `<div class="fields"><div class="field" id="loadf"><label for="load">Carga (kg)</label><input id="load" inputmode="decimal" autocomplete="off" placeholder="—" value="${esc(loadVal !== '' ? loadVal : (sug != null ? L.fmtNum(sug) : (L.isBodyweight(ex.ex) ? 'PC' : '')))}" class="${loadVal === '' && (sug != null || L.isBodyweight(ex.ex)) ? 'sug' : ''}" data-sug="${sug == null ? '' : esc(String(sug))}"></div>` +
