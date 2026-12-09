@@ -21,7 +21,11 @@ button:disabled{opacity:.35}
 .banner button{min-height:40px;margin-left:auto;white-space:nowrap;background:transparent;border-color:#6b5316}
 .banner.info{background:#10283a;border-color:#1f5a7a;color:#cfe9ff}
 .card{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:18px}
-.exname{min-height:56px;font-weight:700;font-size:18px;background-color:var(--field);border-color:#41535e}
+.exhead{display:flex;align-items:center;gap:10px}
+.exname{flex:1;min-width:0;margin:0;font-size:21px;line-height:1.2;font-weight:700;overflow-wrap:anywhere}
+.exname small{display:block;margin-top:3px;font-size:13px;font-weight:600;color:var(--opt)}
+.swap{flex:none;width:50px;min-height:50px;padding:0;font-size:22px;border-radius:50%;color:var(--acc)}
+.swap.on{background:#33290f;border-color:#6b5316;color:var(--opt)}
 .tag{margin-top:10px;padding:9px 12px;border-radius:12px;background:#17352c;border:1px solid #2a6a55;color:#c8f3df;font-size:15px}
 .tag.alt{background:#33290f;border-color:#6b5316;color:#ffe9a6}
 .chips{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:8px;margin-top:14px}

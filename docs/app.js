@@ -264,7 +264,8 @@ function render() {
 
   $('card').innerHTML =
     `<section class="card">` +
-    `<select class="exname" id="selOpt" aria-label="Exercício">${line.options.map((o, i) => `<option value="${i}"${i === opt ? ' selected' : ''}>${i === 0 ? 'Principal' : 'Alternativa ' + i}: ${esc(exName(line, i))}</option>`).join('')}</select>` +
+    `<div class="exhead"><h2 class="exname">${esc(exName(line, opt))}${opt ? `<small>Alternativa ${opt} de ${line.options.length - 1}</small>` : ''}</h2>` +
+    (line.options.length > 1 ? `<button class="swap${opt ? ' on' : ''}" data-act="swap" aria-label="Trocar exercício (${opt ? 'alternativa ' + opt : 'principal'})">⇄</button>` : '') + `</div>` +
     `<div class="chips"><span class="chip">Reps<b>${esc(line.reps)}</b></span><span class="chip">Rest<b class="${line.rest.length > 10 ? 'sm' : ''}">${esc(line.rest)}</b></span><span class="chip">RPE ${view.set}<b>${esc(rpeVal || '—')}</b></span></div>` +
     `<div class="sets">${setsHtml}</div>` + otherTag +
     `<div class="fields"><div class="field" id="loadf"><label for="load">Carga (kg)</label><input id="load" inputmode="decimal" autocomplete="off" placeholder="—" value="${esc(loadVal !== '' ? loadVal : (sug != null ? L.fmtNum(sug) : (L.isBodyweight(ex.ex) ? 'PC' : '')))}" class="${loadVal === '' && (sug != null || L.isBodyweight(ex.ex)) ? 'sug' : ''}" data-sug="${sug == null ? '' : esc(String(sug))}"></div>` +
@@ -449,6 +450,10 @@ document.addEventListener('click', e => {
     case 'prev': move(-1); break;
     case 'next': move(1); break;
     case 'set': view.set = Number(el.dataset.set); render(); break;
+    case 'swap': {
+      const line = lineOf(), k = L.stateKey(P.id, line.id), o = (stOf(line).opt + 1) % line.options.length;
+      states[k] = { ...(states[k] || { optionalOn: false }), opt: o }; persistState(line); render(); break;
+    }
     case 'unmark': unmark(); break;
     case 'mobTick': mobTick(el.dataset.id); break;
     case 'mobHow': openMob = openMob === el.dataset.id ? null : el.dataset.id; render(); break;
@@ -495,10 +500,7 @@ document.addEventListener('change', e => {
   else if (t.id === 'selType') go(view.week, t.value);
   else if (t.id === 'selLine') goLine(t.value);
   else if (t.id === 'selGym') { if (t.value === '__manage') { render(); gymsSheet(); } else setMeta('gym', t.value).then(render); }
-  else if (t.id === 'selOpt') {
-    const line = lineOf(), k = L.stateKey(P.id, line.id);
-    states[k] = { ...(states[k] || { optionalOn: false }), opt: Number(t.value) }; persistState(line); render();
-  } else if (t.id === 'file' && t.files[0]) restoreFile(t.files[0]);
+  else if (t.id === 'file' && t.files[0]) restoreFile(t.files[0]);
 });
 document.addEventListener('input', e => {
   const t = e.target;
