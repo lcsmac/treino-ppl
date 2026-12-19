@@ -222,11 +222,10 @@ function render() {
   const sug = !cur || cur.deleted ? L.suggestedLoad(P, logs, view.week, view.type, line, opt, view.set, curGym()) : null;
   const loadVal = cur && !cur.deleted ? L.fmtNum(cur.load) : '';
   const valVal = cur && !cur.deleted ? L.fmtNum(cur.value) : '';
-  const wc = L.weekComparison(P, logs, view.week, view.type, ex.ex, view.set, curGym(), L.logId(P.id, line.id, opt, view.set), L.localDay(now()));
-  const lg = wc && wc.rec;
-  const cmpHtml = `<div class="cmp${lg ? '' : ' none'}"><strong>${wc && wc.kind === 'prev' ? 'Semana anterior' : 'Última vez'} · série ${view.set}</strong>` + (lg
-    ? `<button class="t" data-act="copy" data-load="${lg.load ?? ''}">Sem. ${lg.week}${lg.workout !== view.type ? ` · ${esc(lg.workout)}` : ''} · série ${lg.set}${lg.set !== view.set ? ` (sem a série ${view.set})` : ''}: <b>${esc(L.fmtResult(lg))}</b></button>`
-    : `<span class="sub">Sem registro anterior deste exercício nesta academia.</span>`) + `</div>`;
+  const lg = L.lastSameSet(logs, ex.ex, view.set, L.logId(P.id, line.id, opt, view.set), L.localDay(now()));
+  const cmpHtml = `<div class="cmp${lg ? '' : ' none'}"><strong>Última vez · série ${view.set}</strong>` + (lg
+    ? `<button class="t" data-act="copy" data-load="${lg.load ?? ''}">Sem. ${lg.week}${lg.workout !== view.type ? ` · ${esc(lg.workout)}` : ''}${L.gymOf(lg) !== curGym() ? ` · ${esc(gymName(L.gymOf(lg)))}` : ''}: <b>${esc(L.fmtResult(lg))}</b></button>`
+    : `<span class="sub">Sem registro anterior da série ${view.set} deste exercício.</span>`) + `</div>`;
 
   let optNote = '';
   if (line.opt) {

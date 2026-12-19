@@ -282,37 +282,26 @@ test('PC: exercícios de peso corporal conhecidos e leitura do texto PC', () => 
   assert.ok(L.isPC('PC') && L.isPC(' pc ') && !L.isPC('10') && !L.isPC(''));
 });
 
-test('W1 comparação entre semanas: mesma série do mesmo treino na semana anterior, ignorando o dia atual', () => {
-  const logs = {}, a = byName(2, 'Push A', 'Pec Deck'), b = byName(3, 'Push A', 'Pec Deck'), ex = a.options[0].ex, g = L.DEFAULT_GYM;
-  const at = (r, iso) => { r.doneAt = iso; r.updatedAt = iso; return r; };
-  at(rec(logs, 2, 'Push A', a, 0, 1, 50, 10), '2026-01-05T10:00:00Z');
-  at(rec(logs, 2, 'Push A', a, 0, 2, 52, 9), '2026-01-05T10:05:00Z');
-  // hoje (semana 3): série 1 já feita; na série 2 a comparação é a série 2 da semana 2, não a série 1 de hoje
+test('W1 última vez: mesma série do mesmo exercício em qualquer academia, ignorando o dia atual', () => {
+  const logs = {}, a = byName(2, 'Push A', 'Pec Deck'), b = byName(3, 'Push A', 'Pec Deck'), ex = a.options[0].ex;
+  const at = (r, iso, gym) => { r.doneAt = iso; r.updatedAt = iso; if (gym) r.gym = gym; return r; };
+  at(rec(logs, 1, 'Push A', byName(1, 'Push A', 'Pec Deck'), 0, 3, 40, 12), '2025-12-29T10:10:00Z');
+  at(rec(logs, 2, 'Push A', a, 0, 1, 50, 10), '2026-01-05T10:00:00Z', 'g1');
+  at(rec(logs, 2, 'Push A', a, 0, 2, 52, 9), '2026-01-05T10:05:00Z', 'g3');
+  // hoje: série 1 já feita; não entra
   at(rec(logs, 3, 'Push A', b, 0, 1, 55, 10), '2026-01-12T10:00:00Z');
   const today = L.localDay('2026-01-12T10:30:00Z');
-  let c = L.weekComparison(P, logs, 3, 'Push A', ex, 2, g, L.logId(pid, b.id, 0, 2), today);
-  assert.deepEqual([c.kind, c.rec.week, c.rec.set, c.rec.load], ['prev', 2, 2, 52]);
-  c = L.weekComparison(P, logs, 3, 'Push A', ex, 1, g, L.logId(pid, b.id, 0, 1), today);
-  assert.deepEqual([c.rec.week, c.rec.load], [2, 50]);
-  // semana anterior sem a série 3: usa a última série dessa sessão
-  c = L.weekComparison(P, logs, 3, 'Push A', ex, 3, g, 'x', today);
-  assert.deepEqual([c.kind, c.rec.set], ['prev', 2]);
-  // outra academia: nada
-  assert.equal(L.weekComparison(P, logs, 3, 'Push A', ex, 1, 'g9', 'x', today), null);
-});
-test('W2 sem a semana anterior: última vez em um dia anterior; só o dia atual não conta', () => {
-  const logs = {}, ex = byName(2, 'Push A', 'Pec Deck').options[0].ex, g = L.DEFAULT_GYM;
-  const at = (r, iso) => { r.doneAt = iso; r.updatedAt = iso; return r; };
-  at(rec(logs, 1, 'Push A', byName(1, 'Push A', 'Pec Deck'), 0, 1, 45, 10), '2025-12-29T10:00:00Z');
-  const l4 = byName(4, 'Push A', 'Pec Deck');
-  let c = L.weekComparison(P, logs, 4, 'Push A', ex, 1, g, 'x', L.localDay('2026-01-19T10:00:00Z'));
-  assert.deepEqual([c.kind, c.rec.week, c.rec.load], ['earlier', 1, 45]);
-  // a semana anterior registrada hoje (dois treinos no mesmo dia) não entra
-  const l3 = byName(3, 'Push A', 'Pec Deck');
-  at(rec(logs, 3, 'Push A', l3, 0, 1, 60, 8), '2026-01-19T09:00:00Z');
-  c = L.weekComparison(P, logs, 4, 'Push A', ex, 1, g, L.logId(pid, l4.id, 0, 1), L.localDay('2026-01-19T10:00:00Z'));
-  assert.deepEqual([c.kind, c.rec.week], ['earlier', 1]);
-  assert.equal(L.weekComparison(P, {}, 4, 'Push A', ex, 1, g, 'x', '2026-01-19'), null);
+  let r = L.lastSameSet(logs, ex, 1, L.logId(pid, b.id, 0, 1), today);
+  assert.deepEqual([r.week, r.set, r.load, r.gym], [2, 1, 50, 'g1']);
+  r = L.lastSameSet(logs, ex, 2, 'x', today);
+  assert.deepEqual([r.week, r.set, r.load, r.gym], [2, 2, 52, 'g3']);
+  // série 3 só existe na semana 1: usa ela (mesma ordem), não outra série mais recente
+  r = L.lastSameSet(logs, ex, 3, 'x', today);
+  assert.deepEqual([r.week, r.set, r.load], [1, 3, 40]);
+  assert.equal(L.lastSameSet(logs, ex, 4, 'x', today), null);
+  // a série de hoje não entra mesmo sendo a mais recente
+  assert.equal(L.lastSameSet(logs, ex, 1, 'x', today).load, 50);
+  assert.equal(L.lastSameSet({}, ex, 1, 'x', today), null);
 });
 test('mobilidade: lista antes do treino e alongamento depois, com descrição, prancha invertida em todo treino', () => {
   for (const t of L.WORKOUT_ORDER) {

@@ -170,19 +170,12 @@ export function todayLogs(logs, today) {
 /** Já há série concluída hoje? (o destaque da academia some depois da primeira) */
 export const doneToday = (logs, today) => todayLogs(logs, today).some(isDone);
 
-/** "Última vez" para comparar entre semanas, na academia `gym`, ignorando registros do dia `today`:
- *  1) o mesmo treino da semana anterior do programa: a série de mesmo número (senão, a última série dessa sessão);
- *  2) se não houver, a sessão mais recente de um dia anterior, com a mesma regra de série. */
-export function weekComparison(program, logs, week, type, exId, set, gym, excludeId, today) {
+/** "Última vez · série N": a série de mesmo número do mesmo exercício feita por último, em qualquer academia
+ *  e em qualquer treino, ignorando registros do dia `today`. */
+export function lastSameSet(logs, exId, set, excludeId, today) {
   const T = r => r.doneAt || r.updatedAt || '';
-  const rs = Object.values(logs).filter(r => isDone(r) && r.exId === exId && r.id !== excludeId && gymOf(r) === gym && localDay(T(r)) !== today);
-  if (!rs.length) return null;
-  const pick = sess => sess.find(r => r.set === set) || sess.reduce((a, r) => (r.set > a.set ? r : a));
-  const prevWeek = rs.filter(r => r.programId === program.id && r.week === week - 1 && r.workout === type);
-  if (prevWeek.length) return { kind: 'prev', rec: pick(prevWeek) };
-  const latest = rs.reduce((a, r) => (T(r) > T(a) ? r : a));
-  const sess = rs.filter(r => r.programId === latest.programId && r.week === latest.week && r.workout === latest.workout && localDay(T(r)) === localDay(T(latest)));
-  return { kind: 'earlier', rec: pick(sess) };
+  const rs = Object.values(logs).filter(r => isDone(r) && r.exId === exId && r.set === set && r.id !== excludeId && localDay(T(r)) !== today);
+  return rs.length ? rs.reduce((a, r) => (T(r) > T(a) ? r : a)) : null;
 }
 
 /** Carga sugerida: série anterior do mesmo exercício neste treino; senão, a da comparação. */
