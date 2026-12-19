@@ -192,9 +192,9 @@ function render() {
   const typeLabel = Object.fromEntries(L.WORKOUT_ORDER.map(t => [t, `${t} (${L.WORKOUT_DAYS[t]})`]));
   const lineItems = w.lines.map((l, i) => {
     const lp = L.lineProgress(l, logs, states, P.id), o = L.lineState(states, P.id, l).opt;
-    return [l.id, `${i + 1}. ${exName(l, o)} · ${lp.done}/${lp.total}${lp.done === lp.total ? ' ✓' : ''}${l.ss ? ' ⇄' : ''}`];
+    return [l.id, `${i + 1}. ${exName(l, o)}${lp.done === lp.total ? ' ✓' : ''}`];
   });
-  const mobLabel = (k, t) => { const n_ = mobItems(k).length, d = mobDone(k).length; return [k, `${t} · ${d}/${n_}${d === n_ ? ' ✓' : ''}`]; };
+  const mobLabel = (k, t) => { const n_ = mobItems(k).length, d = mobDone(k).length; return [k, `${t}${d === n_ ? ' ✓' : ''}`]; };
   if (mobItems(MOB).length) lineItems.unshift(mobLabel(MOB, 'Mobilidade'));
   if (mobItems(STR).length) lineItems.push(mobLabel(STR, 'Alongamento (opcional)'));
   $('top').innerHTML =
